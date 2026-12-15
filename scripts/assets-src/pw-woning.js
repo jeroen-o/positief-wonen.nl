@@ -326,6 +326,9 @@
     zoek();
   }
 
+  // Voor de eigen verduurzamingscheck
+  window.PWWoning = { zoek: zoekWoning, kaart: kaart, lees: lees, schrijf: schrijf };
+
   function init() {
     $all('form[id^="gform_"]').forEach(function (form) {
       if (form.dataset.pwWoning) return;

@@ -243,6 +243,11 @@ CONTENT_FIXES = [
     (r'\s*Gegarandeerd!', ''),
     # Dode links
     (r'https://energielabel\.nl/media/hjqfwsgu/energielabelc_voorbeeld202107\.pdf', 'https://www.energielabel.nl/woningen/'),
+    # Eigen verduurzamingscheck in plaats van Betty Blocks
+    (r'href=https://wdwa\.bettywebblocks\.com/positiefwonen/consument\s+(class=\'[^\']*\')\s+target=_blank\s+rel="noopener noreferrer"', r'href=__ROOT__verduurzamingscheck/ \1'),
+    (r'https?://wdwa\.bettywebblocks\.com/positiefwonen/consument/?', '__ROOT__verduurzamingscheck/'),
+    # Toelichting energielabel: nieuwe versie december 2026
+    (r'(?:https?://positiefwonen\.nl/)?(?:\.\./)*(?:/positief-wonen\.nl/)?wp-content/uploads/2023/12/bijlage-pdf-bij-EPA-infosite-PW-site-december-2023-versie-2-1\.pdf', '__ROOT__wp-content/uploads/2026/12/toelichting-energielabel-leenruimte-december-2026.pdf'),
     (r'https://www\.energiebespaarlening\.nl/particulieren/zeer-energiezuinig-of-nul-op-de-meter/', 'https://www.warmtefonds.nl/particulieren'),
     # Voorbehoud bij rekenvoorbeeld (AFM)
     (r'(<strong>Voorbeeld uit de praktijk</strong>)', r'\1 <span class=pw-voorbehoud-inline>(rekenvoorbeeld; rente, rentekorting en leenruimte verschillen per geldverstrekker en situatie. Dit is geen financieel advies.)</span>'),
@@ -299,6 +304,7 @@ def process_html(s, rp):
     # 4. URL's omzetten (canonical, og:url en JSON-LD blijven naar het echte domein wijzen)
     s, store = protect(s, [r'<link\s[^>]*rel=["\']?canonical[^>]*>', r'<meta\s[^>]*property=["\']?og:url[^>]*>', r'<script[^>]*application/ld\+json[^>]*>.*?</script>'])
     s = rewrite_urls(s, rp)
+    s = s.replace('__ROOT__', '../' * rp.count('/'))
     s = restore(s, store)
     s = share_meta(s, rp)
     # Link naar toegankelijkheidsverklaring in de footer
@@ -378,5 +384,11 @@ for root, _, files in os.walk(RAW):
 
 shutil.copytree(ASSETS, os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static'), OUT, dirs_exist_ok=True)
+_chk = os.path.join(OUT, 'verduurzamingscheck', 'index.html')
+_t = open(_chk, encoding='utf-8').read().replace('__V_WONING__', ASSET_V['woning'])
+open(_chk, 'w', encoding='utf-8').write(_t)
+# Oude link naar de toelichting van 2023 levert voortaan de versie van december 2026
+shutil.copy2(os.path.join(OUT, 'wp-content/uploads/2026/12/toelichting-energielabel-leenruimte-december-2026.pdf'),
+             os.path.join(OUT, 'wp-content/uploads/2023/12/bijlage-pdf-bij-EPA-infosite-PW-site-december-2023-versie-2-1.pdf'))
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 print(count)

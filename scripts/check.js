@@ -8,7 +8,7 @@ const onlyPages = process.argv[3] ? process.argv[3].split(',') : null;
 function pages(dir, rel = '') {
   let out = [];
   for (const f of fs.readdirSync(dir)) {
-    if (f === '.git' || f === 'wp-content' || f === 'wp-includes' || f === 'assets') continue;
+    if (f === '.git' || f === 'scripts' || f === 'node_modules' || f === 'wp-content' || f === 'wp-includes' || f === 'assets') continue;
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) out = out.concat(pages(p, rel + f + '/'));
     else if (f === 'index.html') out.push(rel);
@@ -30,12 +30,12 @@ function pages(dir, rel = '') {
     await page.waitForTimeout(400);
     await page.addScriptTag({ content: axeSrc });
     const res = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes[0].target.join(' ') + ' | ' + (v.nodes[0].failureSummary || '').slice(0, 160) })));
-    for (const v of res) { (summary.axe[v.id] = summary.axe[v.id] || { impact: v.impact, pages: 0, nodes: 0, ex: v.ex }); summary.axe[v.id].pages++; summary.axe[v.id].nodes += v.n; }
+    for (const v of res) { (summary.axe[v.id] = summary.axe[v.id] || { impact: v.impact, pages: 0, nodes: 0, ex: v.ex }); summary.axe[v.id].pages++; (summary.axe[v.id].list = summary.axe[v.id].list || []).push(p); summary.axe[v.id].nodes += v.n; }
     await page.close();
   }
   console.log('Pagina\'s:', list.length);
   console.log('\nKapotte lokale verwijzingen:', summary.broken.size); [...summary.broken].slice(0, 40).forEach(b => console.log('  ' + b));
   console.log('\nJS-fouten:', summary.jsErrors.length); [...new Set(summary.jsErrors)].slice(0, 15).forEach(e => console.log('  ' + e));
-  console.log('\nAxe-overtredingen:'); for (const [id, v] of Object.entries(summary.axe)) console.log(`  ${id} [${v.impact}] ${v.pages} pag., ${v.nodes} el. — ${v.ex}`);
+  console.log('\nAxe-overtredingen:'); for (const [id, v] of Object.entries(summary.axe)) console.log(`  ${id} [${v.impact}] ${v.pages} pag., ${v.nodes} el. — ${v.ex} [${v.list.join(', ')}]`);
   await browser.close();
 })();

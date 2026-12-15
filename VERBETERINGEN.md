@@ -64,6 +64,26 @@ Aanvullend getest en opgelost:
 - Voorinvullen via de URL werkt, bijv. `?soortwoning=Hoekwoning`.
 - Spamfilter via een honeypot-veld.
 
+## Eigen verduurzamingscheck (vervangt Betty Blocks)
+
+- Nieuwe pagina `/verduurzamingscheck/`. De knop "Doe de verduurzamingscheck" op de homepage wijst daarheen en opent niet meer in een nieuw tabblad. Er staat geen link naar bettywebblocks.com meer op de site.
+- 4 stappen: woning (postcode + huisnummer → BAG-kaart met luchtfoto, bouwjaar en woonoppervlak automatisch), wat heb je al (isolatie, glas, warmtepomp, zonnepanelen, verbruik), persoonlijk stappenplan, en ontvang je plan.
+- Het stappenplan per maatregel: kosten, ISDE-subsidie 2026 (dubbel bij 2 of meer isolatiemaatregelen), besparing per jaar en terugverdientijd. Volgorde: eerst isoleren, dan installaties. Ook: subsidiecheck (ISDE, Warmtefonds, gemeente, 0% btw zonnepanelen) en extra leenruimte per energielabel 2026.
+- Uitgangspunten: CBS-prijzen € 1,35/m³ en € 0,26/kWh; verbruik geschat uit woningtype, oppervlak en bouwjaar als het niet is ingevuld; isolatie bespaart maximaal 55% van het gas; zonnepanelen gerekend na het einde van de salderingsregeling (1-1-2027).
+- Versturen gaat naar info@positiefwonen.nl (FormSubmit) met het hele stappenplan in de mail. Daarna kan de klant het plan afdrukken of als pdf bewaren.
+- Gegevens vullen de andere formulieren voor, en andersom.
+- Getest: axe 0 overtredingen in alle 4 stappen, desktop en mobiel; foutmeldingen bij het veld, focus naar de eerste fout.
+
+## Toelichting energielabel (pdf) bijgewerkt naar december 2026
+
+- Nieuwe versie: `wp-content/uploads/2026/12/toelichting-energielabel-leenruimte-december-2026.pdf`. Het oude adres (december 2023) levert voortaan dezelfde nieuwe versie, zodat oude links ook kloppen. De links op Energielabel en Financieren wijzen naar de nieuwe pdf.
+- Leennormen 2023/2024 → 2026: A+++ € 25.000 en A++++ € 30.000 (was € 20.000 / € 40.000), A++++ met energieprestatiegarantie € 40.000 (was € 50.000); verduurzamen bij A+++/A++++ € 0. Bron: Volkshuisvesting Nederland.
+- Verwijderd: "De bekende EBB € 9.000 komt hiermee te vervallen" (verouderd) en de rij "geen energielabel € 10.000" (staat niet meer in de regeling).
+- Prijzen gelijk aan de site: advies € 125 (was € 99), begeleiding € 299 (was "geen extra kosten"), maatwerk label € 199 bovenop het label.
+- Claims afgezwakt: "garantie op nieuw energielabel" en "verkoopopbrengst gegarandeerd hoger" eruit; rentekorting "bij sommige geldverstrekkers".
+- Taalfouten verbeterd (betekend → betekent, houd → houdt, verduurzaamt → verduurzaamd) en voorbehoud "geen financieel advies" toegevoegd.
+- PDF-metadata: titel, taal (nl-NL), auteur. Let op: het is geen getagde pdf (PDF/UA); de inhoud staat ook op de site.
+
 ## Inhoud en claims (ACM/AFM)
 
 - "Met een energielabel B **of lager** kun je korting krijgen op je hypotheekrente" (2×) was onjuist → "met een goed energielabel (bijvoorbeeld A of B) geven sommige geldverstrekkers korting".
@@ -127,13 +147,13 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - **ACM (prijzen)**: het formulier rekent € 125 voor duurzaamheidsadvies; dat bedrag staat nu overal. Als € 99 de bedoelde prijs is, pas dan het formulier aan, niet alleen de tekst.
 - **Privacyverklaring aanvullen**: postcode en huisnummer gaan vanuit de browser naar PDOK (Kadaster) om de woninggegevens op te halen; formuliergegevens worden tijdens het bezoek in de browser bewaard (sessionStorage) om formulieren voor te vullen.
 - **Cookiemelding**: "Als u doorgaat met deze site, gaat u akkoord" is onder de AVG geen geldige toestemming voor tracking-cookies (Google Analytics). Gebruik Cookiebot met echte keuze, of zet analytics op cookieloos/geanonimiseerd.
+- **Verduurzamingscheck (AFM/ACM)**: bedragen zijn gemiddelden (kosten per m², besparing per m², ISDE 2026). Er staat een duidelijk voorbehoud bij, maar laat de uitgangspunten periodiek controleren; vooral ISDE en energieprijzen veranderen per jaar.
 - **Telefoonnummers**: de site gebruikt zowel 073-203 40 81 als 085-200 63 53. Controleer welk nummer juist is.
 - **Toegankelijkheid**: de verklaring zegt eerlijk "voldoet gedeeltelijk". Voor "voldoet volledig" is een onafhankelijk WCAG-onderzoek nodig.
 
 ## Bekende beperkingen (statische hosting)
 
 - **Adviseur zoeken** en de Google Maps-kaarten hebben de WordPress-server nodig, en een Maps-sleutel die alleen voor positiefwonen.nl geldt.
-- **Postcode/BAG-opzoeking** werkt niet. Adres en woonoppervlak worden handmatig ingevuld.
 - **Cookiebot** toont de banner alleen op domeinen die in Cookiebot Manager zijn toegevoegd.
 - **Google Analytics** meet ook bezoeken op deze kopie.
 
@@ -143,6 +163,8 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - ISDE 2027: HR++-glas en lucht-waterwarmtepomp veranderen per 1-1-2027.
 - Energieprijzen: nieuwe CBS-cijfers.
 - Rente Warmtefonds.
+- Verduurzamingscheck: ISDE-bedragen en prijzen in `static/verduurzamingscheck/index.html`.
+- Toelichting-pdf: `make_pdf.py` aanpassen en opnieuw maken.
 
 ## Opnieuw bouwen
 
@@ -154,6 +176,7 @@ Zie `scripts/`:
 - `assets-src/`: toegankelijkheids-CSS/JS en formulierafhandeling
 - `static/`: 404, toegankelijkheidsverklaring, deelafbeelding, doorverwijzingen
 - `check.js`: axe- en linkcontrole
+- `make_pdf.py`: maakt de toelichting-pdf (`python3 scripts/make_pdf.py scripts/pdf-logo.png <uitvoer.pdf>`)
 
 ```bash
 python3 scripts/transform.py raw . scripts/assets-src
