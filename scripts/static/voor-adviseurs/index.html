@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voor adviseurs: verduurzaamtool op je eigen website - Positief wonen</title>
+<meta name="description" content="Financieel adviseur of makelaar? Zet de Bespaarcheck van Positief Wonen op je eigen website, met aanvragen direct in je CRM. Laat het ons weten.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Positief Wonen">
+<meta property="og:title" content="Verduurzaamtool op je eigen website, gekoppeld aan je CRM">
+<meta property="og:description" content="Voor financieel adviseurs en makelaars: de Bespaarcheck in je eigen huisstijl, met aanvragen direct in je CRM.">
+<meta property="og:url" content="https://jeroen-o.github.io/positief-wonen.nl/voor-adviseurs/">
+<meta property="og:image" content="https://jeroen-o.github.io/positief-wonen.nl/deelafbeelding.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://positiefwonen.nl/voor-adviseurs/">
+<link rel="icon" href="../wp-content/uploads/2021/12/Positief-Wonen_Logo_def-favicon-1024x1005.png">
+<style>
+:root{--groen:#2b7d1f;--groen-d:#1f5c16;--oranje:#a15c00;--oranje-d:#7a4500;--tekst:#1a1a1a;--rand:#c9c9c9}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;font-family:Lato,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--tekst);background:#f6f8f5}
+a{color:var(--oranje-d);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;border:3px solid #1a1a1a;z-index:10}
+header{background:#fff;border-bottom:1px solid #ddd;padding:14px 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:56px;width:auto;display:block}
+nav a{margin-left:18px;font-weight:700;color:var(--groen-d)}
+.wrap{max-width:900px;margin:0 auto}
+main{padding:28px 16px 56px}
+h1{color:var(--groen-d);font-size:2rem;line-height:1.2;margin:.2em 0 .3em}
+h2{color:var(--groen-d);font-size:1.4rem;line-height:1.3;margin:0 0 .6em}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+.intro{font-size:1.1rem;margin:0 0 18px}
+.voordelen{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px 22px}
+.voordelen li::before{content:"✓ ";color:var(--groen);font-weight:700}
+.kaart{background:#fff;border:1px solid #dfe5dc;border-radius:10px;padding:24px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.voortgang{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 18px;counter-reset:s}
+.voortgang li{flex:1;font-size:14px;font-weight:700;color:#555;border-top:5px solid #d9d9d9;padding-top:6px}
+.voortgang li.af{border-color:var(--groen);color:var(--groen-d)}
+.voortgang li[aria-current]{border-color:var(--oranje);color:var(--tekst)}
+@media (max-width:560px){.voortgang li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+legend{font-weight:700;font-size:1.05rem;margin-bottom:8px;padding:0}
+label{font-weight:700;display:block;margin-bottom:4px}
+.hulp{font-weight:400;font-size:15px;color:#4a4a4a;display:block;margin-top:2px}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #767676;border-radius:6px;background:#fff;color:var(--tekst)}
+input[aria-invalid=true]{border-color:#b00020}
+.fout{color:#b00020;font-weight:700;font-size:15px;margin:4px 0 0}
+.keuzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.keuze{display:flex;align-items:flex-start;gap:10px;font-weight:400;border:2px solid #d0d0d0;border-radius:8px;padding:10px 12px;background:#fff;cursor:pointer;margin:0;min-height:48px}
+.keuze:has(input:checked){border-color:var(--groen);background:#f2fbf4}
+.keuze input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--groen)}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:22px}
+button,.knop{font:inherit;font-weight:700;font-size:17px;border-radius:6px;padding:12px 22px;cursor:pointer;border:2px solid var(--groen-d);background:var(--groen-d);color:#fff;text-decoration:none;display:inline-block;min-height:48px}
+button.terug{background:#fff;color:var(--groen-d)}
+button:hover,.knop:hover{filter:brightness(1.1)}
+.knop.oranje{background:var(--oranje-d);border-color:var(--oranje-d)}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 20px}
+.tegel{background:#f2fbf4;border:1px solid #cfe6c9;border-radius:8px;padding:12px 14px}
+.tegel dt{font-size:15px;color:#333}
+.tegel dd{margin:2px 0 0;font-size:1.45rem;font-weight:700;color:var(--groen-d)}
+.stappen{padding-left:0;list-style:none;counter-reset:stap;margin:0}
+.stappen li{counter-increment:stap;position:relative;padding:12px 12px 12px 54px;border:1px solid #e1e1e1;border-radius:8px;margin-bottom:10px;background:#fff}
+.stappen li::before{content:counter(stap);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--groen-d);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.stappen h4{margin:0 0 4px;font-size:1.05rem}
+.stappen p{margin:0;font-size:15.5px}
+.stappen .cijfers{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.al{color:#4a4a4a;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px;background:#fff}
+th,td{border:1px solid #ccc;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f4f4f4}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media (max-width:560px){.tabel-stapel,.tabel-stapel tbody,.tabel-stapel tr,.tabel-stapel td{display:block}.tabel-stapel thead{position:absolute;left:-9999px}.tabel-stapel tr{border:1px solid #ccc;margin-bottom:10px}.tabel-stapel td{border:0;border-bottom:1px solid #eee;text-align:left}.tabel-stapel td::before{content:attr(data-label);display:block;font-weight:700}}
+.voorbehoud{border-left:5px solid var(--oranje);background:#fff7ec;padding:12px 16px;border-radius:4px;font-size:15.5px;margin:18px 0}
+.melding{border-left:6px solid var(--groen);background:#f2fbf4;padding:14px 18px;border-radius:4px}
+.melding.fout-m{border-color:#b00020;background:#fdf0f2}
+.hp{position:absolute;left:-9999px}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+footer{background:var(--groen-d);color:#fff;padding:24px 20px}
+footer a{color:#fff}
+/* BAG-kaart (zelfde als op de formulieren) */
+.pw-woning{border:1px solid #d5e6d1;background:#fbfdfa;border-radius:8px;padding:16px;margin:8px 0 20px}
+.pw-woning[hidden]{display:none}
+.pw-woning-kop{margin:0 0 12px;font-size:1.15em;color:var(--groen-d)}
+.pw-woning-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:640px){.pw-woning-grid{grid-template-columns:1fr}}
+.pw-woning-foto{position:relative;border-radius:6px;overflow:hidden;background:#dfe8dc;aspect-ratio:4/3}
+.pw-woning-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.pw-woning-omtrek{position:absolute;inset:0;width:100%;height:100%}
+.pw-woning-omtrek polygon{fill:rgba(241,137,0,.18);stroke:#ff8a00;stroke-width:3}
+.pw-woning-gegevens{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px;line-height:1.45}
+.pw-woning-gegevens dt{font-weight:700}
+.pw-woning-gegevens dd{margin:0}
+.pw-woning-tip{margin:12px 0 0;font-size:15px;line-height:1.5;background:#fff7ec;border-left:4px solid var(--oranje);padding:8px 12px}
+.pw-woning-let{margin:10px 0 0;font-size:15px;color:var(--oranje-d)}
+.pw-woning-laden{margin:0;font-style:italic}
+.pw-woning-bron{margin:12px 0 0;font-size:13px;color:#4a4a4a}
+.pw-woning-bron a{color:var(--groen-d)}
+@media print{header nav,.knoppen,.voortgang,footer,#stap-4{display:none}body{background:#fff}.kaart{border:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.usp{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.usp li{background:#fff;border:1px solid #dfe5dc;border-radius:8px;padding:14px 16px}
+.usp strong{display:block;color:var(--groen-d);margin-bottom:2px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #767676;border-radius:6px;min-height:110px}
+.stappen-kort{padding-left:1.2em}.stappen-kort li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Direct naar de inhoud</a>
+<header><div class="wrap">
+  <a href="../"><img src="../wp-content/uploads/2021/12/Positief-Wonen_Logo_def.svg" alt="Positief Wonen, naar de homepage"></a>
+  <nav aria-label="Hoofdmenu"><a href="../#diensten">Diensten</a><a href="../#oplossingen">Oplossingen</a><a href="../contact/">Contact</a></nav>
+</div></header>
+<main id="inhoud" tabindex="-1"><div class="wrap">
+<h1>Voor adviseurs</h1>
+<p class="intro"><strong>Wil je een verduurzaamtool op je eigen website, voor in je CRM? Laat het ons weten.</strong> Voor financieel adviseurs, hypotheekadviseurs en makelaars die hun klanten willen helpen met verduurzamen.</p>
+<p><a class="knop oranje" href="../bespaarcheck/">Probeer de Bespaarcheck</a></p>
+
+<section class="kaart" aria-labelledby="wat">
+<h2 id="wat">Wat krijg je?</h2>
+<ul class="usp">
+  <li><strong>De Bespaarcheck op je eigen website</strong>In je eigen huisstijl, op je eigen pagina.</li>
+  <li><strong>Aanvragen direct in je CRM</strong>Of in je mailbox. We stemmen samen af welke koppeling bij jouw systeem past.</li>
+  <li><strong>Woninggegevens uit de BAG</strong>Bouwjaar, woonoppervlak en een luchtfoto, automatisch bij postcode en huisnummer.</li>
+  <li><strong>Persoonlijk stappenplan voor je klant</strong>Kosten, besparing, ISDE-subsidie en extra leenruimte per energielabel.</li>
+  <li><strong>Wij ontzorgen je klant</strong>Positief Wonen regelt het advies, het energielabel en de uitvoering, met één aanspreekpunt.</li>
+  <li><strong>Gesprek over woonlasten</strong>Verduurzamen en het energielabel horen bij elk hypotheekadvies. Met de check begin je dat gesprek makkelijk.</li>
+</ul>
+</section>
+
+<section class="kaart" aria-labelledby="hoe">
+<h2 id="hoe">Hoe werkt het?</h2>
+<ol class="stappen-kort">
+  <li>Je laat hieronder je gegevens achter. We nemen binnen 1 werkdag contact op.</li>
+  <li>In een kennismaking bespreken we je website, je huisstijl en je CRM.</li>
+  <li>Wij zetten de check klaar; jij plaatst hem op je website.</li>
+</ol>
+<p>Liever eerst meer weten over samenwerken? Lees over <a href="../informatie/partner-worden/">partner worden</a>.</p>
+</section>
+
+<form id="adviseur" class="kaart" novalidate aria-labelledby="contact-kop">
+  <h2 id="contact-kop">Laat het ons weten</h2>
+  <div class="rij">
+    <div><label for="naam">Naam</label><input type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-fout"><p class="fout" id="naam-fout" hidden></p></div>
+    <div><label for="kantoor">Kantoor of bedrijf</label><input type="text" id="kantoor" name="kantoor" autocomplete="organization" required aria-describedby="kantoor-fout"><p class="fout" id="kantoor-fout" hidden></p></div>
+  </div>
+  <div class="rij">
+    <div><label for="email">E-mailadres</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-fout"><p class="fout" id="email-fout" hidden></p></div>
+    <div><label for="telefoon">Telefoonnummer <span class="hulp">(optioneel)</span></label><input type="tel" id="telefoon" name="telefoon" autocomplete="tel"></div>
+  </div>
+  <div class="rij">
+    <div><label for="crm">Welk CRM gebruik je? <span class="hulp">(optioneel)</span></label><input type="text" id="crm" name="crm"></div>
+    <div><label for="website">Je website <span class="hulp">(optioneel)</span></label><input type="text" id="website" name="website" autocomplete="url" inputmode="url"></div>
+  </div>
+  <div style="margin-bottom:16px"><label for="bericht">Vraag of opmerking <span class="hulp">(optioneel)</span></label><textarea id="bericht" name="bericht"></textarea></div>
+  <label class="keuze" style="max-width:640px"><input type="checkbox" id="akkoord" aria-describedby="akkoord-fout">Ik ga akkoord dat Positief Wonen mijn gegevens gebruikt om contact met mij op te nemen (zie de <a href="../gebruiksvoorwaarden/">privacyverklaring</a>).</label>
+  <p class="fout" id="akkoord-fout" hidden></p>
+  <div class="hp" aria-hidden="true"><label for="hp">Laat dit veld leeg</label><input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+  <div id="verstuurd" role="status" aria-live="polite"></div>
+  <div class="knoppen"><span></span><button type="submit" id="verstuur">Verstuur</button></div>
+</form>
+<p class="al">Of bel <a href="tel:+31732034081">073-203 40 81</a> of mail <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a>.</p>
+</div></main>
+<footer><div class="wrap"><p>© Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · <a href="../algemene-voorwaarden/">Algemene voorwaarden</a> · <a href="../gebruiksvoorwaarden/">Gebruiksvoorwaarden</a> · <a href="../toegankelijkheid/">Toegankelijkheid</a> · <a href="../contact/klachten/">Klachten &amp; wensen</a></p><p><a href="../bespaarcheck/">Bespaarcheck</a> · <a href="https://pandwise.nl/woning-verduurzamen/" target="_blank" rel="noopener noreferrer">Gratis verduurzaamrapport<span class="screen-reader-text"> (opent in nieuw venster)</span></a></p></div></footer>
+<script src="../assets/pw-woning.js?v=__V_WONING__"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, form = $('adviseur'), api = window.PWWoning;
+  function fout(id, t) { var el = $(id), f = $(id + '-fout'); el.setAttribute('aria-invalid', t ? 'true' : 'false'); f.textContent = t || ''; f.hidden = !t; return !t; }
+  form.addEventListener('input', function (e) { if (e.target.id && $(e.target.id + '-fout')) fout(e.target.id, ''); });
+  form.addEventListener('change', function (e) { if (e.target.id === 'akkoord' && e.target.checked) fout('akkoord', ''); });
+  if (api) { var d = api.lees(); var n = d.naam || [d.voornaam, d.tussenvoegsel, d.achternaam].filter(Boolean).join(' ');
+    [['naam', n], ['email', d.email], ['telefoon', d.telefoon]].forEach(function (r) { if (r[1] && !$(r[0]).value) $(r[0]).value = r[1]; }); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checks = [['naam', $('naam').value.trim() ? '' : 'Vul je naam in.'], ['kantoor', $('kantoor').value.trim() ? '' : 'Vul de naam van je kantoor of bedrijf in.'],
+      ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.'],
+      ['akkoord', $('akkoord').checked ? '' : 'Geef toestemming om contact met je op te nemen.']];
+    var eerste = null; checks.forEach(function (c) { if (!fout(c[0], c[1]) && !eerste) eerste = $(c[0]); });
+    if (eerste) { eerste.focus(); return; }
+    if ($('hp').value) return;
+    if (api) { var d = api.lees(); d.naam = $('naam').value.trim(); d.email = $('email').value.trim(); if ($('telefoon').value.trim()) d.telefoon = $('telefoon').value.trim(); api.schrijf(d); }
+    var knop = $('verstuur'), uit = $('verstuurd');
+    var data = { _subject: 'Voor adviseurs: verduurzaamtool - ' + $('kantoor').value.trim(), _template: 'table', _captcha: 'false', _replyto: $('email').value.trim(),
+      Naam: $('naam').value.trim(), Kantoor: $('kantoor').value.trim(), 'E-mailadres': $('email').value.trim(), Telefoonnummer: $('telefoon').value.trim() || '-',
+      CRM: $('crm').value.trim() || '-', Website: $('website').value.trim() || '-', Bericht: $('bericht').value.trim() || '-', Toestemming: 'ja' };
+    knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+    Promise.race([fetch('https://formsubmit.co/ajax/info@positiefwonen.nl', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }),
+      new Promise(function (_, nee) { setTimeout(function () { nee(new Error('timeout')); }, 25000); })])
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
+      .then(function () { uit.innerHTML = '<div class="melding" tabindex="-1"><p><strong>Bedankt!</strong> We nemen binnen 1 werkdag contact met je op.</p></div>'; knop.hidden = true; uit.firstChild.focus(); })
+      .catch(function () { knop.disabled = false; knop.textContent = 'Verstuur';
+        uit.innerHTML = '<div class="melding fout-m" role="alert"><p><strong>Versturen is niet gelukt.</strong> Probeer het opnieuw, mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p></div>'; });
+  });
+})();
+</script>
+</body>
+</html>

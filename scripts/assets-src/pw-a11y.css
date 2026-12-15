@@ -149,5 +149,24 @@ html.pw-cookiebar .sticky-call-now{bottom:calc(var(--pw-cookie-h,130px) + 12px)!
 .pw-zijbanner:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px;box-shadow:0 0 0 6px #fff}
 .pw-zijbanner .pw-zb-icoon{rotate:90deg;font-size:18px;line-height:1}
 .pw-zijbanner .pw-zb-klein{font-weight:400;font-size:13px;opacity:.95}
-@media (max-width:767px){.pw-zijbanner{font-size:13px;padding:12px 7px;gap:6px}.pw-zijbanner .pw-zb-klein{display:none}}
+/* Mobiel: geen verticale tab over de tekst, maar een knop linksonder (de belknop staat rechtsonder) */
+@media (max-width:767px){
+.pw-zijbanner{top:auto!important;bottom:20px;left:12px;translate:none!important;rotate:none!important;transform:none!important;writing-mode:horizontal-tb!important;border-radius:26px!important;padding:12px 16px!important;font-size:15px;gap:6px;min-height:48px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pw-zijbanner .pw-zb-klein{display:none}
+.pw-zijbanner .pw-zb-icoon{rotate:0deg}
+html.pw-cookiebar .pw-zijbanner{bottom:calc(var(--pw-cookie-h,130px) + 12px)}
+#footer-page{padding-bottom:84px}
+html{scroll-padding-bottom:84px}
+}
 @media print{.pw-zijbanner,.sticky-call-now{display:none!important}}
+
+/* Trustpilot-badge en Google reviews */
+.pw-tp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;text-decoration:none!important;font-weight:700;line-height:1;padding:4px 2px;min-height:24px}
+.pw-tp-merk{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.pw-tp-sterren{display:block;height:18px;width:auto}
+.pw-tp-donker,.pw-tp-donker .pw-tp-merk{color:#fff!important}
+.pw-tp-licht,.pw-tp-licht .pw-tp-merk{color:#1a1a1a!important}
+.pw-tp:hover .pw-tp-score,.pw-tp:focus-visible .pw-tp-score{text-decoration:underline}
+.pw-reviews{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;padding:6px 0}
+#top .pw-google{color:#1f5c16!important;text-decoration:underline!important;font-weight:700}
+.phone-info .pw-tp{justify-content:center}

@@ -244,8 +244,8 @@ CONTENT_FIXES = [
     # Dode links
     (r'https://energielabel\.nl/media/hjqfwsgu/energielabelc_voorbeeld202107\.pdf', 'https://www.energielabel.nl/woningen/'),
     # Eigen verduurzamingscheck in plaats van Betty Blocks
-    (r'href=https://wdwa\.bettywebblocks\.com/positiefwonen/consument\s+(class=\'[^\']*\')\s+target=_blank\s+rel="noopener noreferrer"', r'href=__ROOT__verduurzamingscheck/ \1'),
-    (r'https?://wdwa\.bettywebblocks\.com/positiefwonen/consument/?', '__ROOT__verduurzamingscheck/'),
+    (r'href=https://wdwa\.bettywebblocks\.com/positiefwonen/consument\s+(class=\'[^\']*\')\s+target=_blank\s+rel="noopener noreferrer"', r'href=__ROOT__bespaarcheck/ \1'),
+    (r'https?://wdwa\.bettywebblocks\.com/positiefwonen/consument/?', '__ROOT__bespaarcheck/'),
     # Toelichting energielabel: nieuwe versie december 2026
     (r'(?:https?://positiefwonen\.nl/)?(?:\.\./)*(?:/positief-wonen\.nl/)?wp-content/uploads/2023/12/bijlage-pdf-bij-EPA-infosite-PW-site-december-2023-versie-2-1\.pdf', '__ROOT__wp-content/uploads/2026/12/toelichting-energielabel-leenruimte-december-2026.pdf'),
     (r'https://www\.energiebespaarlening\.nl/particulieren/zeer-energiezuinig-of-nul-op-de-meter/', 'https://www.warmtefonds.nl/particulieren'),
@@ -279,9 +279,61 @@ CONTENT_FIXES = [
     (r"aria-label=(['\"]?)202407-Woonnu-Endorsed-9\1", 'aria-label="Woonnu, partner van Positief Wonen"'),
     (r"\s+title=(['\"]?)(?:202407-Woonnu-Endorsed-9|Logo-Trees-for-All_2021)\1", ''),
     (r'(<a\s+)title="Bel ons!"(\s+href=tel:\+31852006353)', r'\1aria-label="Bel ons: 085 200 63 53"\2'),
+    # Verbetercheck-pagina: derde knop "Gratis verduurzaamrapport" onder "Jouw CO2 voetafdruk"
+    (r'(aria-label="Jouw CO2 voetafdruk"><span\s+class=avia_iconbox_title >Jouw CO2 voetafdruk</span></a>)',
+     r'''\1
+<a
+href=https://pandwise.nl/woning-verduurzamen/  class='avia-button av-kz8jq040-b43fe51962d3febac76dac24ec07f292 avia-icon_select-no avia-size-large avia-color-theme-color pw-knop-rapport'  target=_blank  rel="noopener noreferrer"><span
+class=avia_iconbox_title >Gratis verduurzaamrapport</span></a>'''),
+    # Eigen check heet Bespaarcheck
+    (r'Start de verduurzamingscheck', 'Start de Bespaarcheck'),
+    (r'Doe de verduurzamingscheck', 'Doe de Bespaarcheck'),
+    (r'(class=avia-menu-text>)Klachten(</span>)', r'\1Klachten &amp; wensen\2'),
 ]
 def fix_content(s):
     for rx, rep in CONTENT_FIXES: s = re.sub(rx, rep, s)
+    return s
+
+# ---------- Footer: Klachten & wensen onderaan, check/rapport/adviseurs bij Informatie ----------
+PANDWISE = 'https://pandwise.nl/woning-verduurzamen/'
+def footer_extra(s, pre):
+    s = re.sub(r'<ul>\s*<li><a\s+href="' + re.escape(pre) + r'contact/klachten/"\s*>Klachten</a></li></ul>', '', s, count=1)
+    s = re.sub(r'(<p><a\s+href=https://www\.verbeterjehuis\.nl/wizard/[^>]*><strong>Verbetercheck</strong></a></p>)',
+               '<p><a href="' + pre + 'bespaarcheck/"><strong>Bespaarcheck</strong></a></p>\\1'
+               '<p><a href="' + PANDWISE + '" target=_blank rel="noopener noreferrer"><strong>Gratis verduurzaamrapport</strong></a></p>'
+               '<p><a href="' + pre + 'voor-adviseurs/"><strong>Voor adviseurs</strong></a></p>', s, count=1)
+    s = re.sub(r'(<a href="' + re.escape(pre) + r'toegankelijkheid/">Toegankelijkheid</a>)',
+               '\\1 | <a href="' + pre + 'contact/klachten/">Klachten &amp; wensen</a>', s, count=1)
+    return s
+
+# ---------- Trustpilot: vaste badge met score in plaats van de widget (werkt alleen op positiefwonen.nl) ----------
+TP_URL = 'https://www.trustpilot.com/review/positiefwonen.nl'
+TP_SCORE = '4,5'   # aanpassen als de score op Trustpilot verandert
+GOOGLE_REVIEWS = 'https://www.google.com/search?q=Positief+Wonen+-+Woning+Verduurzaming+%26+Energielabels+reviews'
+def _tp_sterren(score):
+    w = float(score.replace(',', '.'))
+    ster = 'M10 3.2l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L10 13.6l-4.2 2.6 1.1-4.8L3.2 8.2l4.9-.4z'
+    out = ['<svg class=pw-tp-sterren viewBox="0 0 106 20" width=106 height=20 aria-hidden=true focusable=false>']
+    for i in range(5):
+        x = i * 21.5
+        deel = max(0.0, min(1.0, w - i))
+        out.append('<rect x=%s width=20 height=20 fill=#dcdce6 />' % x)
+        if deel > 0: out.append('<rect x=%s width=%s height=20 fill=#00b67a />' % (x, round(20 * deel, 1)))
+        out.append('<path transform="translate(%s 0)" d="%s" fill=#fff />' % (x, ster))
+    return ''.join(out) + '</svg>'
+def _tp_badge(thema, google=False):
+    b = ('<a class="pw-tp pw-tp-%s" href="%s" target=_blank rel="noopener noreferrer">'
+         '<span class=pw-tp-merk><svg viewBox="0 0 20 20" width=16 height=16 aria-hidden=true focusable=false><path d="M10 1l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L10 15.3l-5.8 3.5 1.6-6.6L.6 7.8l6.8-.5z" fill=#00b67a /></svg>Trustpilot</span> '
+         '%s <span class=pw-tp-score>%s</span><span class=screen-reader-text> van 5 sterren, bekijk onze reviews</span></a>') % (thema, TP_URL, _tp_sterren(TP_SCORE), TP_SCORE)
+    if google:
+        b = '<div class=pw-reviews>' + b + '<a class=pw-google href="%s" target=_blank rel="noopener noreferrer">Bekijk ook onze Google reviews</a></div>' % GOOGLE_REVIEWS
+    return b
+def trustpilot(s):
+    def rep(m):
+        donker = 'data-theme=dark' in m.group(0)
+        return _tp_badge('donker' if donker else 'licht', google=not donker)
+    s = re.sub(r'<div\s+class=trustpilot-widget[^>]*>\s*<a\s[^>]*>Trustpilot</a>\s*</div>', rep, s)
+    s = re.sub(r'<script async src="https://widget\.trustpilot\.com/bootstrap/v5/tp\.widget\.bootstrap\.min\.js"></script>', '', s)
     return s
 
 def process_html(s, rp):
@@ -309,6 +361,8 @@ def process_html(s, rp):
     s = share_meta(s, rp)
     # Link naar toegankelijkheidsverklaring in de footer
     s = re.sub(r'(>Cookie instellingen</a>)', r'\1 | <a href="' + ('../' * rp.count('/')) + 'toegankelijkheid/">Toegankelijkheid</a>', s, count=1)
+    s = footer_extra(s, '../' * rp.count('/'))
+    s = trustpilot(s)
     # 5. Toegankelijkheid
     s = fix_colors(s)
     s = re.sub(r'(<meta\s[^>]*name=["\']?viewport["\']?[^>]*content=["\'])[^"\']*', r'\1width=device-width, initial-scale=1', s, count=1, flags=re.S)
@@ -384,9 +438,10 @@ for root, _, files in os.walk(RAW):
 
 shutil.copytree(ASSETS, os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static'), OUT, dirs_exist_ok=True)
-_chk = os.path.join(OUT, 'verduurzamingscheck', 'index.html')
-_t = open(_chk, encoding='utf-8').read().replace('__V_WONING__', ASSET_V['woning'])
-open(_chk, 'w', encoding='utf-8').write(_t)
+for _p in ('bespaarcheck', 'voor-adviseurs'):
+    _chk = os.path.join(OUT, _p, 'index.html')
+    _t = open(_chk, encoding='utf-8').read().replace('__V_WONING__', ASSET_V['woning'])
+    open(_chk, 'w', encoding='utf-8').write(_t)
 # Oude link naar de toelichting van 2023 levert voortaan de versie van december 2026
 shutil.copy2(os.path.join(OUT, 'wp-content/uploads/2026/12/toelichting-energielabel-leenruimte-december-2026.pdf'),
              os.path.join(OUT, 'wp-content/uploads/2023/12/bijlage-pdf-bij-EPA-infosite-PW-site-december-2023-versie-2-1.pdf'))

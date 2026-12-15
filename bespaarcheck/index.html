@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bespaarcheck: wat levert verduurzamen jouw woning op? - Positief wonen</title>
+<meta name="description" content="Doe de gratis Bespaarcheck: zie wat isolatie, een warmtepomp en zonnepanelen voor jouw woning kosten, besparen en aan subsidie opleveren. Met persoonlijk stappenplan.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Positief Wonen">
+<meta property="og:title" content="Bespaarcheck: wat levert verduurzamen jouw woning op?">
+<meta property="og:description" content="Gratis en vrijblijvend: inzicht in energiebesparing, een persoonlijk stappenplan en een check op subsidies voor jouw woning.">
+<meta property="og:url" content="https://jeroen-o.github.io/positief-wonen.nl/bespaarcheck/">
+<meta property="og:image" content="https://jeroen-o.github.io/positief-wonen.nl/deelafbeelding.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://positiefwonen.nl/bespaarcheck/">
+<link rel="icon" href="../wp-content/uploads/2021/12/Positief-Wonen_Logo_def-favicon-1024x1005.png">
+<style>
+:root{--groen:#2b7d1f;--groen-d:#1f5c16;--oranje:#a15c00;--oranje-d:#7a4500;--tekst:#1a1a1a;--rand:#c9c9c9}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;font-family:Lato,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--tekst);background:#f6f8f5}
+a{color:var(--oranje-d);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;border:3px solid #1a1a1a;z-index:10}
+header{background:#fff;border-bottom:1px solid #ddd;padding:14px 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:56px;width:auto;display:block}
+nav a{margin-left:18px;font-weight:700;color:var(--groen-d)}
+.wrap{max-width:900px;margin:0 auto}
+main{padding:28px 16px 56px}
+h1{color:var(--groen-d);font-size:2rem;line-height:1.2;margin:.2em 0 .3em}
+h2{color:var(--groen-d);font-size:1.4rem;line-height:1.3;margin:0 0 .6em}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+.intro{font-size:1.1rem;margin:0 0 18px}
+.voordelen{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px 22px}
+.voordelen li::before{content:"✓ ";color:var(--groen);font-weight:700}
+.kaart{background:#fff;border:1px solid #dfe5dc;border-radius:10px;padding:24px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.voortgang{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 18px;counter-reset:s}
+.voortgang li{flex:1;font-size:14px;font-weight:700;color:#555;border-top:5px solid #d9d9d9;padding-top:6px}
+.voortgang li.af{border-color:var(--groen);color:var(--groen-d)}
+.voortgang li[aria-current]{border-color:var(--oranje);color:var(--tekst)}
+@media (max-width:560px){.voortgang li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+legend{font-weight:700;font-size:1.05rem;margin-bottom:8px;padding:0}
+label{font-weight:700;display:block;margin-bottom:4px}
+.hulp{font-weight:400;font-size:15px;color:#4a4a4a;display:block;margin-top:2px}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #767676;border-radius:6px;background:#fff;color:var(--tekst)}
+input[aria-invalid=true]{border-color:#b00020}
+.fout{color:#b00020;font-weight:700;font-size:15px;margin:4px 0 0}
+.keuzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.keuze{display:flex;align-items:flex-start;gap:10px;font-weight:400;border:2px solid #d0d0d0;border-radius:8px;padding:10px 12px;background:#fff;cursor:pointer;margin:0;min-height:48px}
+.keuze:has(input:checked){border-color:var(--groen);background:#f2fbf4}
+.keuze input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--groen)}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:22px}
+button,.knop{font:inherit;font-weight:700;font-size:17px;border-radius:6px;padding:12px 22px;cursor:pointer;border:2px solid var(--groen-d);background:var(--groen-d);color:#fff;text-decoration:none;display:inline-block;min-height:48px}
+button.terug{background:#fff;color:var(--groen-d)}
+button:hover,.knop:hover{filter:brightness(1.1)}
+.knop.oranje{background:var(--oranje-d);border-color:var(--oranje-d)}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 20px}
+.tegel{background:#f2fbf4;border:1px solid #cfe6c9;border-radius:8px;padding:12px 14px}
+.tegel dt{font-size:15px;color:#333}
+.tegel dd{margin:2px 0 0;font-size:1.45rem;font-weight:700;color:var(--groen-d)}
+.stappen{padding-left:0;list-style:none;counter-reset:stap;margin:0}
+.stappen li{counter-increment:stap;position:relative;padding:12px 12px 12px 54px;border:1px solid #e1e1e1;border-radius:8px;margin-bottom:10px;background:#fff}
+.stappen li::before{content:counter(stap);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--groen-d);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.stappen h4{margin:0 0 4px;font-size:1.05rem}
+.stappen p{margin:0;font-size:15.5px}
+.stappen .cijfers{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.al{color:#4a4a4a;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px;background:#fff}
+th,td{border:1px solid #ccc;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f4f4f4}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media (max-width:560px){.tabel-stapel,.tabel-stapel tbody,.tabel-stapel tr,.tabel-stapel td{display:block}.tabel-stapel thead{position:absolute;left:-9999px}.tabel-stapel tr{border:1px solid #ccc;margin-bottom:10px}.tabel-stapel td{border:0;border-bottom:1px solid #eee;text-align:left}.tabel-stapel td::before{content:attr(data-label);display:block;font-weight:700}}
+.voorbehoud{border-left:5px solid var(--oranje);background:#fff7ec;padding:12px 16px;border-radius:4px;font-size:15.5px;margin:18px 0}
+.melding{border-left:6px solid var(--groen);background:#f2fbf4;padding:14px 18px;border-radius:4px}
+.melding.fout-m{border-color:#b00020;background:#fdf0f2}
+.hp{position:absolute;left:-9999px}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+footer{background:var(--groen-d);color:#fff;padding:24px 20px}
+footer a{color:#fff}
+/* BAG-kaart (zelfde als op de formulieren) */
+.pw-woning{border:1px solid #d5e6d1;background:#fbfdfa;border-radius:8px;padding:16px;margin:8px 0 20px}
+.pw-woning[hidden]{display:none}
+.pw-woning-kop{margin:0 0 12px;font-size:1.15em;color:var(--groen-d)}
+.pw-woning-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:640px){.pw-woning-grid{grid-template-columns:1fr}}
+.pw-woning-foto{position:relative;border-radius:6px;overflow:hidden;background:#dfe8dc;aspect-ratio:4/3}
+.pw-woning-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.pw-woning-omtrek{position:absolute;inset:0;width:100%;height:100%}
+.pw-woning-omtrek polygon{fill:rgba(241,137,0,.18);stroke:#ff8a00;stroke-width:3}
+.pw-woning-gegevens{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px;line-height:1.45}
+.pw-woning-gegevens dt{font-weight:700}
+.pw-woning-gegevens dd{margin:0}
+.pw-woning-tip{margin:12px 0 0;font-size:15px;line-height:1.5;background:#fff7ec;border-left:4px solid var(--oranje);padding:8px 12px}
+.pw-woning-let{margin:10px 0 0;font-size:15px;color:var(--oranje-d)}
+.pw-woning-laden{margin:0;font-style:italic}
+.pw-woning-bron{margin:12px 0 0;font-size:13px;color:#4a4a4a}
+.pw-woning-bron a{color:var(--groen-d)}
+@media print{header nav,.knoppen,.voortgang,footer,#stap-4{display:none}body{background:#fff}.kaart{border:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Direct naar de inhoud</a>
+<header><div class="wrap">
+  <a href="../"><img src="../wp-content/uploads/2021/12/Positief-Wonen_Logo_def.svg" alt="Positief Wonen, naar de homepage"></a>
+  <nav aria-label="Hoofdmenu"><a href="../#diensten">Diensten</a><a href="../#oplossingen">Oplossingen</a><a href="../contact/">Contact</a></nav>
+</div></header>
+<main id="inhoud" tabindex="-1"><div class="wrap">
+<h1>Bespaarcheck</h1>
+<p class="intro">Ontdek in 3 stappen wat verduurzamen jouw woning oplevert: wat het kost, wat je bespaart en welke subsidie je krijgt.</p>
+<ul class="voordelen"><li>Inzicht in energiebesparing</li><li>Persoonlijk stappenplan</li><li>Check op subsidies</li><li>Gratis en vrijblijvend</li></ul>
+
+<form id="check" class="kaart" novalidate>
+<ol class="voortgang" aria-label="Voortgang">
+  <li data-s="1" aria-current="step">Stap 1<span>: Je woning</span></li>
+  <li data-s="2">Stap 2<span>: Wat heb je al</span></li>
+  <li data-s="3">Stap 3<span>: Je stappenplan</span></li>
+  <li data-s="4">Stap 4<span>: Ontvang je plan</span></li>
+</ol>
+
+<section id="stap-1" aria-labelledby="k1">
+  <h2 id="k1" tabindex="-1">Stap 1 van 4: Je woning</h2>
+  <div class="rij">
+    <div><label for="postcode">Postcode</label><input type="text" id="postcode" name="postcode" autocomplete="postal-code" inputmode="text" maxlength="7" required aria-describedby="postcode-fout"><p class="fout" id="postcode-fout" hidden></p></div>
+    <div><label for="huisnummer">Huisnummer</label><input type="text" id="huisnummer" name="huisnummer" inputmode="numeric" maxlength="6" required aria-describedby="huisnummer-fout"><p class="fout" id="huisnummer-fout" hidden></p></div>
+    <div><label for="toevoeging">Toevoeging <span class="hulp">(optioneel)</span></label><input type="text" id="toevoeging" name="toevoeging" maxlength="6"></div>
+  </div>
+  <section class="pw-woning" id="woningkaart" aria-live="polite" hidden></section>
+  <fieldset>
+    <legend>Soort woning</legend>
+    <div class="keuzes" id="types">
+      <label class="keuze"><input type="radio" name="type" value="appartement">Appartement</label>
+      <label class="keuze"><input type="radio" name="type" value="tussen">Tussenwoning</label>
+      <label class="keuze"><input type="radio" name="type" value="hoek">Hoekwoning</label>
+      <label class="keuze"><input type="radio" name="type" value="twee">2-onder-1-kapwoning</label>
+      <label class="keuze"><input type="radio" name="type" value="vrij">Vrijstaande woning</label>
+    </div>
+    <p class="fout" id="type-fout" hidden></p>
+  </fieldset>
+  <div class="rij">
+    <div><label for="bouwjaar">Bouwjaar <span class="hulp">Vullen we in uit de BAG</span></label><input type="number" id="bouwjaar" name="bouwjaar" min="1500" max="2027" inputmode="numeric" aria-describedby="bouwjaar-fout"><p class="fout" id="bouwjaar-fout" hidden></p></div>
+    <div><label for="opp">Woonoppervlak in m² <span class="hulp">Vullen we in uit de BAG</span></label><input type="number" id="opp" name="opp" min="15" max="2000" inputmode="numeric" aria-describedby="opp-fout"><p class="fout" id="opp-fout" hidden></p></div>
+  </div>
+  <div class="knoppen"><span></span><button type="button" data-naar="2">Volgende stap</button></div>
+</section>
+
+<section id="stap-2" aria-labelledby="k2" hidden>
+  <h2 id="k2" tabindex="-1">Stap 2 van 4: Wat heb je al?</h2>
+  <fieldset>
+    <legend>Welke maatregelen heeft je woning al? <span class="hulp" id="al-hulp">Vink aan wat er al is. Twijfel je? Laat het dan leeg.</span></legend>
+    <div class="keuzes">
+      <label class="keuze"><input type="checkbox" name="al" value="dak">Dakisolatie</label>
+      <label class="keuze"><input type="checkbox" name="al" value="gevel">Spouwmuur- of gevelisolatie</label>
+      <label class="keuze"><input type="checkbox" name="al" value="vloer">Vloer- of bodemisolatie</label>
+      <label class="keuze"><input type="checkbox" name="al" value="glas">HR++- of triple glas</label>
+      <label class="keuze"><input type="checkbox" name="al" value="wp">(Hybride) warmtepomp</label>
+      <label class="keuze"><input type="checkbox" name="al" value="pv">Zonnepanelen</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Je energieverbruik per jaar <span class="hulp">Staat op je jaarafrekening. Weet je het niet? Laat het leeg, dan schatten we het.</span></legend>
+    <div class="rij">
+      <div><label for="gas">Gas in m³</label><input type="number" id="gas" name="gas" min="0" max="20000" inputmode="numeric"></div>
+      <div><label for="stroom">Stroom in kWh</label><input type="number" id="stroom" name="stroom" min="0" max="50000" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <div class="knoppen"><button type="button" class="terug" data-naar="1">Vorige stap</button><button type="button" data-naar="3">Bekijk mijn stappenplan</button></div>
+</section>
+
+<section id="stap-3" aria-labelledby="k3" hidden>
+  <h2 id="k3" tabindex="-1">Stap 3 van 4: Jouw persoonlijke stappenplan</h2>
+  <div id="resultaat"></div>
+  <div class="knoppen"><button type="button" class="terug" data-naar="2">Vorige stap</button><button type="button" data-naar="4">Ontvang mijn plan</button></div>
+</section>
+
+<section id="stap-4" aria-labelledby="k4" hidden>
+  <h2 id="k4" tabindex="-1">Stap 4 van 4: Ontvang je plan en advies</h2>
+  <p>Laat je gegevens achter. Je ontvangt binnen 1 werkdag je stappenplan en een adviseur neemt vrijblijvend contact met je op.</p>
+  <div class="rij">
+    <div><label for="naam">Naam</label><input type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-fout"><p class="fout" id="naam-fout" hidden></p></div>
+    <div><label for="email">E-mailadres</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-fout"><p class="fout" id="email-fout" hidden></p></div>
+    <div><label for="telefoon">Telefoonnummer <span class="hulp">(optioneel)</span></label><input type="tel" id="telefoon" name="telefoon" autocomplete="tel"></div>
+  </div>
+  <label class="keuze" style="max-width:640px"><input type="checkbox" id="akkoord" aria-describedby="akkoord-fout">Ik ga akkoord dat Positief Wonen mijn gegevens gebruikt om contact met mij op te nemen over dit plan (zie de <a href="../gebruiksvoorwaarden/">privacyverklaring</a>).</label>
+  <p class="fout" id="akkoord-fout" hidden></p>
+  <div class="hp" aria-hidden="true"><label for="hp">Laat dit veld leeg</label><input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+  <div id="verstuurd" role="status" aria-live="polite"></div>
+  <div class="knoppen"><button type="button" class="terug" data-naar="3">Vorige stap</button><button type="submit" id="verstuur">Verstuur mijn plan</button></div>
+</section>
+</form>
+
+<p class="al">Liever direct persoonlijk advies? <a href="../diensten/advies/afspraak-maken/">Plan een adviesgesprek</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p>
+</div></main>
+<footer><div class="wrap"><p>© Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · <a href="../algemene-voorwaarden/">Algemene voorwaarden</a> · <a href="../gebruiksvoorwaarden/">Gebruiksvoorwaarden</a> · <a href="../toegankelijkheid/">Toegankelijkheid</a> · <a href="../contact/klachten/">Klachten &amp; wensen</a></p><p><a href="../voor-adviseurs/">Voor adviseurs</a> · <a href="https://pandwise.nl/woning-verduurzamen/" target="_blank" rel="noopener noreferrer">Gratis verduurzaamrapport<span class="screen-reader-text"> (opent in nieuw venster)</span></a></p></div></footer>
+<script src="../assets/pw-woning.js?v=ea04a430"></script>
+<script>
+(function () {
+  'use strict';
+  // ---- Uitgangspunten (indicatief, prijspeil december 2026) ----
+  var GAS = 1.35, STROOM = 0.26;           // CBS 85592NED, gemiddelde consumentenprijs incl. belastingen
+  var TERUGLEVER = 0.05;                   // netto vergoeding per kWh na einde salderingsregeling (1-1-2027), indicatief
+  var KWH_PER_M3 = 2.2;                    // extra stroom warmtepomp per vervangen m³ gas (SCOP ± 4)
+  var TYPES = {
+    appartement: { naam: 'appartement', gas: 850, opp: 75, dak: 0, gevel: 0.35, vloer: 0, raam: 0.18, pv: 0 },
+    tussen: { naam: 'tussenwoning', gas: 1100, opp: 110, dak: 0.55, gevel: 0.5, vloer: 0.45, raam: 0.2, pv: 10 },
+    hoek: { naam: 'hoekwoning', gas: 1300, opp: 120, dak: 0.55, gevel: 0.85, vloer: 0.45, raam: 0.22, pv: 10 },
+    twee: { naam: '2-onder-1-kapwoning', gas: 1450, opp: 140, dak: 0.6, gevel: 1.0, vloer: 0.5, raam: 0.22, pv: 12 },
+    vrij: { naam: 'vrijstaande woning', gas: 1900, opp: 170, dak: 0.7, gevel: 1.4, vloer: 0.6, raam: 0.25, pv: 14 }
+  };
+  // m³ gas besparing per m², kosten per m², ISDE 2026 per m² (enkele maatregel; 2 maatregelen binnen 24 maanden: dubbel), minimale m²
+  var ISOLATIE = {
+    dak: { titel: 'Dakisolatie', m3: 6, prijs: 65, isde: 16.25, min: 20, uitleg: 'Warmte stijgt op: via een ongeïsoleerd dak verdwijnt veel warmte. Isoleren aan de binnenkant van het dak is meestal goed te doen.' },
+    gevel: { titel: 'Spouwmuurisolatie', m3: 5, prijs: 25, isde: 5.25, min: 10, uitleg: 'De spouw wordt via kleine gaatjes gevuld met isolatiemateriaal. Klaar in één dag, zonder verbouwing.' },
+    vloer: { titel: 'Vloer- of bodemisolatie', m3: 3, prijs: 40, isde: 5.5, min: 20, uitleg: 'Isolatie onder de vloer via de kruipruimte. Geeft vooral warmere voeten en minder tocht.' },
+    glas: { titel: 'HR++-glas', m3: 7, prijs: 250, isde: 0, min: 0, uitleg: 'Vervangt enkel of oud dubbel glas. Minder kou bij de ramen en minder condens.' }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('check'), huidig = 1, bagData = null;
+  var euro = function (n) { return '€ ' + Math.round(n).toLocaleString('nl-NL'); };
+  var getal = function (n) { return Math.round(n).toLocaleString('nl-NL'); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var api = window.PWWoning;
+  var type = function () { var r = form.querySelector('input[name=type]:checked'); return r ? r.value : ''; };
+  var al = function (k) { return !!form.querySelector('input[name=al][value=' + k + ']:checked'); };
+  var num = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
+
+  // ---- Fouten tonen ----
+  function fout(id, tekst) {
+    var el = $(id), f = $(id + '-fout');
+    if (el) el.setAttribute('aria-invalid', tekst ? 'true' : 'false');
+    if (f) { f.textContent = tekst || ''; f.hidden = !tekst; }
+    return !tekst;
+  }
+  function controleer(stap) {
+    var ok = true, eerste = null;
+    function check(id, tekst, focusEl) { if (!fout(id, tekst) && ok) { ok = false; eerste = focusEl || $(id); } }
+    if (stap === 1) {
+      check('postcode', /^\d{4}\s?[a-zA-Z]{2}$/.test($('postcode').value.trim()) ? '' : 'Vul een geldige postcode in, bijvoorbeeld 5242 JB.');
+      check('huisnummer', /^\d+/.test($('huisnummer').value.trim()) ? '' : 'Vul je huisnummer in.');
+      var tf = $('type-fout'); tf.hidden = !!type(); tf.textContent = type() ? '' : 'Kies het soort woning.';
+      if (!type() && ok) { ok = false; eerste = form.querySelector('input[name=type]'); }
+      var bj = $('bouwjaar').value;
+      check('bouwjaar', !bj || (bj >= 1500 && bj <= 2027) ? '' : 'Vul een bouwjaar in tussen 1500 en 2027.');
+      var op = $('opp').value;
+      check('opp', !op || (op >= 15 && op <= 2000) ? '' : 'Vul een woonoppervlak in tussen 15 en 2.000 m².');
+    }
+    if (stap === 4) {
+      check('naam', $('naam').value.trim() ? '' : 'Vul je naam in.');
+      check('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.');
+      var af = $('akkoord-fout'); af.hidden = $('akkoord').checked; af.textContent = $('akkoord').checked ? '' : 'Geef toestemming om contact met je op te nemen.';
+      $('akkoord').setAttribute('aria-invalid', $('akkoord').checked ? 'false' : 'true');
+      if (!$('akkoord').checked && ok) { ok = false; eerste = $('akkoord'); }
+    }
+    if (eerste) eerste.focus();
+    return ok;
+  }
+
+  // Foutmelding verdwijnt zodra het veld is aangepast
+  form.addEventListener('input', function (e) { if (e.target.id && $(e.target.id + '-fout')) fout(e.target.id, ''); });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'type') $('type-fout').hidden = true;
+    if (e.target.id === 'akkoord' && e.target.checked) { $('akkoord-fout').hidden = true; e.target.setAttribute('aria-invalid', 'false'); }
+  });
+
+  // ---- Stappen ----
+  function naar(n) {
+    if (n > huidig) for (var s = huidig; s < n; s++) if ((s === 1 || s === 4) && !controleer(s)) return;
+    if (n >= 3) bereken();
+    huidig = n;
+    [1, 2, 3, 4].forEach(function (s) { $('stap-' + s).hidden = s !== n; });
+    form.querySelectorAll('.voortgang li').forEach(function (li) {
+      var s = +li.dataset.s;
+      li.classList.toggle('af', s < n);
+      if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    $('k' + n).focus();
+    $('k' + n).scrollIntoView({ block: 'start' });
+    bewaar();
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-naar]');
+    if (b) naar(+b.dataset.naar);
+  });
+
+  // ---- BAG ----
+  var t, laatst = '';
+  function zoek() {
+    if (!api) return;
+    var pc = $('postcode').value.trim(), hn = $('huisnummer').value.trim(), tv = $('toevoeging').value.trim();
+    if (!/^\d{4}\s?[a-zA-Z]{2}$/.test(pc) || !/^\d+/.test(hn)) return;
+    var k = pc + hn + tv; if (k === laatst) return; laatst = k;
+    var blok = $('woningkaart');
+    blok.hidden = false; blok.innerHTML = '<p class="pw-woning-laden">Woninggegevens ophalen uit de BAG…</p>';
+    api.zoek(pc, hn, tv).then(function (w) {
+      bagData = w;
+      blok.innerHTML = api.kaart(w);
+      var bj = w.vbo.bouwjaar || (w.pand && w.pand.properties.bouwjaar);
+      if (bj) $('bouwjaar').value = bj;
+      if (w.vbo.oppervlakte) $('opp').value = w.vbo.oppervlakte;
+      var aantal = w.pand && w.pand.properties.aantal_verblijfsobjecten;
+      if (!type() && aantal > 2) { var r = form.querySelector('input[name=type][value=appartement]'); r.checked = true; }
+      voorstelAl();
+    }).catch(function (e) {
+      bagData = null;
+      blok.innerHTML = '<p class="pw-woning-let">' + (/niet gevonden|huisnummer/.test(e.message)
+        ? 'We vinden dit adres niet in de BAG. Controleer je postcode en huisnummer, of vul bouwjaar en woonoppervlak zelf in.'
+        : 'De woninggegevens zijn nu niet op te halen. Vul bouwjaar en woonoppervlak zelf in.') + '</p>';
+    });
+  }
+  ['postcode', 'huisnummer', 'toevoeging'].forEach(function (id) {
+    $(id).addEventListener('input', function () { clearTimeout(t); t = setTimeout(zoek, 700); });
+    $(id).addEventListener('change', function () { clearTimeout(t); t = setTimeout(zoek, 50); });
+  });
+  // Nieuwere woningen: isolatie staat waarschijnlijk al; alleen voorstellen als de gebruiker nog niets koos
+  var alAangeraakt = false;
+  form.querySelectorAll('input[name=al]').forEach(function (c) { c.addEventListener('change', function () { alAangeraakt = true; }); });
+  function voorstelAl() {
+    if (alAangeraakt) return;
+    var bj = num('bouwjaar');
+    ['dak', 'gevel', 'vloer', 'glas'].forEach(function (k) { form.querySelector('input[name=al][value=' + k + ']').checked = bj >= 1992; });
+    $('al-hulp').textContent = bj >= 1992
+      ? 'Je woning is van ' + bj + ': isolatie en isolatieglas zijn dan meestal al aanwezig. We hebben die alvast aangevinkt; pas aan als het anders is.'
+      : 'Vink aan wat er al is. Twijfel je? Laat het dan leeg.';
+  }
+  $('bouwjaar').addEventListener('change', voorstelAl);
+
+  // ---- Berekening ----
+  var plan = null;
+  function bereken() {
+    var T = TYPES[type()] || TYPES.tussen;
+    var opp = num('opp') || T.opp, bj = num('bouwjaar');
+    var leeftijd = !bj ? 1 : bj < 1945 ? 1.15 : bj < 1975 ? 1.05 : bj < 1992 ? 0.9 : 0.7;
+    var gasGeschat = !num('gas'), stroomGeschat = !num('stroom');
+    var gas = num('gas') || Math.round(T.gas * Math.pow(opp / T.opp, 0.7) * leeftijd / 10) * 10;
+    var stroom = num('stroom') || (type() === 'appartement' ? 2000 : 2700);
+    if (al('wp') && gasGeschat) gas = Math.round(gas * 0.4);
+    var kostenNu = gas * GAS + stroom * STROOM;
+
+    var maatregelen = [], overgeslagen = [];
+    var spouwKans = !bj || (bj >= 1920 && bj < 1975);
+    Object.keys(ISOLATIE).forEach(function (k) {
+      var M = ISOLATIE[k], f = k === 'glas' ? T.raam : T[k];
+      if (al(k)) return;
+      if (!f) { overgeslagen.push(M.titel + ' (bij een appartement meestal via de VvE)'); return; }
+      if (k === 'gevel' && !spouwKans) { overgeslagen.push('Spouwmuurisolatie (woningen van ' + (bj < 1920 ? 'vóór 1920 hebben meestal geen spouw' : 'na 1975 hebben meestal al spouwisolatie') + ')'); return; }
+      var m2 = Math.round(opp * f);
+      maatregelen.push({ k: k, titel: M.titel, uitleg: M.uitleg, m2: m2, kosten: m2 * M.prijs, m3: m2 * M.m3 * (bj >= 1992 ? 0.5 : 1), isdeM2: m2 >= M.min ? M.isde : 0 });
+    });
+    // Isolatie kan nooit meer dan 55% van het gasverbruik besparen
+    var tot = maatregelen.reduce(function (a, m) { return a + m.m3; }, 0), max = gas * 0.55;
+    if (tot > max) maatregelen.forEach(function (m) { m.m3 = m.m3 * max / tot; });
+    var isoTellers = maatregelen.filter(function (m) { return m.isdeM2 > 0; }).length;
+    maatregelen.forEach(function (m) {
+      m.subsidie = m.m2 * m.isdeM2 * (isoTellers >= 2 ? 2 : 1);
+      m.besparing = m.m3 * GAS;
+      m.subsidieTekst = m.k === 'glas' ? 'Subsidie: zie RVO' : m.subsidie ? 'Subsidie ' + euro(m.subsidie) : 'Geen ISDE (te klein oppervlak)';
+    });
+    maatregelen.sort(function (a, b) { return (a.kosten - a.subsidie) / a.besparing - (b.kosten - b.subsidie) / b.besparing; });
+
+    var restGas = gas - maatregelen.reduce(function (a, m) { return a + m.m3; }, 0);
+    if (!al('wp') && restGas > 400) {
+      var wpM3 = restGas * 0.6;
+      maatregelen.push({ k: 'wp', titel: 'Hybride warmtepomp', m3: wpM3, kosten: 5500, subsidie: 1025 + 225 * 4,
+        besparing: wpM3 * GAS - wpM3 * KWH_PER_M3 * STROOM, subsidieTekst: 'Subsidie ' + euro(1025 + 225 * 4),
+        uitleg: 'Werkt samen met je cv-ketel en verwarmt het grootste deel van het jaar met stroom. Doe dit pas na het isoleren.' });
+      restGas -= wpM3;
+    }
+    if (!al('pv') && T.pv) {
+      var n = T.pv, kwh = n * 360;
+      maatregelen.push({ k: 'pv', titel: n + ' zonnepanelen', kosten: n * 450, subsidie: 0, m3: 0,
+        besparing: kwh * 0.3 * STROOM + kwh * 0.7 * TERUGLEVER, subsidieTekst: 'Geen subsidie (0% btw)',
+        uitleg: 'Opbrengst ongeveer ' + getal(kwh) + ' kWh per jaar. Let op: vanaf 1 januari 2027 stopt de salderingsregeling. Stroom die je zelf direct gebruikt levert dan het meeste op.' });
+    }
+    maatregelen.forEach(function (m) { m.netto = Math.max(0, m.kosten - m.subsidie); m.tvt = m.besparing > 0 ? m.netto / m.besparing : 0; });
+    var som = function (k) { return maatregelen.reduce(function (a, m) { return a + m[k]; }, 0); };
+    plan = { T: T, opp: opp, bj: bj, gas: gas, stroom: stroom, gasGeschat: gasGeschat, stroomGeschat: stroomGeschat, kostenNu: kostenNu,
+      maatregelen: maatregelen, overgeslagen: overgeslagen, kosten: som('kosten'), subsidie: som('subsidie'), besparing: som('besparing'), dubbel: isoTellers >= 2 };
+    toon(plan);
+  }
+
+  function toon(p) {
+    var adres = bagData ? bagData.adres.weergavenaam : $('postcode').value.toUpperCase() + ' ' + $('huisnummer').value;
+    var h = '<p>Voor je <strong>' + esc(p.T.naam) + '</strong> op <strong>' + esc(adres) + '</strong>' +
+      (p.bj ? ' (bouwjaar ' + p.bj + ')' : '') + ', ' + getal(p.opp) + ' m².</p>';
+    h += '<dl class="tegels">' +
+      '<div class="tegel"><dt>Energiekosten nu</dt><dd>' + euro(p.kostenNu) + ' per jaar</dd></div>' +
+      '<div class="tegel"><dt>Mogelijke besparing</dt><dd>' + euro(p.besparing) + ' per jaar</dd></div>' +
+      '<div class="tegel"><dt>Investering</dt><dd>' + euro(p.kosten) + '</dd></div>' +
+      '<div class="tegel"><dt>Subsidie (ISDE)</dt><dd>' + euro(p.subsidie) + '</dd></div></dl>';
+    h += '<p class="al">Energiekosten nu: ' + getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ' en ' + getal(p.stroom) + ' kWh stroom' + (p.stroomGeschat ? ' (geschat)' : '') +
+      ', tegen € 1,35 per m³ en € 0,26 per kWh. Zonder vaste leveringskosten en netbeheerkosten.</p>';
+    if (!p.maatregelen.length) {
+      h += '<div class="melding"><p><strong>Je woning is al goed op weg.</strong> Een adviseur kijkt graag of er nog meer mogelijk is, bijvoorbeeld een volledig elektrische warmtepomp of een thuisbatterij.</p></div>';
+    } else {
+      h += '<h3>Jouw stappenplan</h3><p class="al">In deze volgorde: eerst isoleren (snelst terugverdiend), daarna installaties.</p><ol class="stappen">';
+      p.maatregelen.forEach(function (m) {
+        h += '<li><h4>' + esc(m.titel) + (m.m2 ? ' <span class="al">(± ' + getal(m.m2) + ' m²)</span>' : '') + '</h4><p>' + esc(m.uitleg) + '</p>' +
+          '<p class="cijfers"><span>Kosten ± ' + euro(m.kosten) + '</span><span>' + esc(m.subsidieTekst) + '</span><span>Besparing ± ' + euro(m.besparing) + ' per jaar</span>' +
+          (m.tvt ? '<span>Terugverdientijd ± ' + (m.tvt < 1 ? '1' : Math.round(m.tvt)) + ' jaar</span>' : '') + '</p></li>';
+      });
+      h += '</ol>';
+    }
+    if (p.overgeslagen.length) h += '<p class="al">Niet meegenomen: ' + esc(p.overgeslagen.join('; ')) + '.</p>';
+    h += '<h3>Check op subsidies</h3><ul>' +
+      '<li><strong>ISDE-subsidie</strong> voor isolatie en warmtepompen. Neem je 2 of meer isolatiemaatregelen binnen 24 maanden, dan krijg je het dubbele bedrag per m²' + (p.dubbel ? ' (al meegerekend)' : '') + '. Aanvragen kan tot 24 maanden na uitvoering via <a href="https://www.rvo.nl/subsidies-financiering/isde" target="_blank" rel="noopener noreferrer">RVO<span class="screen-reader-text"> (opent in nieuw venster)</span></a>.</li>' +
+      '<li><strong>Warmtefonds:</strong> een lening voor verduurzaming met lage rente. Bij een laag inkomen soms renteloos.</li>' +
+      '<li><strong>Je gemeente</strong> heeft soms een eigen regeling, zoals een energiebespaarbon of duurzaamheidslening.</li>' +
+      '<li><strong>Zonnepanelen:</strong> geen subsidie, maar 0% btw bij aanschaf en installatie.</li></ul>';
+    h += '<h3>Extra lenen bij je hypotheek</h3><p>Voor energiebesparende maatregelen kun je in 2026 bovenop je normale leenruimte extra lenen, afhankelijk van het energielabel nu:</p>' +
+      '<table class="tabel-stapel"><caption class="screen-reader-text">Extra leenruimte voor energiebesparende maatregelen per energielabel, 2026</caption><thead><tr><th scope="col">Energielabel</th><th scope="col" class="n">Extra voor verduurzamen</th></tr></thead><tbody>' +
+      [['E, F, G', '€ 20.000'], ['C, D', '€ 15.000'], ['A, B, A+, A++', '€ 10.000'], ['A+++, A++++', '€ 0']].map(function (r) {
+        return '<tr><td data-label="Energielabel">' + r[0] + '</td><td data-label="Extra voor verduurzamen" class="n">' + r[1] + '</td></tr>';
+      }).join('') + '</tbody></table><p class="al">Bron: <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/tijdelijke-regeling-hypothecair-krediet/maximale-hypotheek-op-basis-van-energielabel" target="_blank" rel="noopener noreferrer">Volkshuisvesting Nederland<span class="screen-reader-text"> (opent in nieuw venster)</span></a>. Je leent maximaal 106% van de woningwaarde, en alleen als je inkomen het toelaat.</p>';
+    h += '<div class="voorbehoud" role="note"><strong>Let op:</strong> dit is een indicatie op basis van gemiddelden, geen offerte en geen financieel advies. ' +
+      'Werkelijke kosten, besparing en subsidie hangen af van je woning, je verbruik en de energieprijzen. ' +
+      'Subsidiebedragen: ISDE 2026, onder voorbehoud van de voorwaarden van RVO. Laat je persoonlijk adviseren voordat je beslist.</div>' +
+      '<p><a class="knop oranje" href="../diensten/advies/afspraak-maken/">Plan een persoonlijk duurzaamheidsadvies</a></p>';
+    $('resultaat').innerHTML = h;
+  }
+
+  // ---- Onthouden en vooraf invullen (zelfde opslag als de andere formulieren) ----
+  function bewaar() {
+    if (!api) return;
+    var d = api.lees();
+    var zet = function (k, v) { if (v) d[k] = v; };
+    zet('postcode', $('postcode').value.trim()); zet('huisnummer', $('huisnummer').value.trim()); zet('toevoeging', $('toevoeging').value.trim());
+    zet('naam', $('naam').value.trim()); zet('email', $('email').value.trim()); zet('telefoon', $('telefoon').value.trim());
+    if (bagData) { zet('straat', bagData.adres.straatnaam); zet('woonplaats', bagData.adres.woonplaatsnaam); }
+    api.schrijf(d);
+  }
+  (function vooraf() {
+    if (!api) return;
+    var d = api.lees();
+    var naam = d.naam || [d.voornaam, d.tussenvoegsel, d.achternaam].filter(Boolean).join(' ');
+    [['postcode', d.postcode], ['huisnummer', d.huisnummer], ['toevoeging', d.toevoeging], ['naam', naam], ['email', d.email], ['telefoon', d.telefoon]]
+      .forEach(function (r) { if (r[1] && !$(r[0]).value) $(r[0]).value = r[1]; });
+    var sw = String(d.soortwoning || '').toLowerCase(), map = [['appartement', /appartement|flat|etage/], ['tussen', /tussen/], ['hoek', /hoek/], ['twee', /onder|kap|twee/], ['vrij', /vrijstaand/]];
+    map.forEach(function (m) { if (m[1].test(sw)) form.querySelector('input[name=type][value=' + m[0] + ']').checked = true; });
+    zoek();
+  })();
+
+  // ---- Versturen naar info@positiefwonen.nl ----
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (huidig !== 4) return;
+    if (!controleer(4)) return;
+    if ($('hp').value) return;
+    bewaar();
+    var p = plan, knop = $('verstuur'), uit = $('verstuurd');
+    var regels = p.maatregelen.map(function (m, i) {
+      return (i + 1) + '. ' + m.titel + (m.m2 ? ' (± ' + m.m2 + ' m²)' : '') + ': kosten ' + euro(m.kosten) + ', ' + m.subsidieTekst.toLowerCase() + ', besparing ' + euro(m.besparing) + '/jaar';
+    }).join('\n');
+    var data = {
+      _subject: 'Bespaarcheck: ' + $('naam').value.trim(),
+      _template: 'table', _captcha: 'false', _replyto: $('email').value.trim(),
+      Naam: $('naam').value.trim(), 'E-mailadres': $('email').value.trim(), Telefoonnummer: $('telefoon').value.trim() || '-',
+      Adres: bagData ? bagData.adres.weergavenaam : $('postcode').value + ' ' + $('huisnummer').value + ' ' + $('toevoeging').value,
+      'Soort woning': p.T.naam, Bouwjaar: p.bj || 'onbekend', Woonoppervlak: getal(p.opp) + ' m²',
+      'Al aanwezig': Array.prototype.map.call(form.querySelectorAll('input[name=al]:checked'), function (c) { return c.parentNode.textContent.trim(); }).join(', ') || 'niets',
+      Verbruik: getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ', ' + getal(p.stroom) + ' kWh' + (p.stroomGeschat ? ' (geschat)' : ''),
+      'Energiekosten nu': euro(p.kostenNu) + ' per jaar', Investering: euro(p.kosten), Subsidie: euro(p.subsidie), Besparing: euro(p.besparing) + ' per jaar',
+      Stappenplan: regels || 'Geen maatregelen voorgesteld', Toestemming: 'ja'
+    };
+    knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+    Promise.race([fetch('https://formsubmit.co/ajax/info@positiefwonen.nl', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }),
+      new Promise(function (_, nee) { setTimeout(function () { nee(new Error('timeout')); }, 25000); })])
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status); }); })
+      .then(function () {
+        uit.innerHTML = '<div class="melding"><p><strong>Bedankt, je plan is verstuurd.</strong> We nemen binnen 1 werkdag contact met je op. Wil je het stappenplan bewaren? <button type="button" class="terug" id="afdrukken">Druk af of bewaar als pdf</button></p></div>';
+        knop.hidden = true;
+        $('afdrukken').addEventListener('click', function () { naar(3); setTimeout(function () { window.print(); }, 50); });
+        uit.querySelector('.melding').setAttribute('tabindex', '-1'); uit.querySelector('.melding').focus();
+      })
+      .catch(function () {
+        knop.disabled = false; knop.textContent = 'Verstuur mijn plan';
+        uit.innerHTML = '<div class="melding fout-m" role="alert"><p><strong>Versturen is niet gelukt.</strong> Probeer het opnieuw, mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p></div>';
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -64,9 +64,9 @@ Aanvullend getest en opgelost:
 - Voorinvullen via de URL werkt, bijv. `?soortwoning=Hoekwoning`.
 - Spamfilter via een honeypot-veld.
 
-## Eigen verduurzamingscheck (vervangt Betty Blocks)
+## Bespaarcheck (eigen check, vervangt Betty Blocks)
 
-- Nieuwe pagina `/verduurzamingscheck/`. De knop "Doe de verduurzamingscheck" op de homepage wijst daarheen en opent niet meer in een nieuw tabblad. Er staat geen link naar bettywebblocks.com meer op de site.
+- Nieuwe pagina `/bespaarcheck/` (het oude adres `/verduurzamingscheck/` stuurt door). De knop "Doe de Bespaarcheck" op de homepage wijst daarheen en opent niet meer in een nieuw tabblad. Er staat geen link naar bettywebblocks.com meer op de site.
 - 4 stappen: woning (postcode + huisnummer → BAG-kaart met luchtfoto, bouwjaar en woonoppervlak automatisch), wat heb je al (isolatie, glas, warmtepomp, zonnepanelen, verbruik), persoonlijk stappenplan, en ontvang je plan.
 - Het stappenplan per maatregel: kosten, ISDE-subsidie 2026 (dubbel bij 2 of meer isolatiemaatregelen), besparing per jaar en terugverdientijd. Volgorde: eerst isoleren, dan installaties. Ook: subsidiecheck (ISDE, Warmtefonds, gemeente, 0% btw zonnepanelen) en extra leenruimte per energielabel 2026.
 - Uitgangspunten: CBS-prijzen € 1,35/m³ en € 0,26/kWh; verbruik geschat uit woningtype, oppervlak en bouwjaar als het niet is ingevuld; isolatie bespaart maximaal 55% van het gas; zonnepanelen gerekend na het einde van de salderingsregeling (1-1-2027).
@@ -83,6 +83,16 @@ Aanvullend getest en opgelost:
 - Claims afgezwakt: "garantie op nieuw energielabel" en "verkoopopbrengst gegarandeerd hoger" eruit; rentekorting "bij sommige geldverstrekkers".
 - Taalfouten verbeterd (betekend → betekent, houd → houdt, verduurzaamt → verduurzaamd) en voorbehoud "geen financieel advies" toegevoegd.
 - PDF-metadata: titel, taal (nl-NL), auteur. Let op: het is geen getagde pdf (PDF/UA); de inhoud staat ook op de site.
+
+## Footer, reviews en adviseurs
+
+- Footer onderste regel: "Klachten & wensen" (was "Klachten" in de kolom Contact). Ook in het hoofdmenu heet het nu "Klachten & wensen".
+- Footer kolom Informatie: Bespaarcheck, Verbetercheck, Gratis verduurzaamrapport (Pandwise, nieuw tabblad) en Voor adviseurs.
+- Verbetercheck-pagina: derde knop "Gratis verduurzaamrapport" onder "Jouw CO2 voetafdruk".
+- Kantlijnbanner op mobiel: geen verticale tab meer over de tekst, maar een knop linksonder (belknop rechtsonder).
+- Nieuwe pagina `/voor-adviseurs/`: "Wil je een verduurzaamtool op je eigen website, voor in je CRM? Laat het ons weten." Met voordelen, werkwijze en een formulier naar info@positiefwonen.nl.
+- Trustpilot: de widget werkt alleen op positiefwonen.nl en is vervangen door een vaste badge (Trustpilot-ster, 5 sterren, score 4,5) met een link naar trustpilot.com/review/positiefwonen.nl. De score staat in `TP_SCORE` in `transform.py`.
+- Onder de klantreviews op de homepage: link "Bekijk ook onze Google reviews".
 
 ## Inhoud en claims (ACM/AFM)
 
@@ -148,6 +158,7 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - **Privacyverklaring aanvullen**: postcode en huisnummer gaan vanuit de browser naar PDOK (Kadaster) om de woninggegevens op te halen; formuliergegevens worden tijdens het bezoek in de browser bewaard (sessionStorage) om formulieren voor te vullen.
 - **Cookiemelding**: "Als u doorgaat met deze site, gaat u akkoord" is onder de AVG geen geldige toestemming voor tracking-cookies (Google Analytics). Gebruik Cookiebot met echte keuze, of zet analytics op cookieloos/geanonimiseerd.
 - **Verduurzamingscheck (AFM/ACM)**: bedragen zijn gemiddelden (kosten per m², besparing per m², ISDE 2026). Er staat een duidelijk voorbehoud bij, maar laat de uitgangspunten periodiek controleren; vooral ISDE en energieprijzen veranderen per jaar.
+- **Trustpilot-score (ACM)**: de badge toont 4,5 op verzoek. Trustpilot toonde eerder 4,8 (311 reviews). Een vaste score moet kloppen met de actuele score; werk `TP_SCORE` bij of zet op positiefwonen.nl de officiële widget terug.
 - **Telefoonnummers**: de site gebruikt zowel 073-203 40 81 als 085-200 63 53. Controleer welk nummer juist is.
 - **Toegankelijkheid**: de verklaring zegt eerlijk "voldoet gedeeltelijk". Voor "voldoet volledig" is een onafhankelijk WCAG-onderzoek nodig.
 
