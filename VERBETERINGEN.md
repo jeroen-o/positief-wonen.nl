@@ -86,6 +86,7 @@ Aanvullend getest en opgelost:
 
 ## Footer, reviews en adviseurs
 
+- Klachtenpagina: kop "Klachten & wensen" en "Heb je een klacht en/of een wens?".
 - Footer onderste regel: "Klachten & wensen" (was "Klachten" in de kolom Contact). Ook in het hoofdmenu heet het nu "Klachten & wensen".
 - Footer kolom Informatie: Bespaarcheck, Verbetercheck, Gratis verduurzaamrapport (Pandwise, nieuw tabblad) en Voor adviseurs.
 - Verbetercheck-pagina: derde knop "Gratis verduurzaamrapport" onder "Jouw CO2 voetafdruk".

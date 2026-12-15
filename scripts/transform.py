@@ -289,6 +289,11 @@ class=avia_iconbox_title >Gratis verduurzaamrapport</span></a>'''),
     (r'Start de verduurzamingscheck', 'Start de Bespaarcheck'),
     (r'Doe de verduurzamingscheck', 'Doe de Bespaarcheck'),
     (r'(class=avia-menu-text>)Klachten(</span>)', r'\1Klachten &amp; wensen\2'),
+    # Klachtenpagina: Klachten & wensen
+    (r'(itemprop="headline"\s*>)Klachten(</h1>)', r'\1Klachten &amp; wensen\2'),
+    (r'Heb je een klacht\? Wij zien dat als een kans! Meld het ons gerust\.', 'Heb je een klacht en/of een wens? Wij zien dat als een kans! Meld het ons gerust.'),
+    (r'<title>Klachten - Positief wonen</title>', '<title>Klachten &amp; wensen - Positief wonen</title>'),
+    (r'(content=")Klachten - Positief wonen"', r'\1Klachten &amp; wensen - Positief wonen"'),
 ]
 def fix_content(s):
     for rx, rep in CONTENT_FIXES: s = re.sub(rx, rep, s)
@@ -297,7 +302,7 @@ def fix_content(s):
 # ---------- Footer: Klachten & wensen onderaan, check/rapport/adviseurs bij Informatie ----------
 PANDWISE = 'https://pandwise.nl/woning-verduurzamen/'
 def footer_extra(s, pre):
-    s = re.sub(r'<ul>\s*<li><a\s+href="' + re.escape(pre) + r'contact/klachten/"\s*>Klachten</a></li></ul>', '', s, count=1)
+    s = re.sub(r'<ul>\s*<li><a\s+href=(?:"[^"]*"|[^\s>]+)\s*>Klachten</a></li></ul>', '', s, count=1)
     s = re.sub(r'(<p><a\s+href=https://www\.verbeterjehuis\.nl/wizard/[^>]*><strong>Verbetercheck</strong></a></p>)',
                '<p><a href="' + pre + 'bespaarcheck/"><strong>Bespaarcheck</strong></a></p>\\1'
                '<p><a href="' + PANDWISE + '" target=_blank rel="noopener noreferrer"><strong>Gratis verduurzaamrapport</strong></a></p>'
