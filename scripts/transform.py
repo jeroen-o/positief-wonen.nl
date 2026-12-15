@@ -294,6 +294,8 @@ class=avia_iconbox_title >Gratis verduurzaamrapport</span></a>'''),
     (r'Heb je een klacht\? Wij zien dat als een kans! Meld het ons gerust\.', 'Heb je een klacht en/of een wens? Wij zien dat als een kans! Meld het ons gerust.'),
     (r'<title>Klachten - Positief wonen</title>', '<title>Klachten &amp; wensen - Positief wonen</title>'),
     (r'(content=")Klachten - Positief wonen"', r'\1Klachten &amp; wensen - Positief wonen"'),
+    (r'euro word er 100 euro', 'euro wordt er 100 euro'),
+    (r'\bC02\b', 'CO2'),
 ]
 def fix_content(s):
     for rx, rep in CONTENT_FIXES: s = re.sub(rx, rep, s)
@@ -360,6 +362,16 @@ def menu_home(s, rp, pre):
           ' current-menu-item' if thuis else '', pre or './', ' aria-current=page' if thuis else '')
     return re.sub(r'(<ul\s+role=menu class="menu av-main-nav" id=avia-menu>)', lambda m: m.group(1) + li, s, count=1)
 
+# ---------- Opsommingen en icoonlijsten beginnen met een hoofdletter ("één" -> "Eén") ----------
+def _hoofdletter(t):
+    if t.startswith('één'): return 'Eén' + t[3:]
+    return t[:1].upper() + t[1:]
+def hoofdletters(s):
+    s = re.sub(r"(av_iconlist_title[^>]*>\s*)([a-zé][^<]*)", lambda m: m.group(1) + _hoofdletter(m.group(2)), s)
+    s = re.sub(r'(aria-label="Icoon: )([a-zé][^"]*)', lambda m: m.group(1) + _hoofdletter(m.group(2)), s)
+    s = re.sub(r'(<li>\s*)([a-zé][^<]*)', lambda m: m.group(1) + _hoofdletter(m.group(2)), s)
+    return s
+
 def process_html(s, rp):
     s = patch_calculators(s, rp)
     s = fix_content(s)
@@ -386,6 +398,7 @@ def process_html(s, rp):
     # Link naar toegankelijkheidsverklaring in de footer
     s = re.sub(r'(>Cookie instellingen</a>)', r'\1 | <a href="' + ('../' * rp.count('/')) + 'toegankelijkheid/">Toegankelijkheid</a>', s, count=1)
     s = partner(s)
+    s = hoofdletters(s)
     s = menu_home(s, rp, '../' * rp.count('/'))
     s = footer_extra(s, '../' * rp.count('/'))
     s = trustpilot(s)

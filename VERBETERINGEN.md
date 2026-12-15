@@ -86,6 +86,7 @@ Aanvullend getest en opgelost:
 
 ## Footer, reviews en adviseurs
 
+- Opsommingen en icoonlijsten beginnen met een hoofdletter ("Eén aanspreekpunt", "Besparing al snel …", "Stijging wooncomfort …"); "word er" → "wordt er", "C02" → "CO2".
 - Klachtenpagina: kop "Klachten & wensen" en "Heb je een klacht en/of een wens?".
 - Footer onderste regel: "Klachten & wensen" (was "Klachten" in de kolom Contact). Ook in het hoofdmenu heet het nu "Klachten & wensen".
 - Footer kolom Informatie: Bespaarcheck, Verbetercheck, Gratis verduurzaamrapport (Pandwise, nieuw tabblad) en Voor adviseurs.
