@@ -97,7 +97,7 @@ a.prijslink:focus-visible .prijswrapper-hero{outline:3px solid #1a1a1a;outline-o
 [class^="prijswrapper"],[class*=" prijswrapper"]{animation:none!important}
 
 /* Sticky navigatie */
-.pw-sticky #header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:501}
+html.pw-sticky #top #header,html.pw-sticky #header{position:fixed!important;top:0!important;left:0;right:0;width:100%;z-index:501;transform:none!important}
 .pw-scrolled #header{box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .pw-scrolled #header .header_bg{background-color:#fff!important;opacity:1!important}
 .pw-scrolled #header_meta{display:none}

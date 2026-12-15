@@ -4,6 +4,9 @@ Gebruik: python3 -I transform.py <raw_dir> <out_dir> <assets_dir>
 import re, sys, os, shutil, posixpath, urllib.parse
 
 RAW, OUT, ASSETS = sys.argv[1:4]
+import hashlib as _h
+# Versie in de URL, zodat browsers (vooral Safari op iOS) na een wijziging niet de oude versie uit de cache gebruiken
+ASSET_V = {k: _h.md5(open(os.path.join(ASSETS, f), 'rb').read()).hexdigest()[:8] for k, f in (('css', 'pw-a11y.css'), ('js', 'pw-enhance.js'))}
 HOST_RE = r'(?:https?:)?//(?:www\.)?positiefwonen\.nl'
 
 def exists_local(p):
@@ -292,8 +295,8 @@ def process_html(s, rp):
     s = re.sub(r'(<meta\s[^>]*name=["\']?viewport["\']?[^>]*content=["\'])[^"\']*', r'\1width=device-width, initial-scale=1', s, count=1, flags=re.S)
     s = re.sub(r'(<body\b[^>]*>)', r'\1<a class=pw-skip-link href="#main">Direct naar de inhoud</a>', s, count=1, flags=re.S)
     s = s.replace('id=main role=main', 'id=main role=main tabindex=-1', 1)
-    s = s.replace('</head>', '<link rel=stylesheet href="%sassets/pw-a11y.css">\n</head>' % depth_prefix, 1)
-    s = s.replace('</body>', '<script src="%sassets/pw-enhance.js" defer></script>\n</body>' % depth_prefix, 1)
+    s = s.replace('</head>', '<link rel=stylesheet href="%sassets/pw-a11y.css?v=%s">\n</head>' % (depth_prefix, ASSET_V['css']), 1)
+    s = s.replace('</body>', '<script src="%sassets/pw-enhance.js?v=%s" defer></script>\n</body>' % (depth_prefix, ASSET_V['js']), 1)
     return s
 
 COLOR_MAP = [
