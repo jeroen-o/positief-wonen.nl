@@ -170,3 +170,17 @@ html{scroll-padding-bottom:84px}
 .pw-reviews{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;padding:6px 0}
 #top .pw-google{color:#1f5c16!important;text-decoration:underline!important;font-weight:700}
 .phone-info .pw-tp{justify-content:center}
+
+/* Footer: partnerkaart Woonnu */
+.pw-partner{margin-top:8px;max-width:320px}
+#top .pw-partner-kop{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:10px}
+.pw-partner-kop::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.45)}
+#top .pw-partner-kaart{display:block;background:#fff;border-radius:14px;padding:14px 14px 11px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}
+#top .pw-partner-kaart:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#top .pw-partner-kaart:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #1a1a1a}
+.pw-partner-kaart img{display:block;width:100%;height:auto;margin:0 0 10px}
+#top .pw-partner-link{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e6e6e6;padding-top:9px;font-size:15px!important;line-height:1.3!important;font-weight:700;color:#1f5c16!important}
+#top .pw-partner-kaart:hover .pw-partner-link{text-decoration:underline}
+.pw-partner-pijl{transition:transform .2s ease}
+.pw-partner-kaart:hover .pw-partner-pijl{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){#top .pw-partner-kaart,.pw-partner-pijl{transition:none}#top .pw-partner-kaart:hover{transform:none}}

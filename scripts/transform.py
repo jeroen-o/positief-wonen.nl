@@ -336,6 +336,17 @@ def trustpilot(s):
     s = re.sub(r'<script async src="https://widget\.trustpilot\.com/bootstrap/v5/tp\.widget\.bootstrap\.min\.js"></script>', '', s)
     return s
 
+# ---------- Footer: partnerblok Woonnu als kaart ----------
+PARTNER_RE = re.compile(r"<section\s+class='av_textblock_section av-kx5wh5u4-[^']*'[^>]*>\s*<div\s+class=avia_textblock[^>]*><p><strong>Partner van:</strong></p></div></section>\s*(?:<style[^>]*>.*?</style>)?\s*<div\s+class='avia-image-container av-ma3wz95u-.*?<img[^>]*?src=(\S+)[^>]*>\s*</a></div></div></div>", re.S)
+def partner(s):
+    def rep(m):
+        src = m.group(1).strip('"\'')
+        return ('<div class=pw-partner><p class=pw-partner-kop>Partner van</p>'
+                '<a class=pw-partner-kaart href=https://woonnu.nl/positief-wonen/ target=_blank rel="noopener noreferrer">'
+                '<img src="%s" alt="Woonnu, onderdeel van Nationale-Nederlanden" width=519 height=111 loading=lazy decoding=async>'
+                '<span class=pw-partner-link>Over onze samenwerking<span class=pw-partner-pijl aria-hidden=true> →</span></span></a></div>') % src
+    return PARTNER_RE.sub(rep, s, count=1)
+
 def process_html(s, rp):
     s = patch_calculators(s, rp)
     s = fix_content(s)
@@ -361,6 +372,7 @@ def process_html(s, rp):
     s = share_meta(s, rp)
     # Link naar toegankelijkheidsverklaring in de footer
     s = re.sub(r'(>Cookie instellingen</a>)', r'\1 | <a href="' + ('../' * rp.count('/')) + 'toegankelijkheid/">Toegankelijkheid</a>', s, count=1)
+    s = partner(s)
     s = footer_extra(s, '../' * rp.count('/'))
     s = trustpilot(s)
     # 5. Toegankelijkheid

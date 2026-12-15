@@ -93,6 +93,7 @@ Aanvullend getest en opgelost:
 - Nieuwe pagina `/voor-adviseurs/`: "Wil je een verduurzaamtool op je eigen website, voor in je CRM? Laat het ons weten." Met voordelen, werkwijze en een formulier naar info@positiefwonen.nl.
 - Trustpilot: de widget werkt alleen op positiefwonen.nl en is vervangen door een vaste badge (Trustpilot-ster, 5 sterren, score 4,5) met een link naar trustpilot.com/review/positiefwonen.nl. De score staat in `TP_SCORE` in `transform.py`.
 - Onder de klantreviews op de homepage: link "Bekijk ook onze Google reviews".
+- Footer "Partner van": Woonnu-logo in een witte kaart met afgeronde hoeken, schaduw en de link "Over onze samenwerking →"; kop in kleine hoofdletters met lijn.
 
 ## Inhoud en claims (ACM/AFM)
 
