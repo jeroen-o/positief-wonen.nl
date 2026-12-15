@@ -70,7 +70,7 @@ Aanvullend getest en opgelost:
 - 4 stappen: woning (postcode + huisnummer → BAG-kaart met luchtfoto, bouwjaar en woonoppervlak automatisch), wat heb je al (isolatie, glas, warmtepomp, zonnepanelen, verbruik), persoonlijk stappenplan, en ontvang je plan.
 - Het stappenplan per maatregel: kosten, ISDE-subsidie 2026 (dubbel bij 2 of meer isolatiemaatregelen), besparing per jaar en terugverdientijd. Volgorde: eerst isoleren, dan installaties. Ook: subsidiecheck (ISDE, Warmtefonds, gemeente, 0% btw zonnepanelen) en extra leenruimte per energielabel 2026.
 - Uitgangspunten: CBS-prijzen € 1,35/m³ en € 0,26/kWh; verbruik geschat uit woningtype, oppervlak en bouwjaar als het niet is ingevuld; isolatie bespaart maximaal 55% van het gas; zonnepanelen gerekend na het einde van de salderingsregeling (1-1-2027).
-- Versturen gaat naar info@positiefwonen.nl (FormSubmit) met het hele stappenplan in de mail. Daarna kan de klant het plan afdrukken of als pdf bewaren.
+- Stap 4 "Download mijn plan": de klant downloadt direct een pdf van het stappenplan (A4, huisstijl, gemaakt in de browser zonder externe dienst) en de aanvraag gaat tegelijk naar info@positiefwonen.nl (FormSubmit). Lukt versturen niet, dan heeft de klant de pdf toch en ziet hij hoe hij contact opneemt. Knop "Download opnieuw".
 - Gegevens vullen de andere formulieren voor, en andersom.
 - Getest: axe 0 overtredingen in alle 4 stappen, desktop en mobiel; foutmeldingen bij het veld, focus naar de eerste fout.
 

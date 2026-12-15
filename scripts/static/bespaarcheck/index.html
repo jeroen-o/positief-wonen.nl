@@ -121,7 +121,7 @@ footer a{color:#fff}
   <li data-s="1" aria-current="step">Stap 1<span>: Je woning</span></li>
   <li data-s="2">Stap 2<span>: Wat heb je al</span></li>
   <li data-s="3">Stap 3<span>: Je stappenplan</span></li>
-  <li data-s="4">Stap 4<span>: Ontvang je plan</span></li>
+  <li data-s="4">Stap 4<span>: Download je plan</span></li>
 </ol>
 
 <section id="stap-1" aria-labelledby="k1">
@@ -176,12 +176,12 @@ footer a{color:#fff}
 <section id="stap-3" aria-labelledby="k3" hidden>
   <h2 id="k3" tabindex="-1">Stap 3 van 4: Jouw persoonlijke stappenplan</h2>
   <div id="resultaat"></div>
-  <div class="knoppen"><button type="button" class="terug" data-naar="2">Vorige stap</button><button type="button" data-naar="4">Ontvang mijn plan</button></div>
+  <div class="knoppen"><button type="button" class="terug" data-naar="2">Vorige stap</button><button type="button" data-naar="4">Download mijn plan</button></div>
 </section>
 
 <section id="stap-4" aria-labelledby="k4" hidden>
-  <h2 id="k4" tabindex="-1">Stap 4 van 4: Ontvang je plan en advies</h2>
-  <p>Laat je gegevens achter. Je ontvangt binnen 1 werkdag je stappenplan en een adviseur neemt vrijblijvend contact met je op.</p>
+  <h2 id="k4" tabindex="-1">Stap 4 van 4: Download je plan</h2>
+  <p>Vul je gegevens in en download je persoonlijke stappenplan als pdf. Een adviseur neemt binnen 1 werkdag vrijblijvend contact met je op om het plan door te nemen.</p>
   <div class="rij">
     <div><label for="naam">Naam</label><input type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-fout"><p class="fout" id="naam-fout" hidden></p></div>
     <div><label for="email">E-mailadres</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-fout"><p class="fout" id="email-fout" hidden></p></div>
@@ -191,7 +191,7 @@ footer a{color:#fff}
   <p class="fout" id="akkoord-fout" hidden></p>
   <div class="hp" aria-hidden="true"><label for="hp">Laat dit veld leeg</label><input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
   <div id="verstuurd" role="status" aria-live="polite"></div>
-  <div class="knoppen"><button type="button" class="terug" data-naar="3">Vorige stap</button><button type="submit" id="verstuur">Verstuur mijn plan</button></div>
+  <div class="knoppen"><button type="button" class="terug" data-naar="3">Vorige stap</button><button type="submit" id="verstuur">Download mijn plan</button></div>
 </section>
 </form>
 
@@ -446,7 +446,114 @@ footer a{color:#fff}
     zoek();
   })();
 
-  // ---- Versturen naar info@positiefwonen.nl ----
+  // ---- PDF maken (zonder externe bibliotheek; Helvetica, WinAnsi) ----
+  var BREED = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var WIN = { '€': 128, '‚': 130, '„': 132, '…': 133, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151 };
+  function winAnsi(t) {
+    return String(t).replace(/→/g, '->').replace(/[^\x20-\x7e\x80-\x9f\xa0-\xff€‚„…‘’“”•–—]/g, '').replace(/[€‚„…‘’“”•–—]/g, function (c) { return String.fromCharCode(WIN[c]); });
+  }
+  function breedte(t, maat, vet) {
+    var w = 0; for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); w += (c >= 32 && c <= 126) ? BREED[c - 32] : 556; }
+    return w * maat / 1000 * (vet ? 1.06 : 1);
+  }
+  function maakPdf(p, adres) {
+    var W = 595, H = 842, M = 50, pages = [], ops = null, y = 0;
+    function nieuwePagina() { ops = []; pages.push(ops); y = H - M; }
+    function ruimte(h) { if (y - h < M + 30) nieuwePagina(); }
+    function tekst(t, x, yy, maat, vet, kleur) {
+      ops.push((kleur || '0.1 0.1 0.1') + ' rg BT /' + (vet ? 'F2' : 'F1') + ' ' + maat + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + winAnsi(t).replace(/[\\()]/g, '\\$&') + ') Tj ET');
+    }
+    function alinea(t, opt) {
+      opt = opt || {}; var maat = opt.maat || 10.5, vet = !!opt.vet, x = M + (opt.in || 0), max = W - M - x, lh = maat * 1.4;
+      var woorden = winAnsi(t).split(' '), regel = '';
+      woorden.forEach(function (w) {
+        var test = regel ? regel + ' ' + w : w;
+        if (breedte(test, maat, vet) > max && regel) { ruimte(lh); tekst(regel, x, y, maat, vet, opt.kleur); y -= lh; regel = w; } else regel = test;
+      });
+      if (regel) { ruimte(lh); tekst(regel, x, y, maat, vet, opt.kleur); y -= lh; }
+      y -= opt.na || 3;
+    }
+    function kop(t) { y -= 8; ruimte(40); tekst(t, M, y, 14, true, '0.12 0.36 0.09'); y -= 22; }
+    nieuwePagina();
+    // kopbalk
+    ops.push('0.12 0.36 0.09 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
+    tekst('Positief Wonen', M, H - 42, 20, true, '1 1 1');
+    tekst('Bespaarcheck', W - M - breedte('Bespaarcheck', 12, true), H - 40, 12, true, '1 1 1');
+    y = H - 110;
+    tekst('Jouw persoonlijke stappenplan', M, y, 20, true, '0.12 0.36 0.09'); y -= 26;
+    alinea(adres + ' · ' + p.T.naam + (p.bj ? ' · bouwjaar ' + p.bj : '') + ' · ' + getal(p.opp) + ' m²', { maat: 11 });
+    alinea('Gemaakt op ' + new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' voor ' + $('naam').value.trim(), { maat: 9.5, kleur: '0.3 0.3 0.3', na: 10 });
+    // tegels
+    var tegels = [['Energiekosten nu', euro(p.kostenNu) + ' /jaar'], ['Mogelijke besparing', euro(p.besparing) + ' /jaar'], ['Investering', euro(p.kosten)], ['Subsidie (ISDE)', euro(p.subsidie)]];
+    var tw = (W - 2 * M - 30) / 4;
+    tegels.forEach(function (t, i) {
+      var x = M + i * (tw + 10);
+      ops.push('0.95 0.98 0.95 rg ' + x + ' ' + (y - 46) + ' ' + tw.toFixed(1) + ' 52 re f');
+      tekst(t[0], x + 8, y - 10, 8.5, false, '0.25 0.25 0.25');
+      tekst(t[1], x + 8, y - 32, 12.5, true, '0.12 0.36 0.09');
+    });
+    y -= 62;
+    alinea('Verbruik: ' + getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ' en ' + getal(p.stroom) + ' kWh stroom' + (p.stroomGeschat ? ' (geschat)' : '') + ', tegen € 1,35 per m³ en € 0,26 per kWh (CBS). Zonder vaste leverings- en netbeheerkosten.', { maat: 9, kleur: '0.3 0.3 0.3' });
+    kop('Jouw stappenplan');
+    if (!p.maatregelen.length) alinea('Je woning is al goed op weg. Een adviseur kijkt graag of er nog meer mogelijk is, bijvoorbeeld een volledig elektrische warmtepomp of een thuisbatterij.');
+    else alinea('In deze volgorde: eerst isoleren (snelst terugverdiend), daarna installaties.', { maat: 10, kleur: '0.3 0.3 0.3', na: 6 });
+    p.maatregelen.forEach(function (m, i) {
+      ruimte(70);
+      alinea((i + 1) + '. ' + m.titel + (m.m2 ? ' (± ' + getal(m.m2) + ' m²)' : ''), { maat: 12, vet: true, na: 1 });
+      alinea(m.uitleg, { in: 14, maat: 10 });
+      alinea('Kosten ± ' + euro(m.kosten) + '   •   ' + m.subsidieTekst + '   •   Besparing ± ' + euro(m.besparing) + ' per jaar' + (m.tvt ? '   •   Terugverdientijd ± ' + (m.tvt < 1 ? 1 : Math.round(m.tvt)) + ' jaar' : ''), { in: 14, maat: 9.5, vet: true, kleur: '0.12 0.36 0.09', na: 8 });
+    });
+    if (p.overgeslagen.length) alinea('Niet meegenomen: ' + p.overgeslagen.join('; ') + '.', { maat: 9.5, kleur: '0.3 0.3 0.3' });
+    kop('Check op subsidies');
+    ['ISDE-subsidie voor isolatie en warmtepompen. Neem je 2 of meer isolatiemaatregelen binnen 24 maanden, dan krijg je het dubbele bedrag per m². Aanvragen via rvo.nl tot 24 maanden na uitvoering.',
+     'Warmtefonds: een lening voor verduurzaming met lage rente; bij een laag inkomen soms renteloos.',
+     'Je gemeente heeft soms een eigen regeling, zoals een energiebespaarbon of duurzaamheidslening.',
+     'Zonnepanelen: geen subsidie, maar 0% btw. Let op: vanaf 1 januari 2027 stopt de salderingsregeling.'].forEach(function (t) { alinea('•  ' + t, { maat: 10 }); });
+    kop('Extra lenen bij je hypotheek (2026)');
+    alinea('Voor energiebesparende maatregelen kun je extra lenen, afhankelijk van het energielabel nu: E, F, G € 20.000 · C, D € 15.000 · A, B, A+, A++ € 10.000 · A+++, A++++ € 0. Maximaal 106% van de woningwaarde en alleen als je inkomen het toelaat. Bron: Volkshuisvesting Nederland.', { maat: 10 });
+    y -= 6;
+    alinea('Let op: dit is een indicatie op basis van gemiddelden, geen offerte en geen financieel advies. Werkelijke kosten, besparing en subsidie hangen af van je woning, je verbruik en de energieprijzen. Subsidiebedragen: ISDE 2026, onder voorbehoud van de voorwaarden van RVO.', { maat: 9, kleur: '0.48 0.27 0' , na: 10});
+    kop('Volgende stap');
+    alinea('Een adviseur van Positief Wonen neemt binnen 1 werkdag contact met je op om dit plan door te nemen. Liever zelf een afspraak plannen? Ga naar positiefwonen.nl of bel 073-203 40 81.', { maat: 10.5 });
+    // voetregels
+    pages.forEach(function (o, i) {
+      o.push('0.4 0.4 0.4 rg BT /F1 8 Tf ' + M + ' 28 Td (' + winAnsi('Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · info@positiefwonen.nl · 073-203 40 81') + ') Tj ET');
+      o.push('0.4 0.4 0.4 rg BT /F1 8 Tf ' + (W - M - 50) + ' 28 Td (' + winAnsi('pagina ' + (i + 1) + ' van ' + pages.length) + ') Tj ET');
+    });
+    // PDF-objecten
+    var obj = [], n = pages.length;
+    obj[1] = '<< /Type /Catalog /Pages 2 0 R /Lang (nl-NL) >>';
+    var kids = []; for (var k = 0; k < n; k++) kids.push((5 + 2 * k) + ' 0 R');
+    obj[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>';
+    obj[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    obj[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    pages.forEach(function (o, k) {
+      var inhoud = o.join('\n');
+      obj[5 + 2 * k] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + 2 * k) + ' 0 R >>';
+      obj[6 + 2 * k] = '<< /Length ' + inhoud.length + ' >>\nstream\n' + inhoud + '\nendstream';
+    });
+    var info = 5 + 2 * n;
+    obj[info] = '<< /Title (' + winAnsi('Stappenplan Bespaarcheck - Positief Wonen') + ') /Author (Positief Wonen) /Creator (positiefwonen.nl) >>';
+    var out = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n', xref = [];
+    for (var i = 1; i < obj.length; i++) { xref[i] = out.length; out += i + ' 0 obj\n' + obj[i] + '\nendobj\n'; }
+    var start = out.length;
+    out += 'xref\n0 ' + obj.length + '\n0000000000 65535 f \n';
+    for (i = 1; i < obj.length; i++) out += ('0000000000' + xref[i]).slice(-10) + ' 00000 n \n';
+    out += 'trailer\n<< /Size ' + obj.length + ' /Root 1 0 R /Info ' + info + ' 0 R >>\nstartxref\n' + start + '\n%%EOF';
+    var bytes = new Uint8Array(out.length);
+    for (i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+    return new Blob([bytes], { type: 'application/pdf' });
+  }
+  var pdfUrl = null;
+  function download(adres) {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(maakPdf(plan, adres));
+    var a = document.createElement('a');
+    a.href = pdfUrl; a.download = 'stappenplan-bespaarcheck-positief-wonen.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---- Download + versturen naar info@positiefwonen.nl ----
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (huidig !== 4) return;
@@ -454,6 +561,8 @@ footer a{color:#fff}
     if ($('hp').value) return;
     bewaar();
     var p = plan, knop = $('verstuur'), uit = $('verstuurd');
+    var adres = bagData ? bagData.adres.weergavenaam : ($('postcode').value.toUpperCase() + ' ' + $('huisnummer').value + ' ' + $('toevoeging').value).trim();
+    download(adres);
     var regels = p.maatregelen.map(function (m, i) {
       return (i + 1) + '. ' + m.titel + (m.m2 ? ' (± ' + m.m2 + ' m²)' : '') + ': kosten ' + euro(m.kosten) + ', ' + m.subsidieTekst.toLowerCase() + ', besparing ' + euro(m.besparing) + '/jaar';
     }).join('\n');
@@ -461,26 +570,28 @@ footer a{color:#fff}
       _subject: 'Bespaarcheck: ' + $('naam').value.trim(),
       _template: 'table', _captcha: 'false', _replyto: $('email').value.trim(),
       Naam: $('naam').value.trim(), 'E-mailadres': $('email').value.trim(), Telefoonnummer: $('telefoon').value.trim() || '-',
-      Adres: bagData ? bagData.adres.weergavenaam : $('postcode').value + ' ' + $('huisnummer').value + ' ' + $('toevoeging').value,
+      Adres: adres,
       'Soort woning': p.T.naam, Bouwjaar: p.bj || 'onbekend', Woonoppervlak: getal(p.opp) + ' m²',
       'Al aanwezig': Array.prototype.map.call(form.querySelectorAll('input[name=al]:checked'), function (c) { return c.parentNode.textContent.trim(); }).join(', ') || 'niets',
       Verbruik: getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ', ' + getal(p.stroom) + ' kWh' + (p.stroomGeschat ? ' (geschat)' : ''),
       'Energiekosten nu': euro(p.kostenNu) + ' per jaar', Investering: euro(p.kosten), Subsidie: euro(p.subsidie), Besparing: euro(p.besparing) + ' per jaar',
       Stappenplan: regels || 'Geen maatregelen voorgesteld', Toestemming: 'ja'
     };
-    knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+    var opnieuw = ' <button type="button" class="terug" id="opnieuw">Download opnieuw</button>';
+    function knopOpnieuw() { var b = $('opnieuw'); if (b) b.addEventListener('click', function () { download(adres); }); }
+    knop.disabled = true; knop.textContent = 'Bezig…';
+    uit.innerHTML = '<div class="melding"><p><strong>Je plan wordt gedownload.</strong> We sturen je aanvraag nu naar een adviseur…</p></div>';
     Promise.race([fetch('https://formsubmit.co/ajax/info@positiefwonen.nl', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }),
       new Promise(function (_, nee) { setTimeout(function () { nee(new Error('timeout')); }, 25000); })])
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status); }); })
       .then(function () {
-        uit.innerHTML = '<div class="melding"><p><strong>Bedankt, je plan is verstuurd.</strong> We nemen binnen 1 werkdag contact met je op. Wil je het stappenplan bewaren? <button type="button" class="terug" id="afdrukken">Druk af of bewaar als pdf</button></p></div>';
-        knop.hidden = true;
-        $('afdrukken').addEventListener('click', function () { naar(3); setTimeout(function () { window.print(); }, 50); });
-        uit.querySelector('.melding').setAttribute('tabindex', '-1'); uit.querySelector('.melding').focus();
+        uit.innerHTML = '<div class="melding" tabindex="-1"><p><strong>Je plan is gedownload.</strong> Je vindt het als pdf in je downloads. Een adviseur neemt binnen 1 werkdag contact met je op.' + opnieuw + '</p></div>';
+        knop.hidden = true; knopOpnieuw(); uit.firstChild.focus();
       })
       .catch(function () {
-        knop.disabled = false; knop.textContent = 'Verstuur mijn plan';
-        uit.innerHTML = '<div class="melding fout-m" role="alert"><p><strong>Versturen is niet gelukt.</strong> Probeer het opnieuw, mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p></div>';
+        knop.disabled = false; knop.textContent = 'Download mijn plan';
+        uit.innerHTML = '<div class="melding fout-m" role="alert" tabindex="-1"><p><strong>Je plan is gedownload, maar je aanvraag kwam niet bij ons aan.</strong> Wil je dat een adviseur contact opneemt? Mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.' + opnieuw + '</p></div>';
+        knopOpnieuw(); uit.firstChild.focus();
       });
   });
 })();
