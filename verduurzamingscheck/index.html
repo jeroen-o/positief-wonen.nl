@@ -198,7 +198,7 @@ footer a{color:#fff}
 <p class="al">Liever direct persoonlijk advies? <a href="../diensten/advies/afspraak-maken/">Plan een adviesgesprek</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p>
 </div></main>
 <footer><div class="wrap"><p>© Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · <a href="../algemene-voorwaarden/">Algemene voorwaarden</a> · <a href="../gebruiksvoorwaarden/">Gebruiksvoorwaarden</a> · <a href="../toegankelijkheid/">Toegankelijkheid</a></p></div></footer>
-<script src="../assets/pw-woning.js?v=4a5546ba"></script>
+<script src="../assets/pw-woning.js?v=ea04a430"></script>
 <script>
 (function () {
   'use strict';
@@ -469,7 +469,8 @@ footer a{color:#fff}
       Stappenplan: regels || 'Geen maatregelen voorgesteld', Toestemming: 'ja'
     };
     knop.disabled = true; knop.textContent = 'Bezig met versturen…';
-    fetch('https://formsubmit.co/ajax/info@positiefwonen.nl', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+    Promise.race([fetch('https://formsubmit.co/ajax/info@positiefwonen.nl', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }),
+      new Promise(function (_, nee) { setTimeout(function () { nee(new Error('timeout')); }, 25000); })])
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status); }); })
       .then(function () {
         uit.innerHTML = '<div class="melding"><p><strong>Bedankt, je plan is verstuurd.</strong> We nemen binnen 1 werkdag contact met je op. Wil je het stappenplan bewaren? <button type="button" class="terug" id="afdrukken">Druk af of bewaar als pdf</button></p></div>';
@@ -479,7 +480,7 @@ footer a{color:#fff}
       })
       .catch(function () {
         knop.disabled = false; knop.textContent = 'Verstuur mijn plan';
-        uit.innerHTML = '<div class="melding fout-m"><p><strong>Versturen is niet gelukt.</strong> Probeer het opnieuw, mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p></div>';
+        uit.innerHTML = '<div class="melding fout-m" role="alert"><p><strong>Versturen is niet gelukt.</strong> Probeer het opnieuw, mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of bel <a href="tel:+31732034081">073-203 40 81</a>.</p></div>';
       });
   });
 })();

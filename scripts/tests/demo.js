@@ -1,0 +1,32 @@
+const { chromium, devices } = require('playwright');
+const B='https://jeroen-o.github.io/positief-wonen.nl/';const D='/tmp/claude-0/s/005707611078/scratchpad/ux/demo-';
+(async()=>{const b=await chromium.launch();const c=await b.newContext(devices['iPhone 13']);const p=await c.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+let resp=null;p.on('response',async r=>{if(r.url().includes('formsubmit.co')){resp=r.status()+' '+(await r.text().catch(()=>''))}});
+await p.goto(B+'verduurzamingscheck/?'+Date.now());
+await p.fill('#postcode','3864LD');await p.fill('#huisnummer','62');await p.locator('#huisnummer').blur();
+await p.waitForSelector('.pw-woning-gegevens',{timeout:25000});await p.waitForFunction(()=>{const i=document.querySelector('.pw-woning-foto img');return i&&i.complete&&i.naturalWidth>0},null,{timeout:20000}).catch(()=>console.log('luchtfoto niet geladen'));
+console.log('BAG:',(await p.$$eval('.pw-woning-gegevens dt,.pw-woning-gegevens dd',e=>e.map(x=>x.textContent))).join(' | '));
+console.log('tip:',await p.textContent('.pw-woning-tip').catch(()=>'-'));
+console.log('voorgesteld type:',await p.evaluate(()=>(document.querySelector('input[name=type]:checked')||{}).value));
+await p.screenshot({path:D+'1.png',fullPage:true});
+if(!await p.evaluate(()=>document.querySelector('input[name=type]:checked')))await p.check('input[name=type][value=vrij]',{force:true});
+await p.click('button[data-naar="2"]');
+console.log('al aangevinkt:',await p.$$eval('input[name=al]:checked',e=>e.map(x=>x.value)),'|',await p.textContent('#al-hulp'));
+await p.click('button[data-naar="3"]');
+console.log('tegels:',(await p.$$eval('.tegel',t=>t.map(x=>x.textContent))).join(' | '));
+console.log('stappen:\n  '+(await p.$$eval('.stappen li',t=>t.map(x=>x.querySelector('h4').textContent+' — '+x.querySelector('.cijfers').textContent))).join('\n  '));
+console.log('niet meegenomen:',await p.$eval('#resultaat',r=>{const x=[...r.querySelectorAll('p.al')].find(p=>/Niet meegenomen/.test(p.textContent));return x?x.textContent:'-'}));
+console.log('verbruik:',await p.$eval('#resultaat p.al',x=>x.textContent));
+await p.screenshot({path:D+'3.png',fullPage:true});
+await p.click('button[data-naar="4"]');
+await p.fill('#naam','Jeroen Oversteegen (test)');await p.fill('#email','jeroenoversteegen@gmail.com');await p.check('#akkoord',{force:true});
+await p.click('#verstuur');await p.waitForFunction(()=>document.querySelector('#verstuurd').textContent.trim(),null,{timeout:30000}).catch(()=>{});
+console.log('resultaat versturen:',(await p.textContent('#verstuurd')).trim(),'| server:',resp);
+await p.screenshot({path:D+'4.png'});
+for(const u of ['diensten/energielabel/bestellen/','contact/','diensten/advies/afspraak-maken/']){
+ await p.goto(B+u);await p.waitForTimeout(2500);
+ const v=await p.evaluate(()=>[...document.querySelectorAll('form input')].filter(i=>i.value&&!['hidden','radio','checkbox','submit','button'].includes(i.type)&&i.offsetParent).map(i=>i.value));
+ console.log(u,'voorgevuld:',v.join(', '),'| melding:',await p.evaluate(()=>!!document.querySelector('.pw-voorinvul')),'| BAG-kaart:',await p.evaluate(()=>{const k=document.querySelector('.pw-woning:not(.pw-woning-kopie)');return k?(!k.hidden&&k.textContent.slice(0,60)):'geen'}));
+}
+console.log('JS-fouten:',errs);await b.close()})();

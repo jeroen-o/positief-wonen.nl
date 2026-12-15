@@ -244,11 +244,12 @@
     if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.dataset.pwLabel = btn.value || btn.textContent; if (btn.value) btn.value = 'Bezig met versturen…'; else btn.textContent = 'Bezig met versturen…'; }
     live(form, 'Het formulier wordt verstuurd.');
 
-    fetch(ENDPOINT, {
+    // Geen antwoord binnen 25 seconden: foutmelding tonen in plaats van eindeloos wachten
+    Promise.race([fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+    }), new Promise(function (_, nee) { setTimeout(function () { nee(new Error('timeout')); }, 25000); })]).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || String(res.j.success) === 'false') throw new Error(res.j.message || 'Versturen mislukt');
         var wrap = form.closest('.gform_wrapper') || form;

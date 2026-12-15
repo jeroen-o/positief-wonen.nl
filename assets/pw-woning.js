@@ -105,8 +105,9 @@
       d.voornaam = delen.shift();
       d.achternaam = delen.join(' ');
     }
-    var hn = /^(\d+)\s*-?\s*([a-zA-Z0-9]+)$/.exec(d.huisnummer || '');
-    if (hn && v.toevoeging) { d = Object.assign({}, d, { huisnummer: hn[1], toevoeging: d.toevoeging || hn[2].toUpperCase() }); }
+    // "12B" of "12-2" splitsen in huisnummer + toevoeging; "62" blijft 62
+    var hn = /^(\d+)(?:\s*-\s*([a-zA-Z0-9]+)|\s*([a-zA-Z][a-zA-Z0-9]*))$/.exec(String(d.huisnummer || '').trim());
+    if (hn && v.toevoeging) { d = Object.assign({}, d, { huisnummer: hn[1], toevoeging: d.toevoeging || (hn[2] || hn[3]).toUpperCase() }); }
     Object.keys(v).forEach(function (k) {
       if (BEWAREN.indexOf(k) < 0) return;
       v[k].forEach(function (el) {
