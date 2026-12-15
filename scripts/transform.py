@@ -233,6 +233,9 @@ def share_meta(s, rp):
 # Inhoudelijke correcties: verouderde jaartallen/bedragen en tegenstrijdigheden
 # Bron leennormen 2026: Rijksoverheid / Volkshuisvesting Nederland (A++++ aankoop EUR 40.000; verduurzamen E-G EUR 20.000)
 CONTENT_FIXES = [
+    # Schrijfwijze CO2
+    (r'\bJouw co2\b', 'Jouw CO2'),
+    (r'\b(kilo) Co2\b', r'\1 CO2'),
     # Feitelijke fouten / misleidende claims (ACM/AFM)
     (r'Met een energielabel B of lager kun je ook korting krijgen op je hypotheekrente\.', 'Met een goed energielabel (bijvoorbeeld A of B) geven sommige geldverstrekkers korting op de hypotheekrente.'),
     (r'Als je korting wil ontvangen op je hypotheek heb je ook een energielabel nodig die minimaal B of lager aangeeft\.', 'Voor een rentekorting op je hypotheek vragen geldverstrekkers meestal een energielabel van minimaal B; de voorwaarden verschillen per geldverstrekker.'),
@@ -327,6 +330,9 @@ def process_html(s, rp):
     if rp == 'diensten/advies/adviseur-zoeken/index.html':
         s = s.replace('<div\nid=wpsl-wrap ', '<div class=pw-voorbehoud role=note><strong>Adviseur zoeken</strong><br>Bel <a href="tel:+31732034081">073-203 40 81</a>, mail <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of <a href="../afspraak-maken/">maak direct een afspraak</a>. We koppelen je aan een adviseur bij jou in de buurt.</div><div\nhidden id=wpsl-wrap ', 1)
     s = re.sub(r'''id=(['"]?)main\1 role=(['"]?)main\2''', r'id=main role=main tabindex=-1', s, count=1)
+    # Kantlijnbanner naar het gratis verduurzaamrapport (Pandwise), opent in nieuw tabblad
+    if '/bedankt/' not in '/' + rp and rp not in CALC_PAGES:
+        s = s.replace('</body>', '<a class=pw-zijbanner href="https://pandwise.nl/woning-verduurzamen/" target=_blank rel="noopener noreferrer"><span class=pw-zb-icoon aria-hidden=true>&#9998;</span>Gratis verduurzaamrapport <span class=pw-zb-klein>voor jouw woning</span><span class=screen-reader-text> (opent in nieuw venster)</span></a>\n</body>', 1)
     s = s.replace('</head>', '<link rel=stylesheet href="%sassets/pw-a11y.css?v=%s">\n</head>' % (depth_prefix, ASSET_V['css']), 1)
     s = s.replace('</body>', '<script src="%sassets/pw-enhance.js?v=%s" defer></script>\n<script src="%sassets/pw-woning.js?v=%s" defer></script>\n</body>' % (depth_prefix, ASSET_V['js'], depth_prefix, ASSET_V['woning']), 1)
     return s

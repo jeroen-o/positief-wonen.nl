@@ -157,6 +157,8 @@
     }
     form.addEventListener('input', function () { clearTimeout(t); t = setTimeout(opslaan, 400); });
     form.addEventListener('change', function () { clearTimeout(t); t = setTimeout(opslaan, 100); });
+    form.addEventListener('keyup', function () { clearTimeout(t); t = setTimeout(opslaan, 400); });
+    form.addEventListener('focusout', function () { clearTimeout(t); t = setTimeout(opslaan, 100); });
   }
 
   // WCAG 1.3.5: doel van invoervelden kenbaar maken
@@ -284,7 +286,7 @@
     var v = velden(form);
     if (!v.postcode || !v.huisnummer) return;
     // Zakelijke formulieren (partner worden): adres is een bedrijfsadres, geen woning
-    if ($all('label, .gfield_label', form).some(function (l) { return /bedrijfsnaam|partnerbedrijf/i.test(tekst(l)); })) return;
+    if ($all('label, .gfield_label', form).some(function (l) { return /^bedrijfsnaam$/i.test(tekst(l)); })) return;
     var t, laatst = '';
     function zoek() {
       var pc = (v.postcode.map(function (e) { return e.value; }).filter(Boolean)[0] || '').trim();
@@ -317,6 +319,9 @@
     alle.forEach(function (el) {
       el.addEventListener('input', function () { clearTimeout(t); t = setTimeout(zoek, 700); });
       el.addEventListener('change', function () { clearTimeout(t); t = setTimeout(zoek, 50); });
+      // Velden met invoermasker (huisnummer) zetten de waarde zelf en geven geen input/change-event
+      el.addEventListener('keyup', function () { clearTimeout(t); t = setTimeout(zoek, 700); });
+      el.addEventListener('blur', function () { clearTimeout(t); t = setTimeout(zoek, 50); });
     });
     zoek();
   }

@@ -81,9 +81,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button
 
 /* Bel-knop (zwevend) niet over inhoud op kleine schermen */
 @media (max-width:767px){
-  /* Belknop rechtsonder (duimzone), niet over de prijsbadge links in de hero */
-  .sticky-call-now{left:auto!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;transform:scale(.9);transform-origin:bottom right}
-  .sticky-call-now a{box-shadow:0 3px 10px rgba(0,0,0,.3);border-radius:50%}
+  .sticky-call-now{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;transform:scale(.9);transform-origin:bottom right}
   .hero_opsomming{padding:10px 14px 6px}
   #main .avia_textblock p,#main .avia_textblock li{font-size:16px}
   h1{overflow-wrap:break-word}
@@ -136,3 +134,20 @@ html.pw-sticky,html.pw-sticky body{scroll-padding-top:calc(var(--pw-header-h,90p
 
 /* Belknop boven de cookiebalk zolang die zichtbaar is */
 html.pw-cookiebar .sticky-call-now{bottom:calc(var(--pw-cookie-h,130px) + 12px)!important}
+
+/* Belknop rechtsonder op alle schermen; 'naar boven'-knop erboven */
+.sticky-call-now{left:auto!important;right:20px!important;bottom:20px!important}
+.sticky-call-now a{box-shadow:0 3px 10px rgba(0,0,0,.3);border-radius:50%}
+#scroll-top-link{right:27px!important;bottom:96px!important}
+
+/* Kantlijnbanner: gratis verduurzaamrapport */
+.pw-zijbanner{position:fixed;left:0;top:50%;translate:0 -50%;z-index:480;display:flex;align-items:center;gap:8px;
+  writing-mode:vertical-rl;rotate:180deg;background:#a15c00;color:#fff!important;text-decoration:none!important;
+  font:700 15px/1.2 Lato,Arial,sans-serif;letter-spacing:.02em;padding:16px 10px;border-radius:0 8px 8px 0;
+  box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.pw-zijbanner:hover{background:#7a4500}
+.pw-zijbanner:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px;box-shadow:0 0 0 6px #fff}
+.pw-zijbanner .pw-zb-icoon{rotate:90deg;font-size:18px;line-height:1}
+.pw-zijbanner .pw-zb-klein{font-weight:400;font-size:13px;opacity:.95}
+@media (max-width:767px){.pw-zijbanner{font-size:13px;padding:12px 7px;gap:6px}.pw-zijbanner .pw-zb-klein{display:none}}
+@media print{.pw-zijbanner,.sticky-call-now{display:none!important}}

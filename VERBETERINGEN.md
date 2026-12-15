@@ -113,7 +113,9 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - Afbeeldingen laden met native `loading="lazy"` in plaats van een JavaScript-lazyloader, dus ook zonder JS.
 - Overbodige WordPress-verwijzingen zijn weg (RSS, oEmbed, wp-json, xmlrpc, pingback).
 - Canonical wijst naar positiefwonen.nl (geen duplicate content). og:url wijst naar deze kopie, zodat deelvoorbeelden werken.
-- Zwevende belknop op mobiel rechtsonder (stond over de prijsbadge) en boven de cookiebalk zolang die zichtbaar is.
+- Zwevende belknop rechtsonder op alle schermen (stond op mobiel over de prijsbadge), boven de cookiebalk zolang die zichtbaar is; de 'naar boven'-knop staat erboven.
+- Kantlijnbanner "Gratis verduurzaamrapport" links op elke pagina (niet op bedankpagina's en rekentools), opent https://pandwise.nl/woning-verduurzamen/ in een nieuw tabblad.
+- Schrijfwijze "co2"/"Co2" → "CO2".
 - Menu-items Diensten, Oplossingen en Informatie wijzen naar de juiste plek in plaats van naar de live site.
 - Test-, concept- en prullenbakpagina's en de loginpagina zijn niet overgenomen.
 
