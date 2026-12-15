@@ -308,7 +308,8 @@ def footer_extra(s, pre):
     s = re.sub(r'(<p><a\s+href=https://www\.verbeterjehuis\.nl/wizard/[^>]*><strong>Verbetercheck</strong></a></p>)',
                '<p><a href="' + pre + 'bespaarcheck/"><strong>Bespaarcheck</strong></a></p>\\1'
                '<p><a href="' + PANDWISE + '" target=_blank rel="noopener noreferrer"><strong>Gratis verduurzaamrapport</strong></a></p>'
-               '<p><a href="' + pre + 'voor-adviseurs/"><strong>Voor adviseurs</strong></a></p>', s, count=1)
+               '<p><a href="' + pre + 'voor-adviseurs/"><strong>Voor adviseurs</strong></a></p>'
+               '<p><a href="' + pre + 'materialen/"><strong>Materialen</strong></a></p>', s, count=1)
     s = re.sub(r'(<a href="' + re.escape(pre) + r'toegankelijkheid/">Toegankelijkheid</a>)',
                '\\1 | <a href="' + pre + 'contact/klachten/">Klachten &amp; wensen</a>', s, count=1)
     return s

@@ -200,3 +200,10 @@ python3 scripts/transform.py raw . scripts/assets-src
 ### Bespaarcheck: huishouden en pdf (december 2026)
 - Nieuwe vraag "Hoeveel personen wonen er?" (1 t/m 5 of meer). Gas- en stroomverbruik worden automatisch ingevuld met het gemiddelde (stroom 1.680–4.600 kWh volgens ACM/ANWB; gas op basis van woningtype, oppervlakte en bouwjaar, met een factor per huishoudgrootte). Zelf ingevulde waarden worden niet overschreven.
 - De gedownloade pdf bevat nu klikbare links (met UTM-tags voor meting van terugkerende bezoekers): afspraak maken, energielabel bestellen, uitvoering, Bespaarcheck opnieuw, Trustpilot, contact; plus een blok "Wil je dit plan laten uitvoeren?" en "Waarom Positief Wonen?".
+
+### Materialen (december 2026)
+- Nieuwe pagina `/materialen/` (in de footer): reclamemateriaal voor LinkedIn, Facebook, WhatsApp, Instagram en e-mail.
+- 5 campagnes (Bespaarcheck, Energielabel, Advies en uitvoering, Reviews, Voor adviseurs), elk in 4 formaten: 1200×627, 1080×1080, 1080×1920 (story/status) en mailbanner 1200×400. Plus mailhandtekening met HTML-code en logo's.
+- Per kanaal een kant-en-klare tekst met kopieerknop en deelknop (LinkedIn, WhatsApp, Facebook, mailprogramma); op telefoons kan een beeld direct gedeeld worden. Alles ook als zip.
+- Links bevatten UTM-codes per kanaal en campagne. Beelden opnieuw maken: `node scripts/materialen/maak-beelden.js . materialen/beelden` en `python3 scripts/materialen/maak-pagina.py <static/materialen>`; teksten staan in `scripts/materialen/campagnes.json`.
+- Links wijzen nu naar jeroen-o.github.io; pas `site` in campagnes.json aan zodra de site op positiefwonen.nl staat.
