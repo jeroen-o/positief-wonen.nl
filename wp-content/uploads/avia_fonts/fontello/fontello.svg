@@ -1,0 +1,12 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg">
+<metadata>Copyright (C) 2022 by original authors @ fontello.com</metadata>
+<defs>
+<font id="fontello" horiz-adv-x="1000" >
+<font-face font-family="fontello" font-weight="400" font-stretch="normal" units-per-em="1000" ascent="850" descent="-150" />
+<missing-glyph horiz-adv-x="1000" />
+<glyph glyph-name="omlaag" unicode="&#xe800;" d="M45 834c8 0 16 0 24 0 31-16 68-66 93-92 87-95 178-188 261-282 24 21 43 43 68 68 20 20 53 66 91 57 27-8 59-54 81-78 75-81 162-175 229-246 3 30-5 54 2 76 13 40 78 37 87-4 0-67 0-134 0-201-13-42-61-32-132-32-62 0-126-11-133 36-8 58 55 57 116 53-81 94-176 190-261 286-22-18-43-39-69-65-21-21-48-69-90-60-18 3-40 33-55 49-84 90-165 181-248 269-34 36-70 70-97 110 0 8 0 16 0 24 6 16 17 27 33 32z m936-912c0-8 0-16 0-24-6-16-16-27-32-33-301 0-603 0-904 0-16 6-27 17-33 33 0 8 0 16 0 24 9 18 21 31 36 32 70 8 148 0 226 0 184 0 380 0 565 0 64 0 130 13 142-32z" horiz-adv-x="1000" />
+</font>
+</defs>
+</svg>

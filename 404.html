@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagina niet gevonden - Positief wonen</title>
+<style>
+body{font-family:Lato,Arial,sans-serif;color:#1a1a1a;margin:0;background:#fef3e5;line-height:1.6}
+main{max-width:640px;margin:12vh auto;padding:32px;background:#fff;border-radius:8px}
+h1{color:#2b7d1f;margin-top:0}
+a{color:#a15c00;font-weight:700}
+a:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px}
+.btn{display:inline-block;background:#2b7d1f;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Deze pagina bestaat niet (meer)</h1>
+<p>De pagina die je zoekt is verplaatst of verwijderd. Ga naar de homepage of neem contact met ons op.</p>
+<p><a class="btn" id="home" href="/positief-wonen.nl/">Naar de homepage</a></p>
+<p>Liever direct contact? Mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a>.</p>
+</main>
+<script>
+// Werkt zowel op /positief-wonen.nl/ (GitHub Pages) als op een eigen domein
+if (location.pathname.indexOf('/positief-wonen.nl/') !== 0) document.getElementById('home').href = '/';
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Positief Wonen – toegankelijkheid & verbeteringen (WCAG 2.2 AA) */
+
+/* Skiplink */
+.pw-skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:#fff;color:#1a1a1a;padding:12px 18px;font-weight:700;border:3px solid #1a1a1a;border-radius:4px;text-decoration:underline}
+.pw-skip-link:focus{left:12px;top:12px}
+
+/* Alleen voor schermlezers */
+.screen-reader-text{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Duidelijk zichtbare focus (2.4.7 / 2.4.11) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible{
+  outline:3px solid #1a1a1a!important;outline-offset:2px!important;box-shadow:0 0 0 5px #fff!important;border-radius:2px}
+.gform_page:focus,.pw-confirmation:focus,.pw-error-summary:focus,#main:focus{outline:none}
+
+/* Links in lopende tekst herkenbaar zonder kleur (1.4.1) */
+.entry-content-wrapper p a:not(.avia-button):not(.avia-color-theme-color),.entry-content-wrapper li a:not(.avia-button){text-decoration:underline;text-underline-offset:2px}
+
+#main p a:not([class]),.gform_wrapper label a,.gfield_description a,#main p a.mfp-iframe,#main p a.lightbox-added,#footer p a:not([class]),.cookieconsent-optout-marketing a,.avia-cookie-consent a:not(.avia-button),.avia-cookie-consent-wrap a:not(.avia-button),#footer .widget a,.avia_textblock a:not(.avia-button):not([class*=button]){text-decoration:underline;text-underline-offset:2px}
+
+/* Formulieren */
+.gform_wrapper input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+.gform_wrapper select,.gform_wrapper textarea{border:1px solid #6b6b6b!important;min-height:44px;font-size:16px}
+.gform_wrapper input[type=checkbox],.gform_wrapper input[type=radio]{width:20px;height:20px}
+.gform_wrapper .gform_button,.gform_wrapper .gform_next_button,.gform_wrapper .gform_previous_button{min-height:44px;min-width:44px;cursor:pointer}
+.gform_wrapper ::placeholder{color:#595959;opacity:1}
+.gfield_required_asterisk{color:#b00020!important}
+.gfield_error input,.gfield_error select,.gfield_error textarea{border:2px solid #b00020!important}
+.pw-error{color:#b00020;font-weight:600;margin:6px 0 0;font-size:15px}
+.pw-error::before{content:"⚠ ";speak:never}
+.pw-error-summary{border:3px solid #b00020;background:#fff5f5;color:#1a1a1a;padding:14px 18px;margin:0 0 20px;border-radius:4px}
+.pw-error-summary__title,.pw-confirmation__title{font-weight:700;margin:0 0 6px}
+.pw-error-summary ul{margin:0 0 0 18px}
+.pw-error-summary a{color:#b00020;text-decoration:underline}
+.pw-confirmation{border:3px solid #1e7a34;background:#f2fbf4;color:#1a1a1a;padding:16px 20px;border-radius:4px;margin:0 0 20px}
+.pw-hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+button[disabled],input[disabled]{opacity:.65;cursor:progress}
+
+/* Minimale klikdoelen (2.5.8) */
+#footer a,.sub_menu a,.social_bookmarks a{display:inline-block;min-height:24px;min-width:24px}
+
+/* Tekst mag schalen/herschikken (1.4.4 / 1.4.10) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Minder beweging (2.3.3) */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Hoog contrast / geforceerde kleuren */
+@media (forced-colors:active){
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid CanvasText!important}
+}
