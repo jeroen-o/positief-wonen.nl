@@ -12,15 +12,25 @@ def exists_local(p):
     if p == '' or p == '/': return 'index.html'
     if p.endswith('/'):
         cand = p.lstrip('/') + 'index.html'
+        d = p.strip('/')
+        if not os.path.isfile(os.path.join(RAW, cand)) and d.startswith(('wp-content/', 'wp-includes/')) and os.path.isdir(os.path.join(RAW, d)):
+            return d + '/'
     else:
         cand = p.lstrip('/')
         if not os.path.isfile(os.path.join(RAW, cand)) and os.path.isfile(os.path.join(RAW, cand, 'index.html')):
             cand = cand + '/index.html'
+        elif not os.path.isfile(os.path.join(RAW, cand)) and cand.startswith(('wp-content/', 'wp-includes/')) and os.path.isdir(os.path.join(RAW, cand)):
+            return cand + '//'
     return cand if os.path.isfile(os.path.join(RAW, cand)) else None
 
 def rel(from_file, target):
     """Relatieve URL van bestand from_file (relatief t.o.v. root) naar target."""
     base = posixpath.dirname(from_file)
+    if target.endswith('//'):  # map zonder afsluitende slash in de bron
+        return urllib.parse.quote(posixpath.relpath(target.rstrip('/'), base or '.'))
+    if target.endswith('/'):
+        r = posixpath.relpath(target.rstrip('/'), base or '.')
+        return urllib.parse.quote(r + '/')
     if target.endswith('index.html'):
         d = posixpath.dirname(target)
         r = posixpath.relpath(d or '.', base or '.')
@@ -28,16 +38,25 @@ def rel(from_file, target):
         return urllib.parse.quote(r)
     return urllib.parse.quote(posixpath.relpath(target, base or '.'))
 
+# Live site stuurt deze overzichts-URL's door (301); hier hetzelfde gedrag
+REDIRECTS = {'/diensten/': ('/', '#diensten'), '/oplossingen/': ('/', '#oplossingen'), '/informatie/': ('/informatie/over-ons/', '')}
+
 def make_rewriter(from_file, escaped=False):
     def sub(m):
         path = m.group('path') or '/'
         query = m.group('query') or ''
         frag = m.group('frag') or ''
+        rp_ = path.replace('\\/', '/')
+        if rp_ in REDIRECTS:
+            path, f2 = REDIRECTS[rp_]
+            frag = frag or f2
         p = path.replace('\\/', '/')
         tgt = exists_local(p)
+        if tgt and frag and tgt == 'index.html' and from_file == 'index.html':
+            return (frag.replace('/', '\\/') if escaped else frag)
         if not tgt:
             return m.group(0)
-        is_page = tgt.endswith('index.html')
+        is_page = tgt.endswith('index.html') or tgt.endswith('/')
         r = rel(from_file, tgt)
         if not is_page:
             query = ''  # cache-busting queries vervallen; bestand staat zonder query
@@ -46,9 +65,9 @@ def make_rewriter(from_file, escaped=False):
         return out
     return sub
 
-URL_RE = re.compile(HOST_RE + r'(?P<path>/[^\s"\'<>()?#,\\]*)?(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
-URL_ESC_RE = re.compile(r'(?:https?:)?\\/\\/(?:www\.)?positiefwonen\.nl(?P<path>(?:\\/[^\s"\'<>()?#,\\]*)+)?(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
-ROOTREL_RE = re.compile(r'(?P<pre>(?:href|src|action|data-src|srcset|data-srcset|content)=["\']?|,\s*|url\(\s*["\']?)(?P<path>/(?!/)[^\s"\'<>()?#,\\]*)(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
+URL_RE = re.compile(HOST_RE + r'(?P<path>/[^\s"\'<>()?#,&\\]*)?(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
+URL_ESC_RE = re.compile(r'(?:https?:)?\\/\\/(?:www\.)?positiefwonen\.nl(?P<path>(?:\\/[^\s"\'<>()?#,&\\]*)+)?(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
+ROOTREL_RE = re.compile(r'(?P<pre>(?:href|src|action|data-src|srcset|data-srcset|content)=["\']?|,\s*|url\(\s*["\']?)(?P<path>/(?!/)[^\s"\'<>()?#,&\\]*)(?P<query>\?[^\s"\'<>()#,\\]*)?(?P<frag>#[\w-]*)?')
 
 def rewrite_urls(s, from_file):
     s = URL_RE.sub(make_rewriter(from_file), s)
@@ -67,6 +86,21 @@ def protect(s, patterns):
 def restore(s, store):
     return re.sub('\x00(\\d+)\x00', lambda m: store[int(m.group(1))], s)
 
+def fix_bg(tag):
+    # W3TC-lazyload voor achtergronden: data-bg -> inline background-image
+    m = re.search(r'\sdata-bg=("[^"]*"|\'[^\']*\'|[^\s>]+)', tag)
+    if not m: return tag
+    url = m.group(1).strip('"\'')
+    tag = tag[:m.start()] + tag[m.end():]
+    tag = re.sub(r"(class=['\"][^'\"]*?)\s+lazy(?=[\s'\"])", r'\1', tag)
+    decl = 'background-image:url(%s);' % url
+    if re.search(r'\sstyle=', tag):
+        tag = re.sub(r"(\sstyle=)(['\"])", lambda mm: mm.group(1) + mm.group(2) + decl, tag, count=1)
+        tag = re.sub(r'(\sstyle=)(?!["\'])', r'\1"' + decl + '" data-x=', tag, count=1) if not re.search(r"\sstyle=['\"]", tag) else tag
+    else:
+        tag = re.sub(r'^<(\w+)', r'<\1 style="' + decl + '"', tag)
+    return tag
+
 def fix_img(tag):
     if 'data-src' not in tag and 'data-srcset' not in tag: return tag
     if re.search(r'\sdata-src=', tag):
@@ -84,10 +118,154 @@ HEAD_JUNK = [
     r'<link\s[^>]*href=[^>]*lazyload\.min\.js[^>]*>\s*',
 ]
 
+# Rekentools: actuele getallen en logicacorrecties
+# Bron energieprijzen: CBS StatLine 85592NED, gemiddelde dec 2025 - nov 2026, variabel leveringstarief
+# + energiebelasting, incl. btw (stroom 0,2603 EUR/kWh; gas 1,3454 EUR/m3).
+CALC_PAGES = ('financieelzeker/index.html', 'onboarding-energiebespaarklant/index.html')
+KWH_PRIJS, M3_PRIJS = '0,26', '1,35'
+# Warmtepomp: bespaard gas (m3) vraagt extra stroom: 9,77 kWh/m3 x 90% ketelrendement / SCOP 4,0 = 2,2 kWh per m3
+WP_KWH_PER_M3 = '2.2'
+def patch_calculators(s, rp):
+    if rp not in CALC_PAGES: return s
+    n0 = s
+    s = re.sub(r'("title":"Prijs per kWh \(\\u20ac\)","predefined":")[^"]*"', r'\g<1>' + KWH_PRIJS + '"', s)
+    s = re.sub(r'("title":"Prijs per M3 \(\\u20ac\)","predefined":")[^"]*"', r'\g<1>' + M3_PRIJS + '"', s)
+    # Eigen middelen niet als restschuld (FV) in de annuiteit meenemen: hoofdsom is al verminderd met eigen middelen
+    s = s.replace('-fieldname96,fieldname86)', '-fieldname96,0)')
+    # Besparing warmtepomp: extra stroomkosten aftrekken
+    s = s.replace('"eq":"PREC((fieldname143+fieldname144),2)"', '"eq":"PREC((fieldname143+fieldname144-fieldname142*' + WP_KWH_PER_M3 + '*fieldname6),2)"')
+    assert s != n0, rp
+    return s
+
+# ---------- Delen (WhatsApp, LinkedIn, Facebook, X) ----------
+SITE = 'https://jeroen-o.github.io/positief-wonen.nl/'
+SHARE_IMG = ('deelafbeelding.jpg', 1200, 630, 'Positief Wonen: verduurzaam je woning, zorgeloos')
+import html as _html
+try:
+    from PIL import Image as _Img
+except Exception:
+    _Img = None
+
+def _meta(head, key):
+    m = re.search(r'<meta\s+(?:property|name)=["\']?' + re.escape(key) + r'["\']?\s+content=("[^"]*"|\'[^\']*\'|[^\s>]+)', head, re.S | re.I)
+    return _html.unescape(m.group(1).strip('"\'')) if m else ''
+
+DESCRIPTIONS = {
+    'contact/index.html': 'Vragen over verduurzamen, energielabel of uitvoering? Bel 073-203 40 81, mail info@positiefwonen.nl of stuur je vraag via het contactformulier.',
+    'diensten/advies/afspraak-maken/index.html': 'Plan een adviesafspraak met een onafhankelijke duurzaamheidsadviseur van Positief Wonen en ontdek welke maatregelen bij jouw woning passen.',
+    'diensten/energielabel/bestellen/index.html': 'Bestel eenvoudig online een officieel energielabel (NTA 8800) voor je woning. Kies je woningtype en plan direct de opname.',
+    'diensten/uitvoering/aanvraag-plaatsen/index.html': 'Isolatie, zonnepanelen of een warmtepomp nodig? Plaats een uitvoeringsaanvraag en wij regelen betrouwbare vakmensen en de subsidieaanvraag.',
+    'informatie/inschrijven-nieuwsbrief/index.html': 'Schrijf je in voor de nieuwsbrief van Positief Wonen en ontvang tips, subsidienieuws en acties over het verduurzamen van je woning.',
+    'informatie/partner-worden/kennis-maken/index.html': 'Financieel adviseur, makelaar, installateur of EPA-adviseur? Maak kennis met Positief Wonen en ontdek de voordelen van samenwerken.',
+    'informatie/over-ons/solliciteren/index.html': 'Solliciteer bij Positief Wonen en help mee aan duurzamer wonen in Nederland. Stuur je cv en motivatie via het formulier.',
+    'financieelzeker/index.html': 'Bereken wat verduurzamen van je woning kost, oplevert en wat de maandlasten zijn bij financiering. Indicatief, op basis van je woningtype.',
+    'onboarding-energiebespaarklant/index.html': 'Bereken wat verduurzamen van je woning kost, oplevert en wat de maandlasten zijn bij financiering. Indicatief, op basis van je woningtype.',
+    'team-rockstars/index.html': 'Positief Wonen en Team Rockstars: samen werken aan duurzamer wonen. Vraag een onafhankelijk verduurzamingsadvies aan.',
+    'cookies/index.html': 'Lees welke cookies Positief Wonen gebruikt, waarvoor en hoe je je cookievoorkeuren aanpast.',
+    'algemene-voorwaarden/index.html': 'De algemene voorwaarden van Positief Wonen B.V. voor advies, energielabels en uitvoering.',
+    'gebruiksvoorwaarden/index.html': 'Gebruiksvoorwaarden en privacyverklaring van de website van Positief Wonen.',
+    'samenwerkingsovereenkomst/index.html': 'Samenwerkingsovereenkomst voor partners van Positief Wonen.',
+    'woning-isolatie/index.html': 'Wil je je woning isoleren maar weet je niet waar je moet beginnen? Vraag onafhankelijk advies aan bij Positief Wonen.',
+    'zonnepanelen/index.html': 'Overweeg je zonnepanelen? Vraag onafhankelijk advies aan bij Positief Wonen en ontdek wat ze voor jouw woning opleveren.',
+}
+
+def _auto_desc(s, rp=''):
+    if rp in DESCRIPTIONS: return DESCRIPTIONS[rp]
+    if '/bedankt/' in '/' + rp: return 'Bedankt! We hebben je gegevens ontvangen en nemen zo snel mogelijk contact met je op.'
+    i = s.find('id=main'); i = i if i > 0 else s.find('<body')
+    j = s.find('id=footer', i); j = j if j > 0 else len(s)
+    body = s[i:j]
+    body = re.sub(r'<(script|style|noscript|form|header|footer|nav)\b.*?</\1>', ' ', body, flags=re.S | re.I)
+    for p in re.findall(r'<p\b[^>]*>(.*?)</p>', body, re.S | re.I):
+        t = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', p))).strip()
+        if len(t) >= 60 and 'cookie' not in t.lower():
+            if len(t) > 155: t = t[:152].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
+            return t
+    return 'Positief Wonen ontzorgt je bij het verduurzamen van je woning: onafhankelijk advies, energielabel, uitvoering en subsidiebegeleiding.'
+
+def _esc(v): return _html.escape(v, quote=True)
+
+def share_meta(s, rp):
+    head_end = s.find('</head>')
+    head = s[:head_end]
+    title = _meta(head, 'og:title') or _html.unescape((re.search(r'<title>(.*?)</title>', head, re.S) or [None, 'Positief wonen'])[1]).strip()
+    desc = DESCRIPTIONS.get(rp) or _meta(head, 'description') or _meta(head, 'og:description') or _auto_desc(s, rp)
+    url = SITE + (rp[:-len('index.html')] if rp.endswith('index.html') else rp)
+    img, w, h, alt = SHARE_IMG
+    cand = _meta(head, 'og:image')
+    if cand and 'opengraph.png' not in cand and _Img:
+        local = posixpath.normpath(posixpath.join(posixpath.dirname(rp), urllib.parse.unquote(cand.split('?')[0])))
+        fp = os.path.join(RAW, local)
+        if os.path.isfile(fp):
+            try:
+                iw, ih = _Img.open(fp).size
+                if iw >= 1000 and ih >= 500: img, w, h, alt = local, iw, ih, title
+            except Exception: pass
+    # oude tags weg
+    head = re.sub(r'<meta\s+(?:property|name)=["\']?(?:og:[\w:]+|twitter:[\w:]+|description)["\']?\s[^>]*>\s*', '', head, flags=re.S | re.I)
+    block = '\n'.join([
+        '<meta name="description" content="%s">' % _esc(desc),
+        '<meta property="og:type" content="website">',
+        '<meta property="og:locale" content="nl_NL">',
+        '<meta property="og:site_name" content="Positief Wonen">',
+        '<meta property="og:title" content="%s">' % _esc(title),
+        '<meta property="og:description" content="%s">' % _esc(desc),
+        '<meta property="og:url" content="%s">' % _esc(url),
+        '<meta property="og:image" content="%s">' % _esc(SITE + img),
+        '<meta property="og:image:secure_url" content="%s">' % _esc(SITE + img),
+        '<meta property="og:image:type" content="image/%s">' % ('jpeg' if img.lower().endswith(('jpg', 'jpeg')) else 'png'),
+        '<meta property="og:image:width" content="%d">' % w,
+        '<meta property="og:image:height" content="%d">' % h,
+        '<meta property="og:image:alt" content="%s">' % _esc(alt),
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % _esc(title),
+        '<meta name="twitter:description" content="%s">' % _esc(desc),
+        '<meta name="twitter:image" content="%s">' % _esc(SITE + img),
+    ])
+    head = re.sub(r'(</title>)', r'\1\n' + block.replace('\\', '\\\\'), head, count=1)
+    if '/bedankt/' in '/' + rp and 'noindex' not in head:
+        head = head.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)
+    return head + s[head_end:]
+
+# Inhoudelijke correcties: verouderde jaartallen/bedragen en tegenstrijdigheden
+# Bron leennormen 2026: Rijksoverheid / Volkshuisvesting Nederland (A++++ aankoop EUR 40.000; verduurzamen E-G EUR 20.000)
+CONTENT_FIXES = [
+    # Prijzen gelijktrekken met wat het bestelformulier rekent (mobiel toonde andere bedragen)
+    (r'(class=prijswrapper-klein-mobiel><div\s+class=prijstxt><div\s+class=totaal>Vanaf</div><div\s+class=prijs>)€ 249', r'\1€ 295'),
+    (r'(class=prijswrapper-klein-midden-mobiel><div\s+class=prijstxt><div\s+class=totaal></div><div\s+class=prijs>)€ 99', r'\1€ 125'),
+    (r'duurzaamheidsadvies, opslag € 99', 'duurzaamheidsadvies, opslag € 125'),
+    (r'Verbeterde Nibud Leennorm 2024 biedt tot €50\.000,- mee[rt]\s+leencapacitei\s*t!\s*EBB of 106% EBV\? Energiebes?paarlening',
+     'Met de leennormen van 2026 leen je extra voor verduurzaming: tot € 20.000 bij energielabel E, F of G. Energiebespaarlening'),
+    (r'€ 9\.000 EBB of 106% EBV\? Energiebes?paarlening', 'Extra leenruimte voor verduurzaming, een Energiebespaarlening'),
+    (r'kennen alle mogelijkheden\.EBB of 106% EBV\? Energiebes?paarlening', 'kennen alle mogelijkheden. Energiebespaarlening'),
+    (r'Energiebepaarlening', 'Energiebespaarlening'),
+    (r'Vanaf januari 2024 wordt het Energielabel landelijk onderdeel van de leennorm!', 'Sinds januari 2024 is het energielabel onderdeel van de leennormen'),
+    (r'Wat betekent dit voor jouw als klant vanaf 1 januari 2024\?', 'Wat betekent dit voor jou als klant in 2026?'),
+    (r'Zo kun je voor een super energiezuinig huis met A\+\+\+\+ tot € 50\.000,- meer lenen\.', 'Zo kun je in 2026 voor een zeer energiezuinig huis met label A++++ tot € 40.000 meer lenen.'),
+    (r'tot € 20\.000,-!', 'tot € 20.000!'),
+    (r'De leenruimte voor energielabel E, F of G wordt lager dan in 2023\.', 'Bij aankoop van een woning met label E, F of G is er geen extra leenruimte; voor verduurzaming wel tot € 20.000.'),
+    (r'zeker met de nieuwe leennormen 2024!', 'zeker met de leennormen van 2026!'),
+    (r'\(ISDE 2022\)\. Voor 2024 is er 600 miljoen budget beschikbaar\.', '(ISDE). Ook in 2026 kun je deze subsidie aanvragen.'),
+    (r'Voor 2025 staat wederom 578 miljoen aan subsidies klaar om de klimaatdoelen te halen\.', 'Ook in 2026 staan er subsidies klaar om de klimaatdoelen te halen.'),
+    (r'Fijne Feestdagen en een duurzaam 2024 gewenst!', 'Positief Wonen ontzorgt jou bij het verduurzamen van je woning'),
+    (r'Als deze op B of lager uitkomt', 'Als deze op B of hoger uitkomt'),
+    # Betekenisvolle namen i.p.v. bestandsnamen (WCAG 2.4.4 / 1.1.1)
+    (r"aria-label=(['\"]?)Positief-Wonen_Logo_def\1(\s+title=(['\"]?)Positief-Wonen_Logo_def\3)?", 'aria-label="Positief Wonen, naar de homepage"'),
+    (r"aria-label=(['\"]?)202407-Woonnu-Endorsed-9\1", 'aria-label="Woonnu, partner van Positief Wonen"'),
+    (r"\s+title=(['\"]?)(?:202407-Woonnu-Endorsed-9|Logo-Trees-for-All_2021)\1", ''),
+    (r'(<a\s+)title="Bel ons!"(\s+href=tel:\+31852006353)', r'\1aria-label="Bel ons: 085 200 63 53"\2'),
+]
+def fix_content(s):
+    for rx, rep in CONTENT_FIXES: s = re.sub(rx, rep, s)
+    return s
+
 def process_html(s, rp):
+    s = patch_calculators(s, rp)
+    s = fix_content(s)
     depth_prefix = '../' * rp.count('/')
     # 1. Lazyload-afbeeldingen direct laden (native lazy loading)
     s = re.sub(r'<(?:img|iframe)\s[^>]*>', lambda m: fix_img(m.group(0)), s, flags=re.S)
+    s = re.sub(r'<\w+\s[^>]*\sdata-bg=[^>]*>', lambda m: fix_bg(m.group(0)), s, flags=re.S)
     # 2. WordPress-specifieke head-links weg
     for p in HEAD_JUNK: s = re.sub(p, '', s, flags=re.S | re.I)
     # 3. Gravity Forms: ajax-iframe en inline submit-handlers weg (afhandeling via pw-enhance.js)
@@ -102,6 +280,9 @@ def process_html(s, rp):
     s, store = protect(s, [r'<link\s[^>]*rel=["\']?canonical[^>]*>', r'<meta\s[^>]*property=["\']?og:url[^>]*>', r'<script[^>]*application/ld\+json[^>]*>.*?</script>'])
     s = rewrite_urls(s, rp)
     s = restore(s, store)
+    s = share_meta(s, rp)
+    # Link naar toegankelijkheidsverklaring in de footer
+    s = re.sub(r'(>Cookie instellingen</a>)', r'\1 | <a href="' + ('../' * rp.count('/')) + 'toegankelijkheid/">Toegankelijkheid</a>', s, count=1)
     # 5. Toegankelijkheid
     s = fix_colors(s)
     s = re.sub(r'(<meta\s[^>]*name=["\']?viewport["\']?[^>]*content=["\'])[^"\']*', r'\1width=device-width, initial-scale=1', s, count=1, flags=re.S)
@@ -130,7 +311,7 @@ def process_css(s, rp):
 
 if os.path.isdir(OUT):
     for name in os.listdir(OUT):
-        if name in ('.git', 'README.md'): continue
+        if name in ('.git', 'README.md', 'VERBETERINGEN.md', 'scripts'): continue
         pth = os.path.join(OUT, name)
         shutil.rmtree(pth) if os.path.isdir(pth) else os.remove(pth)
 

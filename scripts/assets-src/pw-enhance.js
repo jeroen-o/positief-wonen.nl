@@ -12,7 +12,12 @@
   var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL_TO;
 
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').replace(/\*/g, '').trim() : ''; }
+  function txt(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('.pw-newwin, .screen-reader-text, .sr-only, .gfield_required'), function (n) { n.remove(); });
+    return (c.textContent || '').replace(/\s+/g, ' ').replace(/\*/g, '').trim();
+  }
 
   function isVisible(el) {
     if (!el) return false;
@@ -393,21 +398,25 @@
       if (el.closest('.av-burger-menu-main, .av-hamburger')) guess = 'Menu';
       if (guess) el.setAttribute('aria-label', guess);
     });
-    // Mobiel menu: status doorgeven
+    // Mobiel menu: open/dicht doorgeven aan hulpsoftware
     $all('.av-burger-menu-main > a').forEach(function (a) {
+      if (a.dataset.pwMenu) return; a.dataset.pwMenu = '1';
       a.setAttribute('role', 'button');
       a.setAttribute('aria-expanded', 'false');
       a.setAttribute('aria-label', 'Menu');
-      a.addEventListener('click', function () {
-        setTimeout(function () { a.setAttribute('aria-expanded', String(document.documentElement.classList.contains('av-burger-overlay-active'))); }, 50);
-      });
-      a.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); a.click(); } });
+      var sync = function () {
+        var open = /is-active/.test(a.className) || !!document.querySelector('.av-burger-overlay-active, .av-burger-overlay.av-burger-overlay-active') || document.documentElement.classList.contains('av-burger-overlay-active') || document.body.classList.contains('av-burger-overlay-active');
+        var ov = document.querySelector('.av-burger-overlay');
+        if (ov) { var cs = getComputedStyle(ov); open = open || (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0); }
+        a.setAttribute('aria-expanded', String(open));
+      };
+      a.addEventListener('click', function () { setTimeout(sync, 600); });
+      a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } });
     });
     // Escape sluit het mobiele menu
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.documentElement.classList.contains('av-burger-overlay-active')) {
-        var a = document.querySelector('.av-burger-menu-main > a'); if (a) { a.click(); a.focus(); }
-      }
+      var a = document.querySelector('.av-burger-menu-main > a');
+      if (e.key === 'Escape' && a && a.getAttribute('aria-expanded') === 'true') { a.click(); a.focus(); }
     });
     // Links die een nieuw venster openen
     $all('a[target=_blank]').forEach(function (a) {
@@ -427,6 +436,11 @@
       if (!bg) return;
       var lum = (0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2]) / 255;
       if (lum > 0.6 && /255, 255, 255/.test(getComputedStyle(el).color)) el.style.setProperty('color', '#1a1a1a', 'important');
+    });
+    // Links in formulierlabels (privacy/voorwaarden): nieuw tabblad i.p.v. pop-up, zodat het vinkje makkelijk aan te tikken is
+    $all('.gform_wrapper label a, .cff-form label a, .fields label a').forEach(function (a) {
+      a.classList.remove('mfp-iframe', 'lightbox-added'); a.setAttribute('target', '_blank');
+      a.setAttribute('href', (a.getAttribute('href') || '').replace(/\?iframe=true$/, ''));
     });
     // Afbeeldingen zonder alt
     $all('img:not([alt])').forEach(function (img) { img.setAttribute('alt', ''); });
@@ -472,10 +486,38 @@
     box.focus();
   }
 
+
+  // Energielabel bestellen: de basisprijs hangt af van het woonoppervlak. Op de WordPress-site vult de
+  // BAG-koppeling dat veld; statisch werkt die niet, dus de klant vult het zelf in.
+  function setupEnergielabelPrijs() {
+    var inp = document.getElementById('input_1_38');
+    if (!inp || inp.dataset.pwOpp) return;
+    inp.dataset.pwOpp = '1';
+    var veld = document.getElementById('field_1_38');
+    if (veld) { veld.classList.remove('gf_readonly'); veld.style.display = 'block'; }
+    inp.readOnly = false; inp.removeAttribute('readonly');
+    inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('autocomplete', 'off');
+    var lab = document.querySelector('#gfield_label_1_38 .gform-field-label__text');
+    if (lab) lab.textContent = 'Woonoppervlak in m²';
+    if (!document.getElementById('pw-opp-hint')) {
+      var hint = document.createElement('div');
+      hint.className = 'gfield_description'; hint.id = 'pw-opp-hint';
+      hint.textContent = 'Het gebruiksoppervlak staat op je WOZ-beschikking of op wozwaardeloket.nl. De prijs van het energielabel hangt hiervan af.';
+      inp.parentNode.appendChild(hint);
+      inp.setAttribute('aria-describedby', ((inp.getAttribute('aria-describedby') || '') + ' pw-opp-hint').trim());
+    }
+    function herbereken() {
+      if (window.jQuery) jQuery(inp).trigger('change');
+      if (window.gformCalculateTotalPrice) try { gformCalculateTotalPrice(1); } catch (e) {}
+    }
+    inp.addEventListener('input', function () { clearTimeout(inp._t); inp._t = setTimeout(herbereken, 300); });
+  }
+
   function init() {
     confirmationAfterRedirect();
     $all('form[id^="gform_"], .gform_wrapper form').forEach(setupForm);
     $all('form.cff-form').forEach(setupCffForm);
+    setupEnergielabelPrijs();
     $all('form').forEach(setupOtherForm);
     a11y();
     // Plugins (rekentools, cookiebanner) bouwen later nog elementen op: opnieuw nalopen

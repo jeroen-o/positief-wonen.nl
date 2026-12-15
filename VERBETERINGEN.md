@@ -1,59 +1,137 @@
 # Verbeteringen t.o.v. positiefwonen.nl
 
-Statische kopie van positiefwonen.nl (WordPress/Enfold), gecontroleerd met axe-core (WCAG 2.0/2.1/2.2 A + AA) op alle 55 pagina's.
+Statische kopie van positiefwonen.nl (WordPress/Enfold), gecontroleerd met axe-core (WCAG 2.0/2.1/2.2 A + AA) op alle 59 pagina's. Laatste controle: 15 december 2026.
 
-## Toegankelijkheid (WCAG 2.2 AA)
+## Toegankelijkheid (WCAG 2.2 AA / EN 301 549)
 
 | # | Fout (axe-regel) | Vóór | Na | Oplossing |
 |---|---|---|---|---|
-| 1 | Onvoldoende kleurcontrast (`color-contrast`, 1.4.3) | 1.247 elementen, 55 pagina's | 0 | Merkkleuren donkerder gemaakt: groen #3cae2b → #2b7d1f (5,18:1), oranje #f18900 → #a15c00 (5,19:1), #ed7d31 → #b35210, rood #ff0000 → #d10000. Witte tekst op gele prijstabelkop → donkere tekst |
-| 2 | Links zonder toegankelijke naam (`link-name`, 2.4.4/4.1.2) | 331 el., 54 pag. | 0 | Social-icoonlinks (o.a. LinkedIn) krijgen een naam; lege `#`-links uit de tabvolgorde; slider-links en scroll-pijl krijgen een label |
+| 1 | Onvoldoende kleurcontrast (`color-contrast`, 1.4.3) | 1.247 elementen, 55 pagina's | 0 | Merkkleuren donkerder: groen #3cae2b → #2b7d1f (5,18:1), oranje #f18900 → #a15c00 (5,19:1), #ed7d31 → #b35210, rood #ff0000 → #d10000. Witte tekst op gele prijstabelkop → donkere tekst. Hero-opsomming krijgt een donkere achtergrond |
+| 2 | Links zonder toegankelijke naam (`link-name`, 2.4.4/4.1.2) | 331 el., 54 pag. | 0 | Social-iconen krijgen een naam; lege `#`-links uit de tabvolgorde; slider-links, scroll-pijl en belknop krijgen een label |
 | 3 | Menu-items zonder naam (`aria-command-name`, 4.1.2) | 324 el., 54 pag. | 0 | Zie 2 |
-| 4 | Focusbare elementen verborgen voor schermlezers (`aria-hidden-focus`, 4.1.2) | 318 el., 53 pag. | 0 | `aria-hidden` verwijderd van focusbare iconen, naam toegevoegd |
+| 4 | Focusbare elementen verborgen voor schermlezers (`aria-hidden-focus`, 4.1.2) | 318 el., 53 pag. | 0 | `aria-hidden` weg bij focusbare iconen, naam toegevoegd |
 | 5 | Links alleen herkenbaar aan kleur (`link-in-text-block`, 1.4.1) | 58 el., 18 pag. | 0 | Links in lopende tekst, formulierlabels, cookiemeldingen en footer onderstreept |
 | 6 | Formuliervelden zonder label (`label`, 1.3.1/4.1.2) | 40 el., 2 pag. | 0 | Rekentool-velden krijgen een label uit de bijbehorende omschrijving |
 | 7 | Keuzelijst zonder naam (`aria-input-field-name`) | 1 el. | 0 | Label toegevoegd |
 
-Aanvullend (niet altijd door axe gemeten):
+Aanvullend getest en opgelost:
 
-- **Skiplink** "Direct naar de inhoud" als eerste element op elke pagina (2.4.1)
-- **Zichtbare focusrand** (3 px, contrastrijk) op alle links, knoppen en velden (2.4.7 / 2.4.11)
-- **Formuliervalidatie**: foutoverzicht bovenaan met `role="alert"` dat focus krijgt, foutmelding per veld gekoppeld via `aria-describedby`, `aria-invalid`, controle op e-mail, postcode en telefoon (3.3.1 / 3.3.3)
-- **Formulieren met stappen**: stapaanduiding ("Stap 2 van 3") wordt voorgelezen, focus gaat naar de nieuwe stap, `aria-current="step"`
-- **Bevestiging na versturen** met `role="status"` en focus
-- **Klikdoelen** minimaal 44 px in formulieren, 24 px in menu's (2.5.8)
-- **Minder beweging**: animaties uit bij `prefers-reduced-motion` (2.3.3)
-- **Nieuw venster**: links met `target="_blank"` melden dit aan schermlezers en krijgen `rel="noopener noreferrer"`
-- **Mobiel menu**: `role="button"`, `aria-expanded`, sluiten met Escape
-- **Afbeeldingen/iframes** zonder `alt`/`title` aangevuld
-- Inzoomen niet geblokkeerd (`viewport` zonder `maximum-scale`)
-- Toegankelijke 404-pagina
+- **Toetsenbord** (2.1.1, 2.4.3, 2.4.7): skiplink als eerste tabstop op elke pagina, geen toetsenbordval, zichtbare focusrand van 3 px. De prijsbadge in de hero en de Trustpilot-widget kregen ook een focusrand.
+- **Reflow bij 320 px / 400 % zoom** (1.4.10): geen horizontaal scrollen; de tabel in de toegankelijkheidsverklaring stapelt op smalle schermen.
+- **Tekstafstand** (1.4.12): niets valt weg bij extra regel-, letter- en woordafstand.
+- **Beweging** (2.2.2): de eindeloos pulserende prijsbadges staan stil; met `prefers-reduced-motion` gaan alle animaties uit (2.3.3).
+- **Namen in plaats van bestandsnamen** (1.1.1, 2.4.4): logo ("Positief Wonen, naar de homepage"), Woonnu-partnerlogo en belknop ("Bel ons: 085 200 63 53").
+- **Formuliervalidatie** (3.3.1, 3.3.3): foutoverzicht met `role="alert"` dat focus krijgt, en per veld een foutmelding via `aria-describedby` en `aria-invalid`. E-mail, postcode en telefoon worden gecontroleerd.
+- **Formulieren met stappen**: "Stap 2 van 3" wordt voorgelezen en de focus gaat naar de nieuwe stap. Na het versturen volgt een bevestiging met `role="status"`.
+- **Mobiel** (iPhone 13 en Pixel 7):
+  - menu met `aria-expanded` en sluiten met Escape;
+  - invoervelden van 16 px, zodat iOS niet inzoomt;
+  - vinkjes van 24 px en knoppen van 48 px;
+  - de privacylink in formulieren opent in een nieuw tabblad in plaats van in een overlay die tikken blokkeerde.
+- **Nieuw venster**: links met `target="_blank"` melden dit aan schermlezers. Deze tekst komt niet in de formuliermail.
+- **Toegankelijkheidsverklaring** op `/toegankelijkheid/` (model Digitoegankelijk, status "voldoet gedeeltelijk"), gelinkt in de footer van elke pagina.
 
 ## Formulieren
 
-- Alle formulieren (Gravity Forms + Calculated Fields Form, 30+ pagina's) worden per e-mail verstuurd naar **info@positiefwonen.nl** via FormSubmit.
-- Mail bevat leesbare veldnamen (bijv. "Postcode", "Soort woning"), formuliernaam, pagina-URL en reply-to naar het ingevulde e-mailadres.
-- Formulieren met meerdere stappen (energielabel bestellen, afspraak maken, aanvraag plaatsen) werken volledig in de browser.
-- Sollicitatieformulier: bijlagen (cv) gaan als bijlage mee.
-- Voorinvullen via URL werkt (bijv. `?soortwoning=Hoekwoning`).
-- Spamfilter via honeypot-veld.
+- Alle formulieren gaan per e-mail naar **info@positiefwonen.nl** via FormSubmit. Het gaat om Gravity Forms en Calculated Fields Form op 29 pagina's met formulieren. Alle 29 zijn getest.
+- De mail bevat:
+  - leesbare veldnamen;
+  - de formuliernaam;
+  - de pagina-URL;
+  - reply-to naar het ingevulde e-mailadres.
+- **Energielabel bestellen**:
+  - de basisprijs hangt af van het woonoppervlak;
+  - op de WordPress-site vulde de BAG-koppeling dat veld onzichtbaar in; statisch gebeurde dat niet, dus rekende het formulier alleen de toeslagen (bijv. € 175 in plaats van € 510);
+  - het veld "Woonoppervlak in m²" is nu zichtbaar en invulbaar, met een uitleg waar je het vindt.
+  - Getest volgens de tarieftabel:
 
-## Techniek & prestaties
+    | Woning | Oppervlak | Dienst | Opties | Totaal |
+    |---|---|---|---|---|
+    | Tussenwoning | 120 m² | basis | geen | € 360 |
+    | Appartement | 40 m² | basis | geen | € 295 |
+    | Vrijstaand | 450 m² | basis | geen | € 560 |
+    | Hoekwoning | 90 m² | maatwerk | spoed + sleutel | € 709 |
+    | 2-onder-1-kap | 210 m² | duurzaamheidsadvies | sleutel | € 560 |
 
-- Afbeeldingen laden direct met native `loading="lazy"` i.p.v. een JavaScript-lazyloader (afbeeldingen ook zichtbaar zonder JS).
-- Overbodige WordPress-verwijzingen verwijderd (RSS-feeds, oEmbed, wp-json, xmlrpc, pingback).
-- Canonical- en og:url-tags wijzen naar het echte domein positiefwonen.nl (geen duplicate content in Google).
-- Test-, concept- en prullenbakpagina's niet overgenomen (financieelzekertest, financieelzekertest2, home-250702, gemeente-breda__trashed, onboarding-energiebespaarklant-test, energielabel-bestellen-220714) en geen loginpagina.
+- Sollicitatieformulier: het cv gaat als bijlage mee.
+- Voorinvullen via de URL werkt, bijv. `?soortwoning=Hoekwoning`.
+- Spamfilter via een honeypot-veld.
+
+## Delen (WhatsApp, LinkedIn, Facebook, mobiel)
+
+- Elke pagina heeft Open Graph- en Twitter-tags met titel, omschrijving en afbeelding, allemaal met absolute URL's.
+- Deelafbeelding `deelafbeelding.jpg`: 1200 × 630 px, 96 kB (WhatsApp eist minder dan 300 kB), met foto, logo en kop.
+- Eigen omschrijving voor de belangrijkste pagina's; de overige pagina's krijgen de eerste alinea van de inhoud.
+- Bedankpagina's staan op `noindex`.
+
+## Berekeningen en cijfers
+
+Energieprijzen komen uit [CBS 85592NED](https://www.cbs.nl/nl-nl/cijfers/detail/85592NED). Het gaat om het gemiddelde van december 2025 t/m november 2026, inclusief btw.
+
+| Wat | Was | Nu |
+|---|---|---|
+| Stroomprijs in rekentools | oud tarief | **€ 0,26 per kWh** (CBS-gemiddelde € 0,2603) |
+| Gasprijs in rekentools | oud tarief | **€ 1,35 per m³** (CBS-gemiddelde € 1,3454) |
+| Besparing warmtepomp (financieelzeker, onboarding) | het extra stroomverbruik van de warmtepomp werd niet afgetrokken, dus de besparing was te hoog | Besparing min het extra stroomverbruik: 9,77 kWh per m³ gas × 90 % rendement / SCOP 4. Voorbeeld tussenwoning: € 878,85 → **€ 542,51** per jaar |
+| Maandlast verduurzaming | formule rekende de besparing als restschuld (PMT-fout) | Annuïteit zonder restwaarde. Voorbeeld: € 9.795 tegen 4,2 % over 360 maanden = **€ 48** per maand |
+| ISDE-bedragen | gecontroleerd | kloppen voor 2026 |
+
+Teksten bijgewerkt:
+
+- Leennormen 2024 → 2026 (tot € 20.000 extra bij label E/F/G; label A++++ € 40.000 in plaats van € 50.000).
+- Verlopen ISDE-budgetteksten 2022/2024/2025 vervangen.
+- Kop "Fijne Feestdagen 2024" vervangen.
+- "B of lager" → "B of hoger".
+- Typefout "Energiebepaarlening" gecorrigeerd.
+
+Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formulier:
+
+- Energielabel "vanaf € 249" (mobiel) → **€ 295**. Dat bedrag staat op desktop, in de tarieftabel en in het formulier.
+- Advies "€ 99" (mobiel en formulierlabel) → **€ 125**. Dat is wat desktop toont en wat het formulier rekent.
+
+## Techniek en prestaties
+
+- Alle afbeeldingen en scripts staan lokaal; er wordt niets meer van positiefwonen.nl geladen.
+- Afbeeldingen laden met native `loading="lazy"` in plaats van een JavaScript-lazyloader, dus ook zonder JS.
+- Overbodige WordPress-verwijzingen zijn weg (RSS, oEmbed, wp-json, xmlrpc, pingback).
+- Canonical wijst naar positiefwonen.nl (geen duplicate content). og:url wijst naar deze kopie, zodat deelvoorbeelden werken.
+- Menu-items Diensten, Oplossingen en Informatie wijzen naar de juiste plek in plaats van naar de live site.
+- Test-, concept- en prullenbakpagina's en de loginpagina zijn niet overgenomen.
+
+## Let op: AFM / ACM / AVG
+
+- **AVG**: formulierdata (naam, adres, e-mail, cv) gaat via FormSubmit, een externe dienst die waarschijnlijk buiten de EU verwerkt. Dat vraagt een verwerkersovereenkomst en een aanpassing van de privacyverklaring. Alternatief: een EU-formulierdienst of een eigen serverscript.
+- **AFM**: de rekentool rekent standaard met 4,2 % rente over 360 maanden. Dat lijkt op een hypotheekverhoging. Het Warmtefonds rekent op 27-11-2026 4,32 % tot 4,77 % over 7 tot 20 jaar. Bij een kredietvorm hoort een duidelijke voorbehoudtekst; laat dit toetsen.
+- **AFM / misleiding**: de woningwaardestijging (waarde + investering + € 4.500) is niet onderbouwd. Haal dit weg of onderbouw het met een bron.
+- **ACM (prijzen)**: het formulier rekent € 125 voor duurzaamheidsadvies; dat bedrag staat nu overal. Als € 99 de bedoelde prijs is, pas dan het formulier aan, niet alleen de tekst.
+- **Telefoonnummers**: de site gebruikt zowel 073-203 40 81 als 085-200 63 53. Controleer welk nummer juist is.
+- **Toegankelijkheid**: de verklaring zegt eerlijk "voldoet gedeeltelijk". Voor "voldoet volledig" is een onafhankelijk WCAG-onderzoek nodig.
 
 ## Bekende beperkingen (statische hosting)
 
-- **Adviseur zoeken** (`/diensten/advies/adviseur-zoeken/`) en de Google Maps-kaarten hebben de WordPress-server en een Maps-sleutel nodig die alleen voor positiefwonen.nl geldt.
-- De prijsberekening in het energielabelformulier laadt een script van positiefwonen.nl; als die site uit de lucht gaat, toont het formulier geen totaalprijs.
-- Postcode/BAG-opzoeking (automatisch adres invullen) werkt niet; velden zijn handmatig in te vullen.
-- Circa 25 afbeeldingen worden nog van positiefwonen.nl geladen (download werd door de bot-beveiliging van de server geblokkeerd).
-- Cookiebot toont de banner alleen op domeinen die in Cookiebot Manager zijn toegevoegd.
-- Google Analytics/Tag Manager meet ook bezoeken op deze kopie.
+- **Adviseur zoeken** en de Google Maps-kaarten hebben de WordPress-server nodig, en een Maps-sleutel die alleen voor positiefwonen.nl geldt.
+- **Postcode/BAG-opzoeking** werkt niet. Adres en woonoppervlak worden handmatig ingevuld.
+- **Cookiebot** toont de banner alleen op domeinen die in Cookiebot Manager zijn toegevoegd.
+- **Google Analytics** meet ook bezoeken op deze kopie.
+
+## In januari 2027 bijwerken
+
+- Leennormen 2027: de nieuwe bedragen zijn aangekondigd.
+- ISDE 2027: HR++-glas en lucht-waterwarmtepomp veranderen per 1-1-2027.
+- Energieprijzen: nieuwe CBS-cijfers.
+- Rente Warmtefonds.
 
 ## Opnieuw bouwen
 
-Zie `scripts/`: `fetch.py` (ophalen), `repair.py` (herstel), `transform.py` (omzetten + verbeteringen), `check.js` (axe- en linkcontrole).
+Zie `scripts/`:
+
+- `fetch.py`: ophalen
+- `repair.py`: herstellen
+- `transform.py`: omzetten en alle verbeteringen
+- `assets-src/`: toegankelijkheids-CSS/JS en formulierafhandeling
+- `static/`: 404, toegankelijkheidsverklaring, deelafbeelding, doorverwijzingen
+- `check.js`: axe- en linkcontrole
+
+```bash
+python3 scripts/transform.py raw . scripts/assets-src
+```

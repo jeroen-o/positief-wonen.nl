@@ -50,3 +50,48 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (forced-colors:active){
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid CanvasText!important}
 }
+
+/* Mobiel: geen automatisch inzoomen in iOS (invoer >= 16px) en ruime klikdoelen */
+input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}
+.gfield-choice-input,.gform_wrapper input[type=checkbox],.gform_wrapper input[type=radio],.cff-form input[type=checkbox],.cff-form input[type=radio]{width:24px!important;height:24px!important;min-width:24px}
+.gchoice label,.gfield_checkbox label,.gfield_radio label{padding:4px 0;min-height:24px;display:inline-block}
+@media (max-width:767px){
+  #main a.avia-button,#main .avia-button,.gform_wrapper .gform_button,.gform_wrapper .gform_next_button,.gform_wrapper .gform_previous_button{min-height:48px}
+  .gform_wrapper .gform_page_footer{display:flex;flex-wrap:wrap;gap:12px}
+  .gform_wrapper .gform_page_footer .gform_next_button,.gform_wrapper .gform_page_footer .gform_button{flex:1 1 auto}
+  #footer a,#socket a{display:inline-block;padding:6px 0}
+}
+
+/* ---------- UX-verbeteringen ---------- */
+/* Hero: tekst op foto goed leesbaar (contrast) en nette regelafbreking */
+.hero_opsomming{background:rgba(20,60,15,.72);border-radius:12px;padding:14px 22px 10px;display:inline-block;max-width:100%}
+.hero_opsomming .av_iconlist_title{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:normal}
+.hero_opsomming .iconlist_icon{color:#fff!important;background:transparent!important}
+.hero_opsomming li{align-items:flex-start}
+
+/* Leesbaarheid lopende tekst: min. 16px, ruime regelhoogte, maximale regellengte */
+#main .avia_textblock p,#main .avia_textblock li,#main .iconbox_content_container,#main .iconlist_content,#main .avia-testimonial-content{font-size:16px;line-height:1.65}
+#main .avia_textblock p{max-width:72ch}
+#main .avia_textblock.av_inherit_color p,#main .flex_cell .avia_textblock p{max-width:none}
+/* Geen automatische woordafbreking midden in woorden (bijv. 'admi-nistratieve') */
+#main p,#main li,#main .iconbox_content_container{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+
+/* Knoppen: consistente, duidelijke klikvlakken */
+#main .avia-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+
+/* Bel-knop (zwevend) niet over inhoud op kleine schermen */
+@media (max-width:767px){
+  .sticky-call-now{bottom:84px!important}
+  .hero_opsomming{padding:10px 14px 6px}
+  #main .avia_textblock p,#main .avia_textblock li{font-size:16px}
+  h1{overflow-wrap:break-word}
+}
+
+/* focus op iframes en blok-links */
+iframe:focus-visible,iframe:focus{outline:3px solid #1a1a1a;outline-offset:2px}
+a.prijslink:focus-visible{outline:none}
+a.prijslink:focus-visible .prijswrapper-hero{outline:3px solid #1a1a1a;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.trustpilot-widget:focus-within{outline:3px solid #1a1a1a;outline-offset:2px}
+.gform_wrapper label a,.gfield_consent_label a,.gchoice label a{text-decoration:underline!important;text-underline-offset:2px}
+/* WCAG 2.2.2: geen eindeloos pulserende prijsbadges */
+[class^="prijswrapper"],[class*=" prijswrapper"]{animation:none!important}
