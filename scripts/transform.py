@@ -347,6 +347,14 @@ def partner(s):
                 '<span class=pw-partner-link>Over onze samenwerking<span class=pw-partner-pijl aria-hidden=true> →</span></span></a></div>') % src
     return PARTNER_RE.sub(rep, s, count=1)
 
+# ---------- Menu: "Home" als eerste item ----------
+def menu_home(s, rp, pre):
+    thuis = rp == 'index.html'
+    li = ('<li role=menuitem id=menu-item-pw-home class="menu-item menu-item-top-level pw-menu-home%s"><a href="%s" itemprop=url tabindex=0%s>'
+          '<span class=avia-bullet></span><span class=avia-menu-text>Home</span><span class=avia-menu-fx><span class=avia-arrow-wrap><span class=avia-arrow></span></span></span></a></li>') % (
+          ' current-menu-item' if thuis else '', pre or './', ' aria-current=page' if thuis else '')
+    return re.sub(r'(<ul\s+role=menu class="menu av-main-nav" id=avia-menu>)', lambda m: m.group(1) + li, s, count=1)
+
 def process_html(s, rp):
     s = patch_calculators(s, rp)
     s = fix_content(s)
@@ -373,6 +381,7 @@ def process_html(s, rp):
     # Link naar toegankelijkheidsverklaring in de footer
     s = re.sub(r'(>Cookie instellingen</a>)', r'\1 | <a href="' + ('../' * rp.count('/')) + 'toegankelijkheid/">Toegankelijkheid</a>', s, count=1)
     s = partner(s)
+    s = menu_home(s, rp, '../' * rp.count('/'))
     s = footer_extra(s, '../' * rp.count('/'))
     s = trustpilot(s)
     # 5. Toegankelijkheid
