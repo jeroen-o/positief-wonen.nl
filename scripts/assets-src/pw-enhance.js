@@ -423,7 +423,7 @@
       var rel = (a.getAttribute('rel') || '').split(' ');
       ['noopener', 'noreferrer'].forEach(function (r) { if (rel.indexOf(r) < 0) rel.push(r); });
       a.setAttribute('rel', rel.join(' ').trim());
-      if (!a.querySelector('.pw-newwin')) {
+      if (!a.querySelector('.pw-newwin') && !/nieuw (venster|tabblad)/i.test(a.textContent + ' ' + (a.getAttribute('aria-label') || ''))) {
         var s = document.createElement('span'); s.className = 'screen-reader-text pw-newwin'; s.textContent = ' (opent in nieuw venster)';
         a.appendChild(s);
       }
