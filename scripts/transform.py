@@ -233,6 +233,16 @@ def share_meta(s, rp):
 # Inhoudelijke correcties: verouderde jaartallen/bedragen en tegenstrijdigheden
 # Bron leennormen 2026: Rijksoverheid / Volkshuisvesting Nederland (A++++ aankoop EUR 40.000; verduurzamen E-G EUR 20.000)
 CONTENT_FIXES = [
+    # Feitelijke fouten / misleidende claims (ACM/AFM)
+    (r'Met een energielabel B of lager kun je ook korting krijgen op je hypotheekrente\.', 'Met een goed energielabel (bijvoorbeeld A of B) geven sommige geldverstrekkers korting op de hypotheekrente.'),
+    (r'Als je korting wil ontvangen op je hypotheek heb je ook een energielabel nodig die minimaal B of lager aangeeft\.', 'Voor een rentekorting op je hypotheek vragen geldverstrekkers meestal een energielabel van minimaal B; de voorwaarden verschillen per geldverstrekker.'),
+    (r'Zo verlagen we je maandlasten\.\s*Gegarandeerd!', 'Zo werken we samen aan lagere maandlasten.'),
+    (r'\s*Gegarandeerd!', ''),
+    # Dode links
+    (r'https://energielabel\.nl/media/hjqfwsgu/energielabelc_voorbeeld202107\.pdf', 'https://www.energielabel.nl/woningen/'),
+    (r'https://www\.energiebespaarlening\.nl/particulieren/zeer-energiezuinig-of-nul-op-de-meter/', 'https://www.warmtefonds.nl/particulieren'),
+    # Voorbehoud bij rekenvoorbeeld (AFM)
+    (r'(<strong>Voorbeeld uit de praktijk</strong>)', r'\1 <span class=pw-voorbehoud-inline>(rekenvoorbeeld; rente, rentekorting en leenruimte verschillen per geldverstrekker en situatie. Dit is geen financieel advies.)</span>'),
     # Oude 'verschijn bij omhoog scrollen'-kloon van de header weg (dubbele menu's en ID's voor schermlezers);
     # de vaste header komt uit pw-enhance.js. Alleen de Trustpilot-loader blijft.
     (r"(?s)<script async>\s*\(\s*function\s*\(\s*\$\s*\)\s*\{\s*'use strict';\s*var lastScrollTop\s*=\s*0;.*?\}\s*\(\s*jQuery\s*\)\s*\);?\s*</script>",
@@ -294,7 +304,29 @@ def process_html(s, rp):
     s = fix_colors(s)
     s = re.sub(r'(<meta\s[^>]*name=["\']?viewport["\']?[^>]*content=["\'])[^"\']*', r'\1width=device-width, initial-scale=1', s, count=1, flags=re.S)
     s = re.sub(r'(<body\b[^>]*>)', r'\1<a class=pw-skip-link href="#main">Direct naar de inhoud</a>', s, count=1, flags=re.S)
-    s = s.replace('id=main role=main', 'id=main role=main tabindex=-1', 1)
+    # Dubbele ID's (HTML-validiteit, 4.1.1)
+    _seen = {}
+    def _dedup(m):
+        k = m.group(2); _seen[k] = _seen.get(k, 0) + 1
+        return m.group(0) if _seen[k] == 1 else '%s%s-%d%s' % (m.group(1), k, _seen[k], m.group(3))
+    s = re.sub(r'(\sid=["\']?)(home-reviews)(["\'\s>])', _dedup, s)
+    # Elke pagina een H1 (1.3.1 / 2.4.6): ontbreekt die, dan een visueel verborgen H1 met de paginatitel
+    if rp == 'index.html':
+        # De enige H1 van de homepage staat in een verborgen seizoenssectie: die wordt H2, de pagina krijgt een eigen H1
+        s = re.sub(r"<h1 (class='av-special-heading-tag[^>]*>Positief Wonen ontzorgt jou bij het verduurzamen van je woning)</h1>", r'<h2 \1</h2>', s, count=1)
+    mm = re.search(r'''id=(['"]?)main\1 role=(['"]?)main\2[^>]*>''', s)
+    if mm and not re.search(r'<h1[\s>]', s):
+        tt = re.search(r'<title>(.*?)</title>', s, re.S)
+        if tt:
+            kop = 'Positief Wonen: onafhankelijk advies bij het verduurzamen van je woning' if rp == 'index.html' else tt.group(1).split(' - ')[0].strip()
+            s = s[:mm.end()] + '<h1 class=screen-reader-text>%s</h1>' % kop + s[mm.end():]
+    # Rekentools: voorbehoud (AFM)
+    if rp in CALC_PAGES:
+        s = re.sub(r'(<form[^>]*class="cff-form[^>]*>)', r'\1<div class=pw-voorbehoud role=note><strong>Let op:</strong> deze berekening is een indicatie op basis van gemiddelde energieprijzen (CBS 2026), standaardaannames voor verbruik en een voorbeeldrente. Je werkelijke besparing, subsidie, rente en maandlast kunnen afwijken. Dit is geen financieel advies; laat je persoonlijk adviseren voordat je een lening afsluit.</div>', s, count=1)
+    # Adviseur zoeken: de kaart/zoekfunctie werkt alleen op de WordPress-server
+    if rp == 'diensten/advies/adviseur-zoeken/index.html':
+        s = s.replace('<div\nid=wpsl-wrap ', '<div class=pw-voorbehoud role=note><strong>Adviseur zoeken</strong><br>Bel <a href="tel:+31732034081">073-203 40 81</a>, mail <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of <a href="../afspraak-maken/">maak direct een afspraak</a>. We koppelen je aan een adviseur bij jou in de buurt.</div><div\nhidden id=wpsl-wrap ', 1)
+    s = re.sub(r'''id=(['"]?)main\1 role=(['"]?)main\2''', r'id=main role=main tabindex=-1', s, count=1)
     s = s.replace('</head>', '<link rel=stylesheet href="%sassets/pw-a11y.css?v=%s">\n</head>' % (depth_prefix, ASSET_V['css']), 1)
     s = s.replace('</body>', '<script src="%sassets/pw-enhance.js?v=%s" defer></script>\n</body>' % (depth_prefix, ASSET_V['js']), 1)
     return s

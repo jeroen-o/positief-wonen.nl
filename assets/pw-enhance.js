@@ -521,7 +521,11 @@
     if (!header || header.dataset.pwSticky) return;
     header.dataset.pwSticky = '1';
     var root = document.documentElement;
-    var transparant = header.classList.contains('av_header_transparency');
+    // Transparante header boven de hero gaf onvoldoende contrast (groene menutekst op foto, 1.4.3):
+    // de header is daarom altijd wit en de hero schuift eronder.
+    var transparant = false;
+    header.classList.remove('av_header_transparency');
+    root.classList.remove('html_header_transparency');
     var spacer = document.createElement('div');
     spacer.className = 'pw-header-spacer'; spacer.setAttribute('aria-hidden', 'true');
     header.parentNode.insertBefore(spacer, header);

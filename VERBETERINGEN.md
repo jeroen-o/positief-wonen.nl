@@ -30,6 +30,9 @@ Aanvullend getest en opgelost:
   - de privacylink in formulieren opent in een nieuw tabblad in plaats van in een overlay die tikken blokkeerde.
 - **Nieuw venster**: links met `target="_blank"` melden dit aan schermlezers. Deze tekst komt niet in de formuliermail.
 - **Vaste (sticky) navigatie**: de header blijft bovenin staan; bij scrollen verdwijnt de bovenbalk en krijgt de header een witte achtergrond. De oude kloon van de header (die alleen bij omhoog scrollen verscheen) is weg; die gaf dubbele menu's en dubbele ID's voor schermlezers. Focus en ankerlinks vallen niet onder de header (`scroll-padding-top`, WCAG 2.4.11).
+- **Altijd een witte header**: de doorzichtige header boven de homepagefoto gaf groene menutekst op een groene foto (contrast 1,6:1). De header is nu altijd wit en de foto staat eronder.
+- **Elke pagina een H1** (1.3.1, 2.4.6): de enige H1 van de homepage stond in een verborgen seizoenssectie; contact, nieuwsbrief, vakpaper, de rekentools en de doorverwijspagina's hadden er geen.
+- **Dubbele ID's** op de homepage opgelost; de skiplink werkt nu ook op de rekentoolpagina's.
 - **Toegankelijkheidsverklaring** op `/toegankelijkheid/` (model Digitoegankelijk, status "voldoet gedeeltelijk"), gelinkt in de footer van elke pagina.
 
 ## Formulieren
@@ -57,6 +60,15 @@ Aanvullend getest en opgelost:
 - Sollicitatieformulier: het cv gaat als bijlage mee.
 - Voorinvullen via de URL werkt, bijv. `?soortwoning=Hoekwoning`.
 - Spamfilter via een honeypot-veld.
+
+## Inhoud en claims (ACM/AFM)
+
+- "Met een energielabel B **of lager** kun je korting krijgen op je hypotheekrente" (2×) was onjuist → "met een goed energielabel (bijvoorbeeld A of B) geven sommige geldverstrekkers korting".
+- "Zo verlagen we je maandlasten. **Gegarandeerd!**" (op 55 pagina's) is een niet waar te maken garantie → "Zo werken we samen aan lagere maandlasten."
+- Rekentools (Financieel Zeker, onboarding) krijgen een duidelijk voorbehoud: indicatieve berekening, geen financieel advies.
+- Het rekenvoorbeeld met rentekorting op de pagina Financieren krijgt een voorbehoud.
+- **Adviseur zoeken**: de zoekfunctie (kaart) werkt niet zonder WordPress-server en is vervangen door een blok met bellen, mailen of direct een afspraak maken.
+- Dode links vervangen: voorbeeld-pdf energielabel.nl (404) → energielabel.nl/woningen; energiebespaarlening.nl (404) → warmtefonds.nl.
 
 ## Delen (WhatsApp, LinkedIn, Facebook, mobiel)
 
@@ -92,6 +104,8 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 
 ## Techniek en prestaties
 
+- Afbeeldingen gecontroleerd op compressie: de grootste zijn al geoptimaliseerd (verder comprimeren levert < 10 % op met zichtbaar kwaliteitsverlies); `scripts/compress.py` staat klaar voor nieuwe afbeeldingen.
+- CSS en JS krijgen een versie in de URL, zodat browsers (o.a. Safari op iOS) na een update geen oude versie gebruiken.
 - Alle afbeeldingen en scripts staan lokaal; er wordt niets meer van positiefwonen.nl geladen.
 - Afbeeldingen laden met native `loading="lazy"` in plaats van een JavaScript-lazyloader, dus ook zonder JS.
 - Overbodige WordPress-verwijzingen zijn weg (RSS, oEmbed, wp-json, xmlrpc, pingback).
@@ -105,6 +119,7 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - **AFM**: de rekentool rekent standaard met 4,2 % rente over 360 maanden. Dat lijkt op een hypotheekverhoging. Het Warmtefonds rekent op 27-11-2026 4,32 % tot 4,77 % over 7 tot 20 jaar. Bij een kredietvorm hoort een duidelijke voorbehoudtekst; laat dit toetsen.
 - **AFM / misleiding**: de woningwaardestijging (waarde + investering + € 4.500) is niet onderbouwd. Haal dit weg of onderbouw het met een bron.
 - **ACM (prijzen)**: het formulier rekent € 125 voor duurzaamheidsadvies; dat bedrag staat nu overal. Als € 99 de bedoelde prijs is, pas dan het formulier aan, niet alleen de tekst.
+- **Cookiemelding**: "Als u doorgaat met deze site, gaat u akkoord" is onder de AVG geen geldige toestemming voor tracking-cookies (Google Analytics). Gebruik Cookiebot met echte keuze, of zet analytics op cookieloos/geanonimiseerd.
 - **Telefoonnummers**: de site gebruikt zowel 073-203 40 81 als 085-200 63 53. Controleer welk nummer juist is.
 - **Toegankelijkheid**: de verklaring zegt eerlijk "voldoet gedeeltelijk". Voor "voldoet volledig" is een onafhankelijk WCAG-onderzoek nodig.
 
