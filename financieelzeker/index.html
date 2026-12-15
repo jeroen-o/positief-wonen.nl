@@ -947,72 +947,7 @@ width:100%;
 </div></div></section></div><div class="avia-cookie-consent-modal-buttons-wrap"><a href='#' class='avia-button avia-color-theme-color-highlight avia-cookie-consent-button avia-cookie-consent-button-3  avia-cookie-close-bar avia-cookie-consent-modal-button'  title="Sta toe om cookies te gebruiken, u kunt altijd gebruikte cookies en diensten wijzigen" >Accepteer instellingen</a><a href='#' class='avia-button avia-color-theme-color-highlight avia-cookie-consent-button avia-cookie-consent-button-4 av-extra-cookie-btn avia-cookie-consent-modal-button avia-cookie-hide-notification'  title="Sta niet toe dat cookies of diensten worden gebruikt - sommige functionaliteiten op onze site werken mogelijk niet zoals verwacht." >Verberg de mededeling enkel</a></div></div></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/enfold-child/*","/wp-content/themes/enfold/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script async>
-( function( $ ) {
-
-	'use strict';
-
-	var lastScrollTop	= 0;
-	var header			= $( '#header' );
-	var headerBottom	= header.position().top + header.outerHeight( true ) + 10;
-
-	$(document).ready(function(){
-		
-		$("#header_meta").clone().addClass('websheader-meta-sticky').attr('id',"header_meta_sticky").appendTo("#header");
-		$("#header_main").clone().addClass('websheader-sticky').attr('id',"header_main_sticky").appendTo("#header");
-		
-		var headerMetaSticky	= $( '#header_meta_sticky' );
-		var headerSticky		= $( '#header_main_sticky' );
-		var width = window.innerWidth;
-		
-		$( window ).scroll(function() {
-
-			var windowTop  = $( window ).scrollTop();
-			// Add custom sticky class 
-			if ( windowTop >= headerBottom ) {
-				if(width >= 768) {
-					headerMetaSticky.removeClass( 'websheader-meta-show' ).show();
-				}
-				headerSticky.removeClass( 'websheader-show' ).show();
-			} else {
-				if(width >= 768) {
-					headerMetaSticky.hide().removeClass( 'websheader-meta-show' );
-				}
-				headerSticky.hide().removeClass( 'websheader-show' );
-			}
-			// Show/hide
-			//if ( $header.hasClass( 'mooveheader-sticky' ) ) {
-			if ( windowTop <= headerBottom || windowTop < lastScrollTop ) {
-				if(width >= 768) {
-					headerMetaSticky.addClass( 'websheader-meta-show ' );
-				}
-				headerSticky.addClass( 'websheader-show ' );
-			} else {
-				if(width >= 768) {
-					headerMetaSticky.removeClass( 'websheader-meta-show' );
-				}
-				headerSticky.removeClass( 'websheader-show' );
-			}
-			//}
-
-			lastScrollTop = windowTop;
-
-		  } );       
-		
-		var aScript = document.createElement('script');
-		aScript.type = 'text/javascript';
-		aScript.src = "//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-		aScript.async = "true"
-		document.head.appendChild(aScript);
-		aScript.onload = function () {
-			const trustbox_sticky = document.querySelector("#header_meta_sticky .trustpilot-widget");
-			window.Trustpilot.loadFromElement(trustbox_sticky);
-		}
-		})
-
-} ( jQuery ) );
-
-</script>
+<script async src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
 
  <script type='text/javascript'>
  /* <![CDATA[ */  

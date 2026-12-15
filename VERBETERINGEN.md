@@ -29,6 +29,7 @@ Aanvullend getest en opgelost:
   - vinkjes van 24 px en knoppen van 48 px;
   - de privacylink in formulieren opent in een nieuw tabblad in plaats van in een overlay die tikken blokkeerde.
 - **Nieuw venster**: links met `target="_blank"` melden dit aan schermlezers. Deze tekst komt niet in de formuliermail.
+- **Vaste (sticky) navigatie**: de header blijft bovenin staan; bij scrollen verdwijnt de bovenbalk en krijgt de header een witte achtergrond. De oude kloon van de header (die alleen bij omhoog scrollen verscheen) is weg; die gaf dubbele menu's en dubbele ID's voor schermlezers. Focus en ankerlinks vallen niet onder de header (`scroll-padding-top`, WCAG 2.4.11).
 - **Toegankelijkheidsverklaring** op `/toegankelijkheid/` (model Digitoegankelijk, status "voldoet gedeeltelijk"), gelinkt in de footer van elke pagina.
 
 ## Formulieren

@@ -230,6 +230,10 @@ def share_meta(s, rp):
 # Inhoudelijke correcties: verouderde jaartallen/bedragen en tegenstrijdigheden
 # Bron leennormen 2026: Rijksoverheid / Volkshuisvesting Nederland (A++++ aankoop EUR 40.000; verduurzamen E-G EUR 20.000)
 CONTENT_FIXES = [
+    # Oude 'verschijn bij omhoog scrollen'-kloon van de header weg (dubbele menu's en ID's voor schermlezers);
+    # de vaste header komt uit pw-enhance.js. Alleen de Trustpilot-loader blijft.
+    (r"(?s)<script async>\s*\(\s*function\s*\(\s*\$\s*\)\s*\{\s*'use strict';\s*var lastScrollTop\s*=\s*0;.*?\}\s*\(\s*jQuery\s*\)\s*\);?\s*</script>",
+     '<script async src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>'),
     # Prijzen gelijktrekken met wat het bestelformulier rekent (mobiel toonde andere bedragen)
     (r'(class=prijswrapper-klein-mobiel><div\s+class=prijstxt><div\s+class=totaal>Vanaf</div><div\s+class=prijs>)€ 249', r'\1€ 295'),
     (r'(class=prijswrapper-klein-midden-mobiel><div\s+class=prijstxt><div\s+class=totaal></div><div\s+class=prijs>)€ 99', r'\1€ 125'),

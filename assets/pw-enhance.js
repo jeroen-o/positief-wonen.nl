@@ -513,12 +513,52 @@
     inp.addEventListener('input', function () { clearTimeout(inp._t); inp._t = setTimeout(herbereken, 300); });
   }
 
+
+  // Sticky navigatie: header blijft bovenin staan. #wrap_all heeft overflow:hidden, dus
+  // position:sticky werkt niet; daarom fixed + een spacer die de ruimte vasthoudt.
+  function stickyHeader() {
+    var header = document.getElementById('header');
+    if (!header || header.dataset.pwSticky) return;
+    header.dataset.pwSticky = '1';
+    var root = document.documentElement;
+    var transparant = header.classList.contains('av_header_transparency');
+    var spacer = document.createElement('div');
+    spacer.className = 'pw-header-spacer'; spacer.setAttribute('aria-hidden', 'true');
+    header.parentNode.insertBefore(spacer, header);
+    function maat() {
+      root.classList.remove('pw-sticky');
+      var inFlow = getComputedStyle(header).position !== 'absolute';
+      var h = header.offsetHeight;
+      root.classList.add('pw-sticky');
+      spacer.style.height = inFlow ? h + 'px' : '0px';
+      root.style.setProperty('--pw-header-h', (header.offsetHeight || h) + 'px');
+    }
+    var bezig = false;
+    function scroll() {
+      bezig = false;
+      var gescrold = (window.pageYOffset || root.scrollTop || document.body.scrollTop) > 10;
+      root.classList.toggle('pw-scrolled', gescrold);
+      if (transparant) {
+        header.classList.toggle('av_header_transparency', !gescrold);
+        root.classList.toggle('html_header_transparency', !gescrold);
+      }
+      root.style.setProperty('--pw-header-h', header.offsetHeight + 'px');
+    }
+    function opScroll() { if (!bezig) { bezig = true; requestAnimationFrame(scroll); } }
+    maat(); scroll();
+    window.addEventListener('scroll', opScroll, { passive: true });
+    document.body.addEventListener('scroll', opScroll, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(spacer._t); spacer._t = setTimeout(function () { maat(); scroll(); }, 150); });
+    window.addEventListener('load', function () { maat(); scroll(); });
+  }
+
   function init() {
     confirmationAfterRedirect();
     $all('form[id^="gform_"], .gform_wrapper form').forEach(setupForm);
     $all('form.cff-form').forEach(setupCffForm);
     setupEnergielabelPrijs();
     $all('form').forEach(setupOtherForm);
+    stickyHeader();
     a11y();
     // Plugins (rekentools, cookiebanner) bouwen later nog elementen op: opnieuw nalopen
     var t;
