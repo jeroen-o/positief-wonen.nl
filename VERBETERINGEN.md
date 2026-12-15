@@ -57,6 +57,9 @@ Aanvullend getest en opgelost:
     | Hoekwoning | 90 m² | maatwerk | spoed + sleutel | € 709 |
     | 2-onder-1-kap | 210 m² | duurzaamheidsadvies | sleutel | € 560 |
 
+- **Woninggegevens uit de BAG**: na postcode + huisnummer toont het formulier een kaart "Jouw woning" met luchtfoto (omtrek van het pand in oranje), bouwjaar, woonoppervlak, gebruiksdoel, aantal adressen in het pand, buurt en kadastraal perceel, plus een isolatietip op basis van het bouwjaar. Straat, woonplaats, bouwjaar en woonoppervlak worden automatisch ingevuld (energielabel: prijs klopt dan direct). Bron: PDOK (Kadaster), openbaar en zonder sleutel. In stappenformulieren staat de kaart ook bij "Kloppen bovenstaande gegevens?". Niet op het zakelijke partnerformulier.
+- **Voorinvullen**: naam, e-mail, telefoon, adres en soort woning worden tijdens het bezoek onthouden (sessionStorage, weg zodra het tabblad sluit) en vullen andere formulieren vooraf in. Een melding boven het formulier zegt dat, met een knop "Gegevens wissen". Berichten, bijlagen en vinkjes worden nooit bewaard.
+- Velden hebben `autocomplete` (WCAG 1.3.5), zodat de browser ook zelf kan aanvullen.
 - Sollicitatieformulier: het cv gaat als bijlage mee.
 - Voorinvullen via de URL werkt, bijv. `?soortwoning=Hoekwoning`.
 - Spamfilter via een honeypot-veld.
@@ -110,6 +113,7 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - Afbeeldingen laden met native `loading="lazy"` in plaats van een JavaScript-lazyloader, dus ook zonder JS.
 - Overbodige WordPress-verwijzingen zijn weg (RSS, oEmbed, wp-json, xmlrpc, pingback).
 - Canonical wijst naar positiefwonen.nl (geen duplicate content). og:url wijst naar deze kopie, zodat deelvoorbeelden werken.
+- Zwevende belknop op mobiel rechtsonder (stond over de prijsbadge) en boven de cookiebalk zolang die zichtbaar is.
 - Menu-items Diensten, Oplossingen en Informatie wijzen naar de juiste plek in plaats van naar de live site.
 - Test-, concept- en prullenbakpagina's en de loginpagina zijn niet overgenomen.
 
@@ -119,6 +123,7 @@ Prijzen gelijkgetrokken. Mobiel toonde andere bedragen dan desktop en het formul
 - **AFM**: de rekentool rekent standaard met 4,2 % rente over 360 maanden. Dat lijkt op een hypotheekverhoging. Het Warmtefonds rekent op 27-11-2026 4,32 % tot 4,77 % over 7 tot 20 jaar. Bij een kredietvorm hoort een duidelijke voorbehoudtekst; laat dit toetsen.
 - **AFM / misleiding**: de woningwaardestijging (waarde + investering + € 4.500) is niet onderbouwd. Haal dit weg of onderbouw het met een bron.
 - **ACM (prijzen)**: het formulier rekent € 125 voor duurzaamheidsadvies; dat bedrag staat nu overal. Als € 99 de bedoelde prijs is, pas dan het formulier aan, niet alleen de tekst.
+- **Privacyverklaring aanvullen**: postcode en huisnummer gaan vanuit de browser naar PDOK (Kadaster) om de woninggegevens op te halen; formuliergegevens worden tijdens het bezoek in de browser bewaard (sessionStorage) om formulieren voor te vullen.
 - **Cookiemelding**: "Als u doorgaat met deze site, gaat u akkoord" is onder de AVG geen geldige toestemming voor tracking-cookies (Google Analytics). Gebruik Cookiebot met echte keuze, of zet analytics op cookieloos/geanonimiseerd.
 - **Telefoonnummers**: de site gebruikt zowel 073-203 40 81 als 085-200 63 53. Controleer welk nummer juist is.
 - **Toegankelijkheid**: de verklaring zegt eerlijk "voldoet gedeeltelijk". Voor "voldoet volledig" is een onafhankelijk WCAG-onderzoek nodig.

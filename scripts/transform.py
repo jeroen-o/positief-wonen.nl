@@ -6,7 +6,7 @@ import re, sys, os, shutil, posixpath, urllib.parse
 RAW, OUT, ASSETS = sys.argv[1:4]
 import hashlib as _h
 # Versie in de URL, zodat browsers (vooral Safari op iOS) na een wijziging niet de oude versie uit de cache gebruiken
-ASSET_V = {k: _h.md5(open(os.path.join(ASSETS, f), 'rb').read()).hexdigest()[:8] for k, f in (('css', 'pw-a11y.css'), ('js', 'pw-enhance.js'))}
+ASSET_V = {k: _h.md5(open(os.path.join(ASSETS, f), 'rb').read()).hexdigest()[:8] for k, f in (('css', 'pw-a11y.css'), ('js', 'pw-enhance.js'), ('woning', 'pw-woning.js'))}
 HOST_RE = r'(?:https?:)?//(?:www\.)?positiefwonen\.nl'
 
 def exists_local(p):
@@ -328,7 +328,7 @@ def process_html(s, rp):
         s = s.replace('<div\nid=wpsl-wrap ', '<div class=pw-voorbehoud role=note><strong>Adviseur zoeken</strong><br>Bel <a href="tel:+31732034081">073-203 40 81</a>, mail <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a> of <a href="../afspraak-maken/">maak direct een afspraak</a>. We koppelen je aan een adviseur bij jou in de buurt.</div><div\nhidden id=wpsl-wrap ', 1)
     s = re.sub(r'''id=(['"]?)main\1 role=(['"]?)main\2''', r'id=main role=main tabindex=-1', s, count=1)
     s = s.replace('</head>', '<link rel=stylesheet href="%sassets/pw-a11y.css?v=%s">\n</head>' % (depth_prefix, ASSET_V['css']), 1)
-    s = s.replace('</body>', '<script src="%sassets/pw-enhance.js?v=%s" defer></script>\n</body>' % (depth_prefix, ASSET_V['js']), 1)
+    s = s.replace('</body>', '<script src="%sassets/pw-enhance.js?v=%s" defer></script>\n<script src="%sassets/pw-woning.js?v=%s" defer></script>\n</body>' % (depth_prefix, ASSET_V['js'], depth_prefix, ASSET_V['woning']), 1)
     return s
 
 COLOR_MAP = [

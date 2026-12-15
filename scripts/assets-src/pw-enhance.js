@@ -556,6 +556,15 @@
     window.addEventListener('load', function () { maat(); scroll(); });
   }
 
+
+  // Zwevende belknop niet onder de cookiebalk laten verdwijnen
+  function cookieOffset() {
+    var bar = document.querySelector('.avia-cookie-consent'), root = document.documentElement;
+    var zichtbaar = bar && getComputedStyle(bar).display !== 'none' && getComputedStyle(bar).visibility !== 'hidden' && bar.getBoundingClientRect().height > 0 && !bar.classList.contains('cookiebar-hidden');
+    root.classList.toggle('pw-cookiebar', !!zichtbaar);
+    if (zichtbaar) root.style.setProperty('--pw-cookie-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+  }
+
   function init() {
     confirmationAfterRedirect();
     $all('form[id^="gform_"], .gform_wrapper form').forEach(setupForm);
@@ -563,10 +572,13 @@
     setupEnergielabelPrijs();
     $all('form').forEach(setupOtherForm);
     stickyHeader();
+    cookieOffset();
+    document.addEventListener('click', function () { setTimeout(cookieOffset, 400); });
+    window.addEventListener('resize', cookieOffset);
     a11y();
     // Plugins (rekentools, cookiebanner) bouwen later nog elementen op: opnieuw nalopen
     var t;
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(a11y, 250); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { a11y(); cookieOffset(); }, 250); }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('load', function () { setTimeout(a11y, 300); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
