@@ -52,6 +52,7 @@ input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%
 input[aria-invalid=true]{border-color:#b00020}
 .fout{color:#b00020;font-weight:700;font-size:15px;margin:4px 0 0}
 .keuzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.keuzes.personen{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .keuze{display:flex;align-items:flex-start;gap:10px;font-weight:400;border:2px solid #d0d0d0;border-radius:8px;padding:10px 12px;background:#fff;cursor:pointer;margin:0;min-height:48px}
 .keuze:has(input:checked){border-color:var(--groen);background:#f2fbf4}
 .keuze input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--groen)}
@@ -164,7 +165,17 @@ footer a{color:#fff}
     </div>
   </fieldset>
   <fieldset>
-    <legend>Je energieverbruik per jaar <span class="hulp">Staat op je jaarafrekening. Weet je het niet? Laat het leeg, dan schatten we het.</span></legend>
+    <legend>Hoeveel personen wonen er in je huis?</legend>
+    <div class="keuzes personen" id="personen">
+      <label class="keuze"><input type="radio" name="personen" value="1">1 persoon</label>
+      <label class="keuze"><input type="radio" name="personen" value="2">2 personen</label>
+      <label class="keuze"><input type="radio" name="personen" value="3">3 personen</label>
+      <label class="keuze"><input type="radio" name="personen" value="4">4 personen</label>
+      <label class="keuze"><input type="radio" name="personen" value="5">5 of meer</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Je energieverbruik per jaar <span class="hulp" id="verbruik-hulp">Staat op je jaarafrekening. Weet je het niet? Kies hierboven het aantal personen, dan vullen we het gemiddelde in.</span></legend>
     <div class="rij">
       <div><label for="gas">Gas in m³</label><input type="number" id="gas" name="gas" min="0" max="20000" inputmode="numeric"></div>
       <div><label for="stroom">Stroom in kWh</label><input type="number" id="stroom" name="stroom" min="0" max="50000" inputmode="numeric"></div>
@@ -272,6 +283,7 @@ footer a{color:#fff}
   // ---- Stappen ----
   function naar(n) {
     if (n > huidig) for (var s = huidig; s < n; s++) if ((s === 1 || s === 4) && !controleer(s)) return;
+    if (n === 2) vulVerbruik();
     if (n >= 3) bereken();
     huidig = n;
     [1, 2, 3, 4].forEach(function (s) { $('stap-' + s).hidden = s !== n; });
@@ -333,14 +345,38 @@ footer a{color:#fff}
 
   // ---- Berekening ----
   var plan = null;
+  // Gemiddeld verbruik per huishoudgrootte (ACM: 1 p. 1.680 kWh / 710 m³, 2 p. 2.750 / 1.040, 4 p. 4.000 / 1.300; 3 en 5+ tussen-/doorgerekend).
+  // Gas hangt vooral af van de woning: woningschatting x factor voor warm water/aantal personen (2 personen = 1).
+  var STROOM_P = { 1: 1680, 2: 2750, 3: 3400, 4: 4000, 5: 4600 }, GAS_P = { 1: 0.75, 2: 1, 3: 1.12, 4: 1.25, 5: 1.35 };
+  function personen() { var r = form.querySelector('input[name=personen]:checked'); return r ? +r.value : 0; }
+  function schatGas() {
+    var T = TYPES[type()] || TYPES.tussen, opp = num('opp') || T.opp, bj = num('bouwjaar');
+    var leeftijd = !bj ? 1 : bj < 1945 ? 1.15 : bj < 1975 ? 1.05 : bj < 1992 ? 0.9 : 0.7;
+    var g = T.gas * Math.pow(opp / T.opp, 0.7) * leeftijd * (GAS_P[personen()] || 1);
+    if (al('wp')) g *= 0.4;
+    return Math.round(g / 10) * 10;
+  }
+  function schatStroom() { return STROOM_P[personen()] || (type() === 'appartement' ? 2000 : 2700); }
+  function isAuto(id) { var el = $(id); return !el.value || el.dataset.auto === el.value; }
+  function vulVerbruik() {
+    if (!personen()) return;
+    var p = personen(), T = TYPES[type()] || TYPES.tussen;
+    [['gas', schatGas()], ['stroom', schatStroom()]].forEach(function (r) { if (isAuto(r[0])) { $(r[0]).value = r[1]; $(r[0]).dataset.auto = String(r[1]); } });
+    $('verbruik-hulp').textContent = 'Ingevuld: gemiddeld verbruik voor ' + (p === 5 ? '5 of meer personen' : p === 1 ? '1 persoon' : p + ' personen') + ' in een ' + T.naam +
+      (num('bouwjaar') ? ' uit ' + num('bouwjaar') : '') + '. Weet je je echte verbruik (jaarafrekening)? Pas het dan aan.';
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'personen' || e.target.name === 'al') vulVerbruik(); });
+
+  function verbruikLabel(geschat) {
+    var n = personen();
+    return !geschat ? '' : n ? ' (gemiddelde voor ' + (n === 5 ? '5+' : n) + (n === 1 ? ' persoon' : ' personen') + ')' : ' (geschat)';
+  }
   function bereken() {
     var T = TYPES[type()] || TYPES.tussen;
     var opp = num('opp') || T.opp, bj = num('bouwjaar');
-    var leeftijd = !bj ? 1 : bj < 1945 ? 1.15 : bj < 1975 ? 1.05 : bj < 1992 ? 0.9 : 0.7;
-    var gasGeschat = !num('gas'), stroomGeschat = !num('stroom');
-    var gas = num('gas') || Math.round(T.gas * Math.pow(opp / T.opp, 0.7) * leeftijd / 10) * 10;
-    var stroom = num('stroom') || (type() === 'appartement' ? 2000 : 2700);
-    if (al('wp') && gasGeschat) gas = Math.round(gas * 0.4);
+    var gasGeschat = isAuto('gas'), stroomGeschat = isAuto('stroom');
+    var gas = gasGeschat ? schatGas() : num('gas');
+    var stroom = stroomGeschat ? schatStroom() : num('stroom');
     var kostenNu = gas * GAS + stroom * STROOM;
 
     var maatregelen = [], overgeslagen = [];
@@ -394,7 +430,7 @@ footer a{color:#fff}
       '<div class="tegel"><dt>Mogelijke besparing</dt><dd>' + euro(p.besparing) + ' per jaar</dd></div>' +
       '<div class="tegel"><dt>Investering</dt><dd>' + euro(p.kosten) + '</dd></div>' +
       '<div class="tegel"><dt>Subsidie (ISDE)</dt><dd>' + euro(p.subsidie) + '</dd></div></dl>';
-    h += '<p class="al">Energiekosten nu: ' + getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ' en ' + getal(p.stroom) + ' kWh stroom' + (p.stroomGeschat ? ' (geschat)' : '') +
+    h += '<p class="al">Energiekosten nu: ' + getal(p.gas) + ' m³ gas' + verbruikLabel(p.gasGeschat) + ' en ' + getal(p.stroom) + ' kWh stroom' + verbruikLabel(p.stroomGeschat) +
       ', tegen € 1,35 per m³ en € 0,26 per kWh. Zonder vaste leveringskosten en netbeheerkosten.</p>';
     if (!p.maatregelen.length) {
       h += '<div class="melding"><p><strong>Je woning is al goed op weg.</strong> Een adviseur kijkt graag of er nog meer mogelijk is, bijvoorbeeld een volledig elektrische warmtepomp of een thuisbatterij.</p></div>';
@@ -457,8 +493,10 @@ footer a{color:#fff}
     return w * maat / 1000 * (vet ? 1.06 : 1);
   }
   function maakPdf(p, adres) {
-    var W = 595, H = 842, M = 50, pages = [], ops = null, y = 0;
-    function nieuwePagina() { ops = []; pages.push(ops); y = H - M; }
+    var W = 595, H = 842, M = 50, pages = [], annots = [], ops = null, y = 0;
+    var BASIS = new URL('../', location.href).href, UTM = '?utm_source=bespaarcheck&utm_medium=pdf&utm_campaign=stappenplan';
+    function url(pad) { return /^https?:/.test(pad) ? pad : BASIS + pad + UTM; }
+    function nieuwePagina() { ops = []; pages.push(ops); annots.push([]); y = H - M; }
     function ruimte(h) { if (y - h < M + 30) nieuwePagina(); }
     function tekst(t, x, yy, maat, vet, kleur) {
       ops.push((kleur || '0.1 0.1 0.1') + ' rg BT /' + (vet ? 'F2' : 'F1') + ' ' + maat + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + winAnsi(t).replace(/[\\()]/g, '\\$&') + ') Tj ET');
@@ -473,12 +511,20 @@ footer a{color:#fff}
       if (regel) { ruimte(lh); tekst(regel, x, y, maat, vet, opt.kleur); y -= lh; }
       y -= opt.na || 3;
     }
+    function link(label, adres, x, yy, maat, vet, kleur) {
+      var w = breedte(winAnsi(label), maat, vet);
+      tekst(label, x, yy, maat, vet, kleur || '0.12 0.36 0.09');
+      ops.push((kleur || '0.12 0.36 0.09').replace(/ rg$/, '') + ' RG 0.6 w ' + x.toFixed(1) + ' ' + (yy - 1.5).toFixed(1) + ' m ' + (x + w).toFixed(1) + ' ' + (yy - 1.5).toFixed(1) + ' l S');
+      annots[annots.length - 1].push('<< /Type /Annot /Subtype /Link /Rect [' + [x, yy - 3, x + w, yy + maat].map(function (n) { return n.toFixed(1); }).join(' ') + '] /Border [0 0 0] /A << /S /URI /URI (' + url(adres).replace(/[\\()]/g, '\\$&') + ') >> >>');
+      return w;
+    }
     function kop(t) { y -= 8; ruimte(40); tekst(t, M, y, 14, true, '0.12 0.36 0.09'); y -= 22; }
     nieuwePagina();
     // kopbalk
     ops.push('0.12 0.36 0.09 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
     tekst('Positief Wonen', M, H - 42, 20, true, '1 1 1');
-    tekst('Bespaarcheck', W - M - breedte('Bespaarcheck', 12, true), H - 40, 12, true, '1 1 1');
+    tekst('Bespaarcheck', W - M - breedte('Bespaarcheck', 12, true), H - 34, 12, true, '1 1 1');
+    link('positiefwonen.nl', '', W - M - breedte('positiefwonen.nl', 9.5, false), H - 52, 9.5, false, '1 1 1');
     y = H - 110;
     tekst('Jouw persoonlijke stappenplan', M, y, 20, true, '0.12 0.36 0.09'); y -= 26;
     alinea(adres + ' · ' + p.T.naam + (p.bj ? ' · bouwjaar ' + p.bj : '') + ' · ' + getal(p.opp) + ' m²', { maat: 11 });
@@ -493,7 +539,15 @@ footer a{color:#fff}
       tekst(t[1], x + 8, y - 32, 12.5, true, '0.12 0.36 0.09');
     });
     y -= 62;
-    alinea('Verbruik: ' + getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ' en ' + getal(p.stroom) + ' kWh stroom' + (p.stroomGeschat ? ' (geschat)' : '') + ', tegen € 1,35 per m³ en € 0,26 per kWh (CBS). Zonder vaste leverings- en netbeheerkosten.', { maat: 9, kleur: '0.3 0.3 0.3' });
+    alinea('Verbruik: ' + getal(p.gas) + ' m³ gas' + verbruikLabel(p.gasGeschat) + ' en ' + getal(p.stroom) + ' kWh stroom' + verbruikLabel(p.stroomGeschat) + ', tegen € 1,35 per m³ en € 0,26 per kWh (CBS). Zonder vaste leverings- en netbeheerkosten.', { maat: 9, kleur: '0.3 0.3 0.3' });
+    // Oproep: terug naar Positief Wonen
+    y -= 4; ruimte(80);
+    ops.push('1 0.97 0.93 rg ' + M + ' ' + (y - 58) + ' ' + (W - 2 * M) + ' 66 re f 0.63 0.36 0 rg ' + M + ' ' + (y - 58) + ' 4 66 re f');
+    tekst('Wil je dit plan laten uitvoeren?', M + 14, y - 10, 12, true, '0.48 0.27 0');
+    tekst('Een adviseur van Positief Wonen bespreekt het plan met je en regelt advies, energielabel,', M + 14, y - 26, 9.5);
+    tekst('subsidie en installatie. Eén aanspreekpunt, van advies tot oplevering.', M + 14, y - 38, 9.5);
+    link('Plan je afspraak  ->', 'diensten/advies/afspraak-maken/', M + 14, y - 52, 10, true, '0.48 0.27 0');
+    y -= 74;
     kop('Jouw stappenplan');
     if (!p.maatregelen.length) alinea('Je woning is al goed op weg. Een adviseur kijkt graag of er nog meer mogelijk is, bijvoorbeeld een volledig elektrische warmtepomp of een thuisbatterij.');
     else alinea('In deze volgorde: eerst isoleren (snelst terugverdiend), daarna installaties.', { maat: 10, kleur: '0.3 0.3 0.3', na: 6 });
@@ -513,11 +567,26 @@ footer a{color:#fff}
     alinea('Voor energiebesparende maatregelen kun je extra lenen, afhankelijk van het energielabel nu: E, F, G € 20.000 · C, D € 15.000 · A, B, A+, A++ € 10.000 · A+++, A++++ € 0. Maximaal 106% van de woningwaarde en alleen als je inkomen het toelaat. Bron: Volkshuisvesting Nederland.', { maat: 10 });
     y -= 6;
     alinea('Let op: dit is een indicatie op basis van gemiddelden, geen offerte en geen financieel advies. Werkelijke kosten, besparing en subsidie hangen af van je woning, je verbruik en de energieprijzen. Subsidiebedragen: ISDE 2026, onder voorbehoud van de voorwaarden van RVO.', { maat: 9, kleur: '0.48 0.27 0' , na: 10});
+    kop('Waarom Positief Wonen?');
+    ['Onafhankelijk advies dat past bij je woning, je wensen en je budget.',
+     'Eén aanspreekpunt: van advies en energielabel tot installatie en nazorg.',
+     'Wij vragen de ISDE-subsidie voor je aan.',
+     'Betrouwbare installatiepartners en eerlijke prijzen.'].forEach(function (t) { alinea('•  ' + t, { maat: 10.5 }); });
     kop('Volgende stap');
-    alinea('Een adviseur van Positief Wonen neemt binnen 1 werkdag contact met je op om dit plan door te nemen. Liever zelf een afspraak plannen? Ga naar positiefwonen.nl of bel 073-203 40 81.', { maat: 10.5 });
+    alinea('Een adviseur van Positief Wonen neemt binnen 1 werkdag contact met je op om dit plan door te nemen. Liever zelf aan de slag? Gebruik de links hieronder of bel 073-203 40 81.', { maat: 10.5, na: 8 });
+    [['Plan je adviesgesprek', 'diensten/advies/afspraak-maken/'], ['Energielabel bestellen', 'diensten/energielabel/bestellen/'],
+     ['Uitvoering aanvragen (isolatie, warmtepomp, zonnepanelen)', 'diensten/uitvoering/aanvraag-plaatsen/'], ['Doe de Bespaarcheck opnieuw', 'bespaarcheck/'],
+     ['Lees onze reviews op Trustpilot', 'https://www.trustpilot.com/review/positiefwonen.nl'], ['Contact', 'contact/']].forEach(function (l) {
+      ruimte(18); tekst('->', M, y, 10.5, true, '0.63 0.36 0'); link(l[0], l[1], M + 18, y, 10.5, true); y -= 18;
+    });
+    y -= 8; ruimte(20);
+    alinea('Positief Wonen: informeren, adviseren, realiseren en feliciteren.', { maat: 11, vet: true, kleur: '0.12 0.36 0.09' });
     // voetregels
     pages.forEach(function (o, i) {
-      o.push('0.4 0.4 0.4 rg BT /F1 8 Tf ' + M + ' 28 Td (' + winAnsi('Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · info@positiefwonen.nl · 073-203 40 81') + ') Tj ET');
+      o.push('0.4 0.4 0.4 rg BT /F1 8 Tf ' + M + ' 28 Td (' + winAnsi('Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · 073-203 40 81 · ') + ') Tj ET');
+      var x0 = M + breedte(winAnsi('Positief Wonen · Zandbergen 13, 5242 JB Rosmalen · 073-203 40 81 · '), 8, false);
+      o.push('0.12 0.36 0.09 rg BT /F1 8 Tf ' + x0.toFixed(1) + ' 28 Td (positiefwonen.nl) Tj ET');
+      annots[i].push('<< /Type /Annot /Subtype /Link /Rect [' + x0.toFixed(1) + ' 25 ' + (x0 + breedte('positiefwonen.nl', 8, false)).toFixed(1) + ' 37] /Border [0 0 0] /A << /S /URI /URI (' + url('') + ') >> >>');
       o.push('0.4 0.4 0.4 rg BT /F1 8 Tf ' + (W - M - 50) + ' 28 Td (' + winAnsi('pagina ' + (i + 1) + ' van ' + pages.length) + ') Tj ET');
     });
     // PDF-objecten
@@ -529,7 +598,7 @@ footer a{color:#fff}
     obj[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
     pages.forEach(function (o, k) {
       var inhoud = o.join('\n');
-      obj[5 + 2 * k] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + 2 * k) + ' 0 R >>';
+      obj[5 + 2 * k] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + 2 * k) + ' 0 R' + (annots[k].length ? ' /Annots [' + annots[k].join(' ') + ']' : '') + ' >>';
       obj[6 + 2 * k] = '<< /Length ' + inhoud.length + ' >>\nstream\n' + inhoud + '\nendstream';
     });
     var info = 5 + 2 * n;
@@ -573,7 +642,8 @@ footer a{color:#fff}
       Adres: adres,
       'Soort woning': p.T.naam, Bouwjaar: p.bj || 'onbekend', Woonoppervlak: getal(p.opp) + ' m²',
       'Al aanwezig': Array.prototype.map.call(form.querySelectorAll('input[name=al]:checked'), function (c) { return c.parentNode.textContent.trim(); }).join(', ') || 'niets',
-      Verbruik: getal(p.gas) + ' m³ gas' + (p.gasGeschat ? ' (geschat)' : '') + ', ' + getal(p.stroom) + ' kWh' + (p.stroomGeschat ? ' (geschat)' : ''),
+      Personen: personen() ? (personen() === 5 ? '5 of meer' : personen()) : 'niet ingevuld',
+      Verbruik: getal(p.gas) + ' m³ gas' + verbruikLabel(p.gasGeschat) + ', ' + getal(p.stroom) + ' kWh' + verbruikLabel(p.stroomGeschat),
       'Energiekosten nu': euro(p.kostenNu) + ' per jaar', Investering: euro(p.kosten), Subsidie: euro(p.subsidie), Besparing: euro(p.besparing) + ' per jaar',
       Stappenplan: regels || 'Geen maatregelen voorgesteld', Toestemming: 'ja'
     };
